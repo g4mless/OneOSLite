@@ -180,7 +180,7 @@ class SessionEnvTest {
      */
     @Test
     fun googleServicesMayBeHiddenOnlyWhereASessionCanHideThem() {
-        val hideable = Images.PIXEL_YOGI.copy(id = "google-hideable", shortName = "Hideable", presentsGms = false)
+        val hideable = Images.INFINITYX.copy(id = "google-hideable", shortName = "Hideable", presentsGms = false)
         for (p in Profiles.BUILT_IN.filter { it.enabled }) {
             val text = SessionEnv.generate(p)
             assertTrue(p.id, text.lines().contains("${SessionEnv.HIDE_GMS}=0"))
@@ -197,7 +197,7 @@ class SessionEnvTest {
                     else -> assertEquals(listOf("${SessionEnv.HIDE_GMS}=1, but the ${i.shortName} image has no Google services"), v)
                 }
             }
-            assertTrue(SessionEnv.validate(hidden, image = Images.PIXEL_YOGI).single().contains("cannot be hidden"))
+            assertTrue(SessionEnv.validate(hidden, image = Images.INFINITYX).single().contains("cannot be hidden"))
             assertEquals(emptyList<String>(), SessionEnv.validate(hidden, image = hideable))
             // No image known: never.
             assertEquals(1, SessionEnv.validate(hidden).size)
@@ -211,7 +211,7 @@ class SessionEnvTest {
         // 0.4.38: the Find N6 global build's.
         // 0.4.67: OxygenOS 16 too (Google in the image, no gmssystem payload in its set).
         // 0.5.06: LineageOS 24 too (its Google apps are One UI's, added by guest_google.sh; none from a payload).
-        assertEquals(listOf(Images.FIND_N6, Images.FIND_X9U_IN_1105, Images.NOTHING_METROID, Images.OXYGEN16, Images.OXYGEN17_PAD, Images.LINEAGE24, Images.ANDROID18_GSI), Images.ALL.filter { it.gmsHideable })
+        assertEquals(listOf(Images.FIND_X9U_IN_1105, Images.NOTHING_METROID, Images.LINEAGE24, Images.ANDROID18_GSI), Images.ALL.filter { it.gmsHideable })
         assertEquals(
             listOf("ONEOS_GUEST_HIDE_GMS", "ONEOS_HEAT_CAP", "ONEOS_GUEST_SEC_IMS", "ONEOS_GUEST_EDM_STUB", "ONEOS_VERBOSE_BOOT", "ONEOS_FULL_LOGS", "ONEOS_SHARE_FILES", "ONEOS_RETURN_MODE"),
             SessionEnv.ALLOWED.keys.toList().takeLast(8),

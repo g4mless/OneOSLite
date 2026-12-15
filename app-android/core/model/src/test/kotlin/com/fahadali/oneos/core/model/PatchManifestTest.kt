@@ -5,8 +5,8 @@ import org.junit.Test
 
 class PatchManifestTest {
     private val trusted = setOf("fahadalijaved/OneOS-files", "thatjoshguy67/OneOS-files")
-    private val set = PackageSets.N6_GLOBAL_F8
-    private val image = Images.FIND_N6
+    private val set = PackageSets.INFINITYX
+    private val image = Images.INFINITYX
     /** The app's own list: every file "a..." except the ones a test changes. */
     private val base = set.names.associateWith { "a".repeat(64) }
     private val valid = PatchManifest(1, set.id, image.rawSha256, "test-1", set.names.map {

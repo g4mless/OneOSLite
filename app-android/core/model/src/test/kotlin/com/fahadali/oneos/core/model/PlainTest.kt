@@ -14,7 +14,7 @@ import org.junit.Test
  */
 class PlainTest {
     /** A system that is not in the table yet, to show `{system}` is the table's. */
-    private val pixel = Images.FIND_N6.copy(id = "pixel-test", name = "Pixel 11 Fold", variant = null, shortName = "Pixel")
+    private val pixel = Images.FIND_X9U_IN_1105.copy(id = "pixel-test", name = "Pixel 11 Fold", variant = null, shortName = "Pixel")
 
     private val images: List<ImageRef?> = Images.ALL + pixel + null
     private val phones: List<PhoneProfile?> = Profiles.BUILT_IN + null
@@ -103,7 +103,7 @@ class PlainTest {
 
     @Test
     fun theActionsFitTheProblem() {
-        fun of(id: String, reason: String, image: ImageRef? = Images.FIND_N6, pf: PlainFacts = PlainFacts()) =
+        fun of(id: String, reason: String, image: ImageRef? = Images.FIND_X9U_IN_1105, pf: PlainFacts = PlainFacts()) =
             Plain.of(Finding(id, Level.BLOCK, "", "", reason), image, Profiles.F8U, pf)
         assertEquals(FixAction.OPEN_LOCK_SETTINGS, of(SwitchGates.ID_SCREEN_LOCK, ScreenLockRule.R_SET).action)
         assertEquals("Turn off your screen lock", of(SwitchGates.ID_SCREEN_LOCK, ScreenLockRule.R_SET).title)
@@ -195,7 +195,7 @@ class PlainTest {
 
     @Test
     fun rootRefusalsAtSwitchTime() {
-        fun r(p: String) = Plain.switchRefused(p, Images.FIND_N6, Profiles.F8U)
+        fun r(p: String) = Plain.switchRefused(p, Images.FIND_X9U_IN_1105, Profiles.F8U)
         assertEquals("Your root app is missing a tool", r("no busybox at the root manager's paths").title)
         assertEquals("Your root app is missing a tool", r("no resetprop at the root manager's paths").title)
         assertEquals("OneOS can't read the volume keys", r("no Volume Up key found (getevent)").title)
@@ -210,14 +210,14 @@ class PlainTest {
             "restarted used it up. Restart the phone, then switch again"
         assertEquals("Restart your phone first", r(full).title)
         assertTrue(r(full).line, "ran out of room" in r(full).line)
-        check(r(full), Images.FIND_N6, full)
+        check(r(full), Images.FIND_X9U_IN_1105, full)
         assertTrue("still running" in r("a session of this stage is still running").line)
         val thermal = "One UI's thermal HAL is not running (thermal service: HAL Ready: false) and a root module that turns thermal " +
             "control off is on: some_module. The other system's framework would wait for that HAL and stop after a minute, and One " +
             "UI's own after the return too. Turn the module off in your root manager, restart the phone, then switch again"
         assertEquals("Turn off the thermal module first", r(thermal).title)
         assertTrue(r(thermal).line, "Turn it off" in r(thermal).line)
-        check(r(thermal), Images.FIND_N6, thermal)
+        check(r(thermal), Images.FIND_X9U_IN_1105, thermal)
         val mounted = "mounted under the stage (/data/local/tmp/oneos/root ): a session is running or never returned; return to One UI (reboot) first"
         assertEquals("Restart your phone first", r(mounted).title)
         assertEquals(FixAction.NONE, r(mounted).action)
@@ -228,19 +228,19 @@ class PlainTest {
         assertEquals("Turn off an app first", r(timer).title)
         assertEquals(FixAction.TURN_OFF_TOOL_APP, r(timer).action)
         assertTrue(r(timer).line, r(timer).line.startsWith("com.roottimer.app "))
-        check(r(timer), Images.FIND_N6, timer)
-        check(r("the app com.example.a.very.long.package.name.that.goes.on runs its kernel tool (libtimer.so, pid 1)"), Images.FIND_N6, "long")
+        check(r(timer), Images.FIND_X9U_IN_1105, timer)
+        check(r("the app com.example.a.very.long.package.name.that.goes.on runs its kernel tool (libtimer.so, pid 1)"), Images.FIND_X9U_IN_1105, "long")
         // 0.5.28: the switch stops the tool itself and refuses only when it survives: a restart, no Turn it off.
         val survived = r("the app com.roottimer.app runs a kernel tool (libtimer.so, pid 16066) that crashed the kernel of S24 phones during " +
             "OneOS sessions, and it did not stop: restart the phone, then switch again")
         assertEquals("Restart the phone first", survived.title)
         assertEquals(FixAction.NONE, survived.action)
-        check(survived, Images.FIND_N6, "survived")
+        check(survived, Images.FIND_X9U_IN_1105, "survived")
         val other = r("pm does not answer")
         assertEquals("Couldn't switch", other.title)
         assertEquals(FixAction.SEND_REPORT, other.action)
         for (p in listOf("no busybox", "no Volume Up key", "less than 11 GiB free on /data", "battery too warm", "x", "pm does not answer")) {
-            check(r(p), Images.FIND_N6, p)
+            check(r(p), Images.FIND_X9U_IN_1105, p)
         }
     }
 

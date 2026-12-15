@@ -563,48 +563,22 @@ class SystemsFragment : Fragment() {
                 ?: available.firstOrNull { it.family == family && it.id !in except && it.id in st?.oldImages.orEmpty().values }
                 ?: rememberedImage?.takeIf { it.family == family && it.id !in except && it.id == setUpId }
                 ?: available.firstOrNull { it.family == family && it.id !in except } ?: fallback
-        val color = image(com.fahadali.oneos.core.model.SystemFamily.COLOROS, Images.FIND_N6)
-        // 0.5.56: Evolution X is in the Pixel family (its data) but has a card of its own, so the Pixel card leaves it out.
-        // Android 18 (testing) the same: Pixel family for its data, a card of its own.
-        val pixel = image(com.fahadali.oneos.core.model.SystemFamily.PIXEL, Images.PIXEL_YOGI, Images.ID_EVOX_GARNET, Images.ID_ANDROID18_GSI, Images.ID_PIXEL18_PANTHER)
-        val evox = Images.EVOX_GARNET
+        val color = image(com.fahadali.oneos.core.model.SystemFamily.COLOROS, Images.FIND_X9U_IN_1105)
         val android18 = Images.ANDROID18_GSI
-        val pixel18 = Images.PIXEL18_PANTHER
         val infinity = image(com.fahadali.oneos.core.model.SystemFamily.INFINITYX, Images.INFINITYX)
-        val hyper = image(com.fahadali.oneos.core.model.SystemFamily.HYPEROS, Images.HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG)
-        val hyperGlobal = Images.HYPEROS_HONGKONG
         val nothing = image(com.fahadali.oneos.core.model.SystemFamily.NOTHING, Images.NOTHING_METROID)
-        val oxygen = image(com.fahadali.oneos.core.model.SystemFamily.OXYGENOS, Images.OXYGEN16)
-        val origin = image(com.fahadali.oneos.core.model.SystemFamily.ORIGINOS, Images.ORIGINOS7)
         val lineage = image(com.fahadali.oneos.core.model.SystemFamily.LINEAGE, Images.LINEAGE24)
         val oneui = image(com.fahadali.oneos.core.model.SystemFamily.ONEUI, Images.ONEUI95)
-        val pixelOs = image(com.fahadali.oneos.core.model.SystemFamily.PIXELOS, Images.PIXELOS_ONYX)
-        // OxygenOS 16 (Android 16, 0.4.67) only where the phone can take it (One UI 8), and first there.
         val entries = listOfNotNull(
-            // HyperOS 4 Global (0.5.27, tested on the Galaxy A36) first, with its own artwork, on the phones that offer it.
-            CatalogEntry(hyperGlobal.shortName, hyperGlobal, R.drawable.os_hyperos_global, true).takeIf { available.any { it.id == hyperGlobal.id } },
-            // 0.5.42: on the tablets this is ColorOS 17 (the Pad 4 build), with ColorOS's artwork.
-            CatalogEntry(oxygen.name, oxygen, if (oxygen.id == Images.ID_OXYGEN17_PAD) R.drawable.os_coloros else R.drawable.os_oxygenos, true)
-                .takeIf { available.any { it.id == oxygen.id } },
-            // OriginOS 7 (0.4.73, experimental) only on its phones (the Snapdragon S23 to S26 series, the Exynos S24 and S24+, and Z Fold7/8).
-            CatalogEntry(origin.name, origin, R.drawable.os_originos, true).takeIf { available.any { it.id == origin.id } },
             // LineageOS 24 (0.5.06, experimental) only on the phones that offer it.
             CatalogEntry(lineage.name, lineage, R.drawable.os_lineage, true).takeIf { available.any { it.id == lineage.id } },
-            // PixelOS 17 (0.5.35), a custom ROM with a card and artwork of its own (not the Pixel card), only on the phones that offer it.
-            CatalogEntry(pixelOs.name, pixelOs, R.drawable.os_pixelos, true).takeIf { available.any { it.id == pixelOs.id } },
-            // Evolution X 17 (0.5.56, testing) with its own card and artwork, only on the phones that offer it.
-            CatalogEntry(evox.name, evox, R.drawable.os_evox, true).takeIf { available.any { it.id == evox.id } },
             // Android 18 Developer Preview (testing) with its own card (its default wallpaper), only on the phones that offer it.
             CatalogEntry(android18.name, android18, R.drawable.os_android18, true).takeIf { available.any { it.id == android18.id } },
-            // Android 18 Developer Preview, Pixel 7 build (testing) with its own card (a Pixel wallpaper).
-            CatalogEntry(pixel18.name, pixel18, R.drawable.os_pixel18, true).takeIf { available.any { it.id == pixel18.id } },
             // One UI 9.5 (0.5.22, untested) only on the phones on One UI 9 that offer it.
             CatalogEntry(oneui.name, oneui, R.drawable.os_oneui, true).takeIf { available.any { it.id == oneui.id } },
             CatalogEntry(infinity.name, infinity, R.drawable.os_infinity, available.any { it.id == infinity.id }),
-            CatalogEntry(hyper.name, hyper, R.drawable.os_hyperos, available.any { it.id == hyper.id }),
             CatalogEntry(color.name, color, R.drawable.os_coloros, available.any { it.id == color.id }),
             CatalogEntry(nothing.name, nothing, R.drawable.os_nothing, available.any { it.id == nothing.id }),
-            CatalogEntry(pixel.name, pixel, R.drawable.os_pixel, available.any { it.id == pixel.id }),
         )
 
 

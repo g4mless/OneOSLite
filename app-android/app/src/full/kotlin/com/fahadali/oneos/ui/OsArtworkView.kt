@@ -26,21 +26,12 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
         foreground = androidx.appcompat.content.res.AppCompatResources.getDrawable(context, R.drawable.catalog_card_outline)
         clipToOutline = true
     }
-    // 0.5.27: HyperOS 4 Global has its own artwork ("Global" on it), apart from the Xiaomi 18 Fold build's.
-    // 0.5.42: ColorOS 17 for tablets is in the OxygenOS family (its data) but shows ColorOS's artwork and header.
-    // 0.5.56: Evolution X (Pixel family for its data) has its own artwork and header.
-    fun bind(image: ImageRef?) = bindArtwork(if (image?.id == com.fahadali.oneos.core.model.Images.ID_HYPEROS_HONGKONG) R.drawable.os_hyperos_global
-        else if (image?.id == com.fahadali.oneos.core.model.Images.ID_EVOX_GARNET) R.drawable.os_evox
-        else if (image?.id == com.fahadali.oneos.core.model.Images.ID_ANDROID18_GSI) R.drawable.os_android18
-        else if (image?.id == com.fahadali.oneos.core.model.Images.ID_PIXEL18_PANTHER) R.drawable.os_pixel18
-        else if (image?.id == com.fahadali.oneos.core.model.Images.ID_OXYGEN17_PAD) R.drawable.os_coloros else when (image?.family) {
+    // OneOSLite: only the systems still offered have artwork here (ColorOS 17 is the default).
+    fun bind(image: ImageRef?) = bindArtwork(if (image?.id == com.fahadali.oneos.core.model.Images.ID_ANDROID18_GSI) R.drawable.os_android18
+        else when (image?.family) {
         SystemFamily.PIXEL -> R.drawable.os_pixel
-        SystemFamily.PIXELOS -> R.drawable.os_pixelos
-        SystemFamily.HYPEROS -> R.drawable.os_hyperos
         SystemFamily.NOTHING -> R.drawable.os_nothing
         SystemFamily.INFINITYX -> R.drawable.os_infinity
-        SystemFamily.OXYGENOS -> R.drawable.os_oxygenos
-        SystemFamily.ORIGINOS -> R.drawable.os_originos
         SystemFamily.LINEAGE -> R.drawable.os_lineage
         SystemFamily.ONEUI -> R.drawable.os_oneui
         else -> R.drawable.os_coloros

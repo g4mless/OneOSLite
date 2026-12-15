@@ -23,16 +23,10 @@ class ProfilesTest {
     }
 
     @Test
-    fun tabA9ProfilesMatchTheirReportedSocAndDedicatedPixel18Set() {
+    fun tabA9ProfilesMatchTheirReportedSoc() {
         assertEquals(Profiles.GTA9, Profiles.resolve("SM-X115", "gta9", "MT8781V/CA").profile)
         assertEquals(Profiles.GTA9_WIFI, Profiles.resolve("SM-X110", "gta9wifi", "MT8781V/NA").profile)
         assertNull(Profiles.resolve("SM-X110", "gta9wifi", "MT8781V/CA").profile)
-
-        val withPixel18 = Profiles.withPixel18OnA16(Profiles.TABLETS)
-        for (profileId in listOf(Profiles.ID_GTA9, Profiles.ID_GTA9_WIFI)) {
-            val choice = withPixel18.single { it.id == profileId }.choice(Images.ID_PIXEL18_PANTHER)
-            assertEquals(profileId, PackageSets.ID_PIXEL18_A16, choice?.packageSetId)
-        }
     }
 
     @Test
@@ -45,40 +39,26 @@ class ProfilesTest {
         // 0.5.06: LineageOS 24 right after Infinity-X on every phone that offers it, untested.
         val lineage = ImageChoice(Images.ID_LINEAGE, PackageSets.ID_LINEAGE, tested = false)
         // 0.4.31: HyperOS after it, on every phone, untested.
-        val hyper = ImageChoice(Images.ID_HYPEROS_LHASA, PackageSets.ID_HYPER_F8U, tested = false)
         // 0.5.27: HyperOS 4 Global right after it, on the same phones, untested here (tested on the A36 as an image).
-        val hyperHk = ImageChoice(Images.ID_HYPEROS_HONGKONG, PackageSets.ID_HYPER_HK, tested = false)
         // 0.4.35: Nothing OS, last, on every phone whose chip has its SVE, SVE2 and SME, untested.
         val nothing = ImageChoice(Images.ID_NOTHING_METROID, PackageSets.ID_NOTHING_F8U, tested = false)
         // 0.4.73: OriginOS 7, last, on the Snapdragon S25/S26 series and the Z Fold7/8 phones; tested on the Z Fold8 Ultra.
-        val origin = ImageChoice(Images.ID_ORIGINOS7, PackageSets.ID_ORIGINOS, tested = false)
         // 0.5.22: One UI 9.5 (the Galaxy S26 Ultra build), last, on every phone that runs One UI 9, untested.
         val oneui = ImageChoice(Images.ID_ONEUI95, PackageSets.ID_ONEUI95, tested = false)
         // 0.5.35: PixelOS 17 before One UI 9.5 on every bar phone on One UI 9 (owner).
-        val px = ImageChoice(Images.ID_PIXELOS_ONYX, PackageSets.ID_PIXELOS, tested = false)
         // 0.5.57: Evolution X right after PixelOS on the same phones (owner), untested beyond the A36.
-        val ev = ImageChoice(Images.ID_EVOX_GARNET, PackageSets.ID_EVOX, tested = false)
         // 0.5.61: Pixel 18 (Android 18 preview) right after Evolution X on the same bar phones (owner), untested beyond the A36.
-        val p18 = ImageChoice(Images.ID_PIXEL18_PANTHER, PackageSets.ID_PIXEL18, tested = false)
         val f8u = Profiles.F8U
         assertEquals(listOf("SM-F976", "q8q", "SM8850"), listOf(f8u.modelPrefix, f8u.codename, f8u.socModel))
         assertEquals(FormFactor.FOLD, f8u.form)
         assertEquals(
             listOf(
-                ImageChoice("coloros17-findn6", "n6-f8u", tested = true),
-                // 0.3.7: the Pixel 11 Fold image, which runs 41-44 booted on this phone.
-                ImageChoice("pixel11fold-yogi", "pixel-f8u", tested = true),
                 // 0.5.15: Infinity-X, LineageOS and Nothing OS tested by the team here (the owner's runs).
                 ifx.copy(tested = true),
                 lineage.copy(tested = true),
-                // HyperOS (0.4.31: on every phone), untested.
-                ImageChoice("hyperos-lhasa", "hyper-f8u", tested = false),
-                ImageChoice("hyperos-hongkong", "hyper-hk", tested = false),
                 ImageChoice("nothingos5-metroid", "nothing-f8u", tested = true),
-                // OriginOS 7 (0.4.73): runs 13-24 on this phone.
-                ImageChoice("originos7-pd2609ma", "originos", tested = true),
                 // 0.5.57: Evolution X on the Folds and Flips (owner, experimental), untested.
-                ev,
+                
                 // 0.5.57: the Fold8 set with Josh's Fold8 files on the F8U too (owner).
                 ImageChoice("oneui95-s948b", "oneui95-f8", tested = false),
             ),
@@ -97,15 +77,14 @@ class ProfilesTest {
         // 0.4.51: the IN build only (the debloated Find X9 Ultra build retired), tested where that one was.
         val sUltra = listOf(xinT)
         // 0.4.10: and the Pixel 11 Pro image with its own set, untested.
-        assertEquals(sUltra + ImageChoice(Images.ID_PIXEL_KODIAK, PackageSets.ID_PIXEL_SULTRA, tested = false) + ifxT + lineage + hyper + hyperHk + nothing + origin + px + ev + p18 + oneui, s26.choices)
+        assertEquals(sUltra + ifxT + lineage + nothing + oneui, s26.choices)
         assertTrue(s26.testedWithAnyImage && s26.enabled)
 
         val s25 = Profiles.S_ULTRA_8750
         assertEquals(listOf("SM-S938", "pa3q", "SM8750"), listOf(s25.modelPrefix, s25.codename, s25.socModel))
         assertEquals(FormFactor.BAR, s25.form)
         // 0.4.22: and the Pixel 9 Pro XL image with its own set, untested.
-        val pixel9 = ImageChoice(Images.ID_PIXEL_KOMODO, PackageSets.ID_PIXEL9_SULTRA, tested = false)
-        assertEquals(sUltra + pixel9 + ifxT + lineage + hyper + hyperHk + nothing + origin + px + ev + p18 + oneui, s25.choices)
+        assertEquals(sUltra + ifxT + lineage + nothing + oneui, s25.choices)
         assertTrue(s25.testedWithAnyImage && s25.enabled)
 
         // Galaxy S25 (0.3.4): the S Ultra image and set (tested since 0.4.7), the S25 Ultra's notes.
@@ -114,8 +93,8 @@ class ProfilesTest {
         assertEquals("Galaxy S25", s25Base.label)
         assertEquals(listOf("SM-S931", "pa1q", "SM8750"), listOf(s25Base.modelPrefix, s25Base.codename, s25Base.socModel))
         assertEquals(FormFactor.BAR, s25Base.form)
-        // 0.5.28: HyperOS 4 Global and One UI 9.5 ran on an S25 (reports of 2026-11-20).
-        assertEquals(sUltra + pixel9 + ifxT + lineage + hyper + hyperHk.copy(tested = true) + nothing + origin + px + ev + p18 + oneui.copy(tested = true), s25Base.choices)
+        // 0.5.28: One UI 9.5 ran on an S25 (reports of 2026-11-20).
+        assertEquals(sUltra + ifxT + lineage + nothing + oneui.copy(tested = true), s25Base.choices)
         assertTrue(s25Base.testedWithAnyImage && s25Base.enabled)
         assertEquals(s25.notes, s25Base.notes)
         assertEquals(listOf("profile-vendor-older"), s25Base.notes.map { it.id })
@@ -125,16 +104,15 @@ class ProfilesTest {
         assertEquals("Galaxy Z Fold7", fold7.label)
         assertEquals(listOf("SM-F966", "q7q", "SM8750"), listOf(fold7.modelPrefix, fold7.codename, fold7.socModel))
         assertEquals(FormFactor.FOLD, fold7.form)
-        assertEquals(listOf(ImageChoice(Images.ID_FIND_N6, PackageSets.ID_N6_F8U, tested = false), ifx, lineage, hyper, hyperHk, nothing, origin, ev, oneui), fold7.choices)
+        assertEquals(listOf(ifx, lineage, nothing, oneui), fold7.choices)
         assertTrue(fold7.enabled && !fold7.testedWithAnyImage)
         assertEquals(s25.notes, fold7.notes)
-        assertTrue(fold7.choice(Images.ID_PIXEL_YOGI) == null)
         // Galaxy S25+ (0.4.10): the S25's image and set, untested; the SM8750 notes.
         val s25Plus = Profiles.S_PLUS_8750
         assertEquals(listOf("s-plus-8750", "Galaxy S25+"), listOf(s25Plus.id, s25Plus.label))
         assertEquals(listOf("SM-S936", "pa2q", "SM8750"), listOf(s25Plus.modelPrefix, s25Plus.codename, s25Plus.socModel))
         assertEquals(FormFactor.BAR, s25Plus.form)
-        assertEquals(listOf(xin, pixel9, ifx, lineage, hyper, hyperHk, nothing, origin, px, ev, p18, oneui), s25Plus.choices)
+        assertEquals(listOf(xin, ifx, lineage, nothing, oneui), s25Plus.choices)
         assertEquals(s25.notes, s25Plus.notes)
         // Galaxy Z Fold8 (0.4.10): the Fold's images and sets, untested; no older-vendor note (vendor API 202504).
         val fold8 = Profiles.FOLD8
@@ -144,23 +122,20 @@ class ProfilesTest {
         // 0.4.38: the Find N6 global image with the Folds' set (n6-f8 of pull request #1 was the CN build's).
         assertEquals(
             listOf(
-                ImageChoice(Images.ID_FIND_N6, PackageSets.N6_GLOBAL_F8.id, tested = false),
-                ImageChoice(Images.ID_PIXEL_YOGI, PackageSets.ID_PIXEL_F8, tested = true),
+                
                 ifx,
                 lineage,
-                hyper, hyperHk,
                 nothing,
-                origin,
                 // 0.5.57: Evolution X on the Folds and Flips (owner, experimental)
-                ev,
+                
                 // 0.5.35: the Fold8's own One UI 9.5 set with Josh's Fold8 files.
                 ImageChoice(Images.ID_ONEUI95, PackageSets.ID_ONEUI95_F8, tested = false),
             ),
             fold8.choices,
         )
-        assertTrue(fold8.notes.isEmpty() && fold8.testedWithAnyImage)
-        // 0.4.38: the Pixel image, the one the Fold8 has run (the Find N6 global build not yet).
-        assertEquals(Images.ID_PIXEL_YOGI, fold8.recommended?.imageId)
+        assertTrue(fold8.notes.isEmpty() && !fold8.testedWithAnyImage)
+        // OneOSLite: Infinity-X is the first system of the Fold8 now (the Pixel and Find N6 images are gone).
+        assertEquals(Images.ID_INFINITYX, fold8.recommended?.imageId)
         // Galaxy S26 (0.4.11): the S Ultra's images and sets, untested; one profile per model number.
         val s26Base = Profiles.S_8850
         assertEquals(listOf("s-8850", "Galaxy S26"), listOf(s26Base.id, s26Base.label))
@@ -169,15 +144,9 @@ class ProfilesTest {
         assertEquals(
             listOf(
                 xin,
-                ImageChoice(Images.ID_PIXEL_KODIAK, PackageSets.ID_PIXEL_SULTRA, tested = false),
                 ifx,
                 lineage,
-                hyper, hyperHk,
                 nothing,
-                origin,
-                px,
-                ev,
-                p18,
                 oneui,
             ),
             s26Base.choices,
@@ -191,7 +160,7 @@ class ProfilesTest {
         val s24u = Profiles.S_ULTRA_8650
         assertEquals(listOf("s-ultra-8650", "Galaxy S24 Ultra"), listOf(s24u.id, s24u.label))
         assertEquals(listOf("SM-S928", "e3q", "SM8650"), listOf(s24u.modelPrefix, s24u.codename, s24u.socModel))
-        assertEquals(listOf(xin, pixel9, ifxT, lineage, hyper, hyperHk, nothing, origin, px, ev, p18, oneui), s24u.choices) // 0.4.82: OriginOS 7, untested
+        assertEquals(listOf(xin, ifxT, lineage, nothing, oneui), s24u.choices) // 0.4.82: OriginOS 7, untested
         assertEquals(listOf(Profiles.ID_NOTE_OLDER_VENDOR), s24u.notes.map { it.id })
         assertTrue(s24u.notes.single().detail.contains("vendor API 34 (Android 14) and kernel 6.1"))
         // Galaxy S26+ (0.4.12): the S26's images and sets, untested, no notes (vendor API 202504).
@@ -221,7 +190,7 @@ class ProfilesTest {
         assertEquals(listOf("SM-F766", "b7s", "s5e9955"), listOf(flip7.modelPrefix, flip7.codename, flip7.socModel))
         assertEquals(FormFactor.FLIP, flip7.form)
         // 0.5.57: Evolution X on the Folds and Flips (owner, experimental)
-        assertEquals(listOf(xin, ImageChoice(Images.ID_PIXEL_KOMODO, PackageSets.ID_PIXEL9_SULTRA, tested = false), ifx, lineage, hyper, hyperHk, ev, oneui), flip7.choices)
+        assertEquals(listOf(xin, ifx, lineage, oneui), flip7.choices)
         // The Galaxy A57 (0.4.29): the first A-series phone, Exynos, a bar phone with the Flip7's images.
         val a57 = Profiles.A57
         assertEquals(listOf("a57", "Galaxy A57"), listOf(a57.id, a57.label))
@@ -230,7 +199,7 @@ class ProfilesTest {
         // 0.4.31: a tester's session reached home on the CN ColorOS build (2026-10-30),
         // the first A-series report; the rest is still the Flip7's list.
         assertEquals(
-            listOf(xinT, pixel9, ifx, lineage, hyper, hyperHk, ImageChoice(Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A, tested = false), px, ev, p18, oneui), // 0.5.15: Nothing OS (A series); 0.5.22: One UI 9.5, last
+            listOf(xinT, ifx, lineage, ImageChoice(Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A, tested = false), oneui), // 0.5.15: Nothing OS (A series); 0.5.22: One UI 9.5, last
             a57.choices,
         )
         assertTrue(a57.testedWithAnyImage)
@@ -241,8 +210,8 @@ class ProfilesTest {
         assertEquals(FormFactor.BAR, a56.form)
         // 0.5.28: HyperOS 4 Global and One UI 9.5 ran on an A56 (reports of 2026-11-19/20).
         assertEquals(
-            (flip7.choices - oneui - ev + ImageChoice(Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A, tested = false) + px + ev + p18 + oneui)
-                .map { if (it.imageId == Images.ID_HYPEROS_HONGKONG || it.imageId == Images.ID_ONEUI95) it.copy(tested = true) else it },
+            (flip7.choices - oneui + ImageChoice(Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A, tested = false) + oneui)
+                .map { if (it.imageId == Images.ID_ONEUI95) it.copy(tested = true) else it },
             a56.choices,
         )
         assertTrue(a56.testedWithAnyImage)
@@ -260,10 +229,8 @@ class ProfilesTest {
         // 0.4.31: reported on the global ColorOS build and Infinity-X (camera broken on both),
         // so it is no longer the S23's untested list.
         assertEquals(
-            listOf(xinT, pixel9, ifxT, lineage, hyper, hyperHk,
-                ImageChoice(Images.ID_OXYGEN16, PackageSets.ID_OXYGEN16, tested = false),
-                ImageChoice(Images.ID_NOTHING_METROID, PackageSets.ID_NOTHING_F8U, tested = false), origin,
-                ImageChoice(Images.ID_PIXELOS_ONYX, PackageSets.ID_PIXELOS, tested = false), ev, oneui), // 0.5.57: Evolution X on the Folds and Flips (owner, experimental); 0.5.54: Nothing, OxygenOS 16, PixelOS; 0.5.46: OriginOS (owner)
+            listOf(xinT, ifxT, lineage,
+                ImageChoice(Images.ID_NOTHING_METROID, PackageSets.ID_NOTHING_F8U, tested = false), oneui), // 0.5.57: Evolution X on the Folds and Flips (owner, experimental); 0.5.54: Nothing, OxygenOS 16, PixelOS; 0.5.46: OriginOS (owner)
             flip5.choices,
         )
         assertEquals(listOf(Profiles.ID_NOTE_EXPECT_NO_START), flip5.notes.map { it.id })
@@ -273,7 +240,7 @@ class ProfilesTest {
         assertEquals(listOf("SM-F776", "b8s", "s5e9965"), listOf(flip8.modelPrefix, flip8.codename, flip8.socModel))
         assertEquals(FormFactor.FLIP, flip8.form)
         // 0.5.57: Evolution X on the Folds and Flips (owner, experimental)
-        assertEquals(s26Base.choices - origin - px - p18, flip8.choices)
+        assertEquals(s26Base.choices, flip8.choices)
         assertEquals(listOf(Profiles.ID_NOTE_EXYNOS), flip8.notes.map { it.id })
         // Galaxy A36 (0.4.35): a mid-range Snapdragon with the S25s' vendor, the S25+'s images and note.
         val a36 = Profiles.A36
@@ -283,15 +250,12 @@ class ProfilesTest {
         // 0.4.57: without the Pixel 9 Pro XL (ARMv8.2, as the A26).
         // 0.5.15: Nothing OS for the A series (the Phone (3a) build), last.
         // 0.5.22: One UI 9.5 after it.
-        assertEquals(s25Plus.choices - nothing - origin - oneui - px - ev - p18 - s25Plus.choices.filter { it.imageId == Images.ID_PIXEL_KOMODO } +
+        assertEquals(s25Plus.choices - nothing - oneui +
             ImageChoice(Images.ID_NOTHING_ASTEROIDS, PackageSets.ID_NOTHING_A, tested = false) +
             // 0.5.35: PixelOS 17 (the Pixel-style system ARMv8.2 can run) before One UI 9.5.
-            ImageChoice(Images.ID_PIXELOS_ONYX, PackageSets.ID_PIXELOS, tested = false) +
             // 0.5.56: Evolution X 12.4 (testing).
-            ImageChoice(Images.ID_EVOX_GARNET, PackageSets.ID_EVOX, tested = false) +
             // Android 18 Developer Preview (testing, owner 12-05).
-            ImageChoice(Images.ID_ANDROID18_GSI, PackageSets.ID_ANDROID18, tested = false) +
-            ImageChoice(Images.ID_PIXEL18_PANTHER, PackageSets.ID_PIXEL18, tested = false) + oneui, a36.choices)
+            ImageChoice(Images.ID_ANDROID18_GSI, PackageSets.ID_ANDROID18, tested = false) + oneui, a36.choices)
         assertEquals(listOf(Profiles.ID_NOTE_OLDER_VENDOR), a36.notes.map { it.id })
         // Nothing OS (0.4.35) on the SVE + SME phones; 0.4.36 also the S25s, S24 Ultra, Fold7 and Fold6 (brightness scale ~5); 0.4.61 the S24 (Snapdragon, scale 5.0);
         // 0.4.83 the Exynos S24 and S24+ (scale 5.0 on One UI 9); 0.5.19 the S23, S23+ and S23 Ultra (owner, untested).
@@ -314,8 +278,7 @@ class ProfilesTest {
             assertEquals(FormFactor.BAR, p.form)
             // 0.4.91 (owner: "add oxygenos to s23 series on oneui8/8.5"): OxygenOS 16 for the ones still on One UI 8, before OriginOS.
             assertEquals(
-                listOf(xin, ImageChoice(Images.ID_PIXEL_KOMODO, PackageSets.ID_PIXEL9_SULTRA, tested = false), ifx, lineage, hyper, hyperHk,
-                    ImageChoice(Images.ID_OXYGEN16, PackageSets.ID_OXYGEN16, tested = false), nothing, origin, px, ev, p18, oneui), // 0.5.22: One UI 9.5; 0.5.19: Nothing OS (Metroid), owner
+                listOf(xin, ifx, lineage, nothing, oneui), // 0.5.22: One UI 9.5; 0.5.19: Nothing OS (Metroid), owner
                 p.choices.map { it.copy(tested = false) },
             )
             assertEquals(Profiles.S_ULTRA_8550.choices.map { it.copy(tested = false) }, p.choices.map { it.copy(tested = false) })
@@ -324,36 +287,9 @@ class ProfilesTest {
         }
         // 0.5.28: what ran (reports of 2026-11-19/20): the S23 ColorOS global, HyperOS 4 Global and One UI 9.5;
         // the S23 Ultra HyperOS 4 Global and Nothing OS; the S23+ nothing yet.
-        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_HYPEROS_HONGKONG, Images.ID_ONEUI95), s23.choices.filter { it.tested }.map { it.imageId })
-        assertEquals(listOf(Images.ID_HYPEROS_HONGKONG, Images.ID_NOTHING_METROID), Profiles.S_ULTRA_8550.choices.filter { it.tested }.map { it.imageId })
+        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_ONEUI95), s23.choices.filter { it.tested }.map { it.imageId })
+        assertEquals(listOf(Images.ID_NOTHING_METROID), Profiles.S_ULTRA_8550.choices.filter { it.tested }.map { it.imageId })
         assertFalse(s23Plus.testedWithAnyImage)
-        // 0.4.82: OriginOS 7 also on the Snapdragon S24 and S23 phones (untested there), last in their lists;
-        // 0.4.83 (owner: "the same supported roms as s24 ultra to plus and base too") the Exynos S24 and S24+,
-        // with the Exynos S26s (0.5.63, owner) the only Exynos phones with it. Tested on the Z Fold8 Ultra only.
-        val offerOrigin = Profiles.BUILT_IN.filter { it.choice(Images.ID_ORIGINOS7) != null }
-        assertEquals(
-            setOf(
-                Profiles.ID_F8U, Profiles.ID_FOLD8, Profiles.ID_FOLD7,
-                Profiles.ID_S_ULTRA_8850, Profiles.ID_S_PLUS_8850, Profiles.ID_S_8850, Profiles.ID_S_8850_JP,
-                Profiles.ID_S_ULTRA_8750, Profiles.ID_S_PLUS_8750, Profiles.ID_S_8750, Profiles.ID_S_EDGE_8750,
-                Profiles.ID_S_ULTRA_8650, Profiles.ID_S_8650, Profiles.ID_S_9945, Profiles.ID_S_PLUS_9945, Profiles.ID_S_PLUS_8650,
-                Profiles.ID_S_ULTRA_8550, Profiles.ID_S_PLUS_8550, Profiles.ID_S_8550,
-                Profiles.ID_S_ULTRA_8550_JP, // 0.4.92: the au S23 Ultra, the S23 Ultra's list
-                Profiles.ID_S_8550_JP, // 0.4.93: the au S23, the S23's list
-                Profiles.ID_FLIP5, // 0.5.46 (owner): the S23s' chip
-                Profiles.ID_FOLD5, // 0.5.47 (owner): the same chip
-                Profiles.ID_S_8750_JP, // 0.5.51: the au S25, the S25's list
-                Profiles.ID_S_PLUS_9965, Profiles.ID_S_9965, // 0.5.63 (owner): the Exynos S26s, the Snapdragon S26s' list
-            ),
-            offerOrigin.map { it.id }.toSet(),
-        )
-        assertEquals(
-            listOf(Profiles.ID_S_PLUS_9965, Profiles.ID_S_9945, Profiles.ID_S_9965, Profiles.ID_S_PLUS_9945), // 0.5.63: the Exynos S26s too
-            offerOrigin.filter { p -> p.notes.any { it.id == Profiles.ID_NOTE_EXYNOS } }.map { it.id },
-        )
-        assertEquals(listOf(Profiles.ID_F8U), offerOrigin.filter { it.choice(Images.ID_ORIGINOS7)!!.tested }.map { it.id })
-        // 0.5.22: OriginOS 7 is last but One UI 9.5, which every phone with it also offers.
-        for (p in offerOrigin) assertEquals(p.id, listOf(Images.ID_ORIGINOS7, Images.ID_ONEUI95), p.choices.filter { it.imageId != Images.ID_PIXELOS_ONYX && it.imageId != Images.ID_EVOX_GARNET && it.imageId != Images.ID_PIXEL18_PANTHER }.takeLast(2).map { it.imageId })
         assertEquals(
             listOf(
                 Profiles.F8U, Profiles.S_ULTRA_8850, Profiles.S_ULTRA_8750, Profiles.S_8750, Profiles.FOLD7, Profiles.S_PLUS_8750, Profiles.FOLD8,
@@ -393,24 +329,23 @@ class ProfilesTest {
             listOf("s26-fe", "SM-S741", "r14s", "s5e9955", FormFactor.BAR),
             listOf(Profiles.S26_FE.id, Profiles.S26_FE.modelPrefix, Profiles.S26_FE.codename, Profiles.S26_FE.socModel, Profiles.S26_FE.form),
         )
-        // 0.5.35: the S26 FE (a bar phone) also takes PixelOS, the Flip7 not.
-        assertEquals(Profiles.FLIP7.choices, Profiles.S26_FE.choices.filter { it.imageId != Images.ID_PIXELOS_ONYX && it.imageId != Images.ID_PIXEL18_PANTHER })
+        assertEquals(Profiles.FLIP7.choices, Profiles.S26_FE.choices)
         assertEquals(Profiles.S26_FE, Profiles.resolve("SM-S741U", "r14s", "s5e9955").profile
 
         )
-        // 0.4.67: the phones still on One UI 8 take OxygenOS 16 only, untested, as bar phones.
+        // 0.4.67: the phones still on One UI 8 had OxygenOS 16 only; OneOSLite dropped it, so their own list is empty (the tester sets come from Profiles.with*OnA16).
         for (p in listOf(Profiles.A06, Profiles.A07_5G, Profiles.A24, Profiles.A25, Profiles.A33, Profiles.M33_5G, Profiles.A53, Profiles.E55,
                 Profiles.S_FE_9925, Profiles.S_FE_8450, Profiles.S_PLUS_9925, Profiles.S_ULTRA_9925, Profiles.S_ULTRA_8450, Profiles.S_8450, Profiles.M55S, Profiles.S_ULTRA_8450_JP,
                 Profiles.S_9925, Profiles.A16_MTK, Profiles.A15_5G, Profiles.S_8450_JP, Profiles.S_8450_DCM, Profiles.S_ULTRA_8450_DCM)) {
-            assertEquals(p.id, listOf(ImageChoice(Images.ID_OXYGEN16, PackageSets.ID_OXYGEN16, tested = false)), p.choices)
+            assertEquals(p.id, emptyList<ImageChoice>(), p.choices)
             assertEquals(p.id, FormFactor.BAR, p.form)
         }
         // 0.4.74: the A34 got One UI 9 (Android 17): the A07's systems, untested, and OxygenOS 16 for One UI 8.
         // 0.4.74: so did the A15 (MT6789, the A07's chip).
         for (p in listOf(Profiles.A34, Profiles.A15)) {
-            assertEquals(p.id, listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG, Images.ID_OXYGEN16, Images.ID_NOTHING_ASTEROIDS, Images.ID_PIXELOS_ONYX, Images.ID_EVOX_GARNET, Images.ID_PIXEL18_PANTHER, Images.ID_ONEUI95), p.choices.map { it.imageId })
+            assertEquals(p.id, listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_ONEUI95), p.choices.map { it.imageId })
             // 0.5.28: HyperOS 4 Global ran on both (reports of 2026-11-20: 114 min on an A34, 8 h on an A15).
-            assertEquals(p.id, listOf(Images.ID_HYPEROS_HONGKONG), p.choices.filter { it.tested }.map { it.imageId })
+            assertEquals(p.id, emptyList<String>(), p.choices.filter { it.tested }.map { it.imageId })
             assertEquals(FormFactor.BAR, p.form)
         }
         // 0.4.74: the au S22 Ultra (SCG14) by its own model number and codename.
@@ -467,12 +402,12 @@ class ProfilesTest {
         assertTrue(Profiles.S_EDGE_8750.choices.none { it.tested })
         // 0.4.83: the S24 (Exynos) went on to the S24 Ultra's systems; the FE phones keep these four.
         // 0.5.28: ColorOS (global) and HyperOS 4 Global ran on an S24 FE (reports of 2026-11-20).
-        assertEquals(listOf(xin.copy(tested = true), pixel9, ifx, lineage, hyper, hyperHk.copy(tested = true), px, ev, p18, oneui), Profiles.S_FE_9945.choices)
-        assertEquals(Profiles.S_FE_9945.choices.map { it.copy(tested = false) }, (Profiles.S_9945.choices - nothing - origin).map { it.copy(tested = false) })
+        assertEquals(listOf(xin.copy(tested = true), ifx, lineage, oneui), Profiles.S_FE_9945.choices)
+        assertEquals(Profiles.S_FE_9945.choices.map { it.copy(tested = false) }, (Profiles.S_9945.choices - nothing).map { it.copy(tested = false) })
         assertEquals(listOf("SM-S721", "r12s", "s5e9945"), listOf(Profiles.S_FE_9945.modelPrefix, Profiles.S_FE_9945.codename, Profiles.S_FE_9945.socModel))
-        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG, Images.ID_OXYGEN16, Images.ID_NOTHING_ASTEROIDS, Images.ID_PIXELOS_ONYX, Images.ID_EVOX_GARNET, Images.ID_PIXEL18_PANTHER, Images.ID_ONEUI95), Profiles.A26.choices.map { it.imageId }) // 0.4.57: no Pixel 9 Pro XL; 0.4.66: HyperOS (owner)
+        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_ONEUI95), Profiles.A26.choices.map { it.imageId }) // 0.4.57: no Pixel 9 Pro XL; 0.4.66: HyperOS (owner)
         for (p in listOf(Profiles.A17, Profiles.A16, Profiles.A16_4G, Profiles.A07, Profiles.A16_S166, Profiles.A17_5G)) {
-            assertEquals(p.id, listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG, Images.ID_OXYGEN16, Images.ID_NOTHING_ASTEROIDS, Images.ID_PIXELOS_ONYX, Images.ID_EVOX_GARNET, Images.ID_PIXEL18_PANTHER, Images.ID_ONEUI95), p.choices.map { it.imageId })
+            assertEquals(p.id, listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_ONEUI95), p.choices.map { it.imageId })
             // Tested only where a tester's session reached the home screen; that one is preselected.
             val ran = p !in listOf(Profiles.A16_S166, Profiles.A17_5G)
             // 0.5.28: One UI 9.5 ran on an A17 and an A07 (reports of 2026-11-19/20); the A16 4G takes the A17's list.
@@ -487,7 +422,7 @@ class ProfilesTest {
         assertEquals(Profiles.A17_5G.choices, Profiles.M17_5G.choices)
         assertEquals(listOf(Profiles.A16.notes, Profiles.A16.form), listOf(Profiles.A17_5G.notes, Profiles.A17_5G.form))
         assertEquals(Profiles.FLIP7_FE, Profiles.resolve("SM-F761B", "b7r", "s5e9945").profile)
-        assertEquals(listOf(Profiles.S_FE_9945.choices.map { it.copy(tested = false) }.filter { it.imageId != Images.ID_PIXELOS_ONYX && it.imageId != Images.ID_PIXEL18_PANTHER }, Profiles.S_9945.notes), listOf(Profiles.FLIP7_FE.choices, Profiles.FLIP7_FE.notes))
+        assertEquals(listOf(Profiles.S_FE_9945.choices.map { it.copy(tested = false) }, Profiles.S_9945.notes), listOf(Profiles.FLIP7_FE.choices, Profiles.FLIP7_FE.notes))
         assertEquals(FormFactor.FLIP, Profiles.FLIP7_FE.form)
         assertEquals(Profiles.A17, Profiles.resolve("SM-A175F", "a17", "MT6789").profile)
         // The A16 4G (0.4.55): the A17's chip and image under its own model number and codename.
@@ -547,11 +482,11 @@ class ProfilesTest {
         assertEquals(listOf(Profiles.TAB_S11_ULTRA.choices, Profiles.TAB_S11_ULTRA.notes), listOf(Profiles.TAB_S11_ULTRA_5G.choices, Profiles.TAB_S11_ULTRA_5G.notes))
         assertTrue(Profiles.TAB_S11_ULTRA_5G in Profiles.TABLETS)
         assertEquals(listOf(Profiles.TAB_S11.choices, Profiles.TAB_S11.notes), listOf(Profiles.TAB_S11_ULTRA.choices, Profiles.TAB_S11_ULTRA.notes))
-        for (t in Profiles.TABLETS) assertEquals(t.id, listOf(Images.ID_OXYGEN17_PAD, Images.ID_ONEUI95), t.choices.map { it.imageId })
+        for (t in Profiles.TABLETS) assertEquals(t.id, listOf(Images.ID_ONEUI95), t.choices.map { it.imageId })
         // Owner (2026-11-25): the tablet system and One UI 9.5 only.
         assertEquals(
             listOf(
-                ImageChoice(Images.ID_OXYGEN17_PAD, PackageSets.ID_OXYGEN17_PAD, tested = false),
+                
                 ImageChoice(Images.ID_ONEUI95, PackageSets.ID_ONEUI95, tested = false),
             ),
             Profiles.TAB_S9_FE.choices,
@@ -570,7 +505,6 @@ class ProfilesTest {
         assertEquals(listOf(Profiles.A35.choices, FormFactor.BAR), listOf(Profiles.A55.choices, Profiles.A55.form))
         assertEquals(listOf(Profiles.ID_NOTE_EXYNOS, Profiles.ID_NOTE_OLDER_VENDOR), Profiles.A55.notes.map { it.id })
         assertTrue(Profiles.A55.notes[1].detail.contains("vendor API 34 (Android 14) and kernel 6.1"))
-        assertNull(Profiles.A55.choice(Images.ID_PIXEL_KOMODO))
         // 0.5.62, findings of 2026-12-10: the Galaxy A37 5G (the same Exynos 1480 and vendor 34 / kernel 6.1 as the A55).
         assertEquals(Profiles.A37, Profiles.resolve("SM-A376B", "a37x", "s5e8845").profile)
         assertEquals(listOf(Profiles.A55.choices, Profiles.A55.notes, FormFactor.BAR), listOf(Profiles.A37.choices, Profiles.A37.notes, Profiles.A37.form))
@@ -638,28 +572,10 @@ class ProfilesTest {
         // The Find X9 Ultra builds run as a phone: the bar phones and (0.4.17) the Z Flip7 on its main screen.
         assertTrue(Profiles.BUILT_IN.filter { it.choice(Images.ID_FIND_X9U_IN_1105) != null }.all { it.form == FormFactor.BAR || it.form == FormFactor.FLIP })
         assertEquals(listOf(Profiles.FLIP7, Profiles.FLIP5, Profiles.FLIP8, Profiles.FLIP6, Profiles.FLIP7_FE), Profiles.BUILT_IN.filter { it.form == FormFactor.FLIP })
-        // The Pixel 11 Fold image on the SM8850 folds (it ran on the Fold8 Ultra; 0.4.10 the Z Fold8, untested), with the Fold's set.
-        assertEquals(listOf(Profiles.F8U, Profiles.FOLD8), Profiles.BUILT_IN.filter { it.choice(Images.ID_PIXEL_YOGI) != null })
         // The Pixel 11 images only on chips with SVE, which their system code needs: SM8850, and (0.4.17) the
         // Exynos 2600 of the S26+; not the older Snapdragons nor the Flip7's Exynos 2500 (no SME).
         val sve = setOf("SM8850", "s5e9965")
         assertTrue(Profiles.BUILT_IN.filter { it.socModel !in sve }.all { p -> p.images().none { "sve" in it.cpuRequired } })
-        // 0.4.22: the Pixel 9 Pro XL image, which needs none, on the SM8750 bar phones and the S24 Ultra; not the
-        // Z Fold7 (a bar phone's system on a fold). 0.4.30: also the S23s and the Z Flip5 (Infinity-X started on
-        // the S23 with the HIDL marker), the Z Flip7 and the A57; 0.4.31 the A56: every s25 phone, whose APK has its set.
-        // 0.4.57: not the A26 and A36 (ARMv8.2: the image's programs stopped on "Illegal instruction" on the A26).
-        assertEquals(
-            listOf(
-                Profiles.S_ULTRA_8750, Profiles.S_8750, Profiles.S_PLUS_8750, Profiles.S_ULTRA_8650, Profiles.S_8650, Profiles.S_8550, Profiles.S_PLUS_8550,
-                Profiles.FLIP7, Profiles.A56, Profiles.A57, Profiles.FLIP5,
-                Profiles.S_ULTRA_8550, Profiles.FLIP6, Profiles.S_9945, Profiles.S_EDGE_8750, Profiles.S_FE_9945, Profiles.FLIP7_FE,
-                Profiles.S25_FE, Profiles.S_PLUS_9945, Profiles.S_ULTRA_8550_JP, Profiles.S_8550_JP, Profiles.S_PLUS_8650,
-                Profiles.S26_FE, // 0.5.28: the Z Flip7's systems
-                Profiles.S_8750_JP, // 0.5.51: the au S25
-            ),
-            Profiles.BUILT_IN.filter { it.choice(Images.ID_PIXEL_KOMODO) != null },
-        )
-        assertEquals(PackageSets.ID_PIXEL_F8U, Profiles.F8U.choice(Images.ID_PIXEL_YOGI)!!.packageSetId)
         // 0.4.11: the IN build listed first wherever it is offered; never on a fold.
         assertEquals(
             Profiles.BUILT_IN.filter { it.choice(Images.ID_FIND_X9U_IN_1105) != null },
@@ -717,20 +633,19 @@ class ProfilesTest {
         assertEquals(Profiles.FOLD6, profile("SM-F956B", "q6q", "SM8650"))
         assertNull(profile("SM-F956B", "q6q", "SM8750"))
         assertEquals(FormFactor.FOLD, Profiles.FOLD6.form)
-        assertEquals(listOf(Images.ID_FIND_N6, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_METROID, Images.ID_EVOX_GARNET, Images.ID_ONEUI95), Profiles.FOLD6.choices.map { it.imageId })
+        assertEquals(listOf(Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_METROID, Images.ID_ONEUI95), Profiles.FOLD6.choices.map { it.imageId })
         // Galaxy Z Fold5 (0.4.35): the Z Flip5's platform as a fold, the Fold6's systems.
         assertEquals(Profiles.FOLD5, profile("SM-F946B", "q5q", "SM8550"))
         assertEquals(FormFactor.FOLD, Profiles.FOLD5.form)
-        assertEquals(listOf(Images.ID_FIND_N6, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG, Images.ID_NOTHING_METROID, Images.ID_ORIGINOS7, Images.ID_EVOX_GARNET, Images.ID_ONEUI95), Profiles.FOLD5.choices.map { it.imageId })
+        assertEquals(listOf(Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_METROID, Images.ID_ONEUI95), Profiles.FOLD5.choices.map { it.imageId })
         assertEquals(listOf(Profiles.ID_NOTE_OLDER_VENDOR), Profiles.FOLD5.notes.map { it.id })
         // Galaxy Z Fold4 (SM-F936): Snapdragon 8+ Gen 1 (SM8475), One UI 8.0 stock, OxygenOS 16 only (tested).
         assertEquals(Profiles.FOLD4, profile("SM-F936B", "q4q", "SM8475"))
         assertEquals(Profiles.FOLD4, profile("SM-F936N", "q4q", "SM8475"))
         assertEquals(Profiles.FOLD4, profile("SM-F936U", "q4q", "SM8475"))
         assertEquals(FormFactor.FOLD, Profiles.FOLD4.form)
-        assertEquals(listOf(Images.ID_OXYGEN16), Profiles.FOLD4.choices.map { it.imageId })
-        assertTrue(Profiles.FOLD4.testedWithAnyImage)
-        assertEquals(listOf(true), Profiles.FOLD4.choices.map { it.tested })
+        assertEquals(emptyList<String>(), Profiles.FOLD4.choices.map { it.imageId })
+        assertFalse(Profiles.FOLD4.testedWithAnyImage)
         assertEquals(listOf(Profiles.ID_NOTE_OLDER_VENDOR, Profiles.ID_NOTE_FOLD4_ISSUES), Profiles.FOLD4.notes.map { it.id })
         assertTrue(Profiles.FOLD4.notes.first().detail.contains("vendor API 31 (Android 12) and kernel 5.10"))
         assertTrue(Profiles.FOLD4.notes.last().detail.contains("camera does not work"))
@@ -738,7 +653,7 @@ class ProfilesTest {
         assertEquals(FormFactor.FOLD, Bundles.Q4Q.facts.form.form)
         assertEquals(Profiles.A07, profile("SM-A075F", "a07", "MT6789"))
         assertNull(profile("SM-A075F", "a07", "s5e8855"))
-        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_HYPEROS_LHASA, Images.ID_HYPEROS_HONGKONG, Images.ID_OXYGEN16, Images.ID_NOTHING_ASTEROIDS, Images.ID_PIXELOS_ONYX, Images.ID_EVOX_GARNET, Images.ID_PIXEL18_PANTHER, Images.ID_ONEUI95), Profiles.A07.choices.map { it.imageId })
+        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_ONEUI95), Profiles.A07.choices.map { it.imageId })
         assertEquals(listOf(Profiles.ID_NOTE_MEDIATEK, Profiles.ID_NOTE_OLDER_VENDOR), Profiles.A07.notes.map { it.id })
         assertNull(profile("SM-F766U", "b7s", "s5e9965"))
         assertNull(profile("SM-S947U", "m3q", "SM8850")) // S26+ model number, S26 Ultra codename
@@ -752,7 +667,6 @@ class ProfilesTest {
         assertNull(profile("SM-S918B", "dm1q", "SM8550")) // S23 Ultra model number, S23 codename
         assertEquals(Profiles.FLIP6, profile("SM-F741B", "b6q", "SM8650"))
         assertEquals(FormFactor.FLIP, Profiles.FLIP6.form)
-        assertNull(Profiles.FLIP6.choice(Images.ID_HYPEROS_LHASA)) // as the Z Fold6: HyperOS died on SM8650
         assertEquals(Profiles.S_9945, profile("SM-S921N", "e1s", "s5e9945"))
         assertEquals(Profiles.S_9945, profile("SM-S921B", "e1s", "s5e9945"))
         // 0.4.61: the Snapdragon S24 (SM-S921E probe), apart from the Exynos one by codename and chip.
@@ -853,7 +767,7 @@ class ProfilesTest {
             val expected = ImageChoice(Images.ID_ONEUI95, if (p.id == Profiles.ID_FOLD8 || p.id == Profiles.ID_F8U) PackageSets.ID_ONEUI95_F8 else PackageSets.ID_ONEUI95, tested = false)
             // 0.5.41: a Galaxy Tab has only its tablet system (owner: "Hide all other Heros").
             // Pull request #371: except the Tab S9 FE, which also takes One UI 9.5 (owner, 2026-11-25).
-            val onOneUi9 = true && p.images().any { it.sdk == 37 && it.id != Images.ID_ONEUI95 }
+            val onOneUi9 = p.images().any { it.sdk == 37 }
             if (onOneUi9) {
                 assertEquals(p.id, expected, p.choices.last().copy(tested = false))
                 assertEquals(p.id, expected, p.choice(Images.ID_ONEUI95)!!.copy(tested = false))
@@ -862,6 +776,6 @@ class ProfilesTest {
             }
         }
         assertEquals(70, Profiles.BUILT_IN.count { it.choice(Images.ID_ONEUI95) != null }) // 0.5.71: + the M17 5G; 0.5.70: + the Tab S10 Lite and Lite 5G; 0.5.51: + the au S25; + the Tab S10 FE+; + the Tab S11 Ultra 5G; pull request #482: + the Tab A9 and Tab A9 Wi-Fi; 0.5.68: + the A37
-        assertEquals(listOf(Images.ID_OXYGEN16), Profiles.A06.choices.map { it.imageId })
+        assertEquals(emptyList<String>(), Profiles.A06.choices.map { it.imageId })
     }
 }

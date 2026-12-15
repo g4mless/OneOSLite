@@ -121,61 +121,22 @@ object Images {
     /** What fixed texts say when no image is known: they never name a system. */
     const val OTHER_SYSTEM = "the other system"
 
-    const val ID_FIND_N6 = "coloros17-findn6"
     const val ID_FIND_X9U_IN = "coloros17-findx9u-in"
     const val ID_FIND_X9U_IN_1105 = "coloros17-findx9u-in-1105"
-    const val ID_PIXEL_YOGI = "pixel11fold-yogi"
-    const val ID_PIXEL_KODIAK = "pixel11pro-kodiak"
-    const val ID_HYPEROS_LHASA = "hyperos-lhasa"
-    /** Starts with "hyper": switcher/assets/boot_status.sh names the boot splash from it. */
-    const val ID_HYPEROS_HONGKONG = "hyperos-hongkong"
-    const val ID_PIXEL_KOMODO = "pixel9proxl-komodo"
     const val ID_INFINITYX = "infinityx41-findx9u"
     const val ID_NOTHING_METROID = "nothingos5-metroid"
     const val ID_NOTHING_ASTEROIDS = "nothingos5-asteroids"
-    const val ID_OXYGEN16 = "oxygenos16-cph2745"
-    const val ID_OXYGEN17_PAD = "oxygenos17-opd2514"
-    const val ID_ORIGINOS7 = "originos7-pd2609ma"
     /** Starts with "lineage": switcher/assets/boot_status.sh names the boot splash from it. */
     const val ID_LINEAGE = "lineage24-infiniti"
     /** Starts with "oneui": switcher/assets/boot_status.sh names the boot splash from it. */
     const val ID_ONEUI95 = "oneui95-s948b"
-    const val ID_PIXELOS_ONYX = "pixelos17-onyx"
-    const val ID_EVOX_GARNET = "evox17-garnet"
     const val ID_ANDROID18_GSI = "android18-gsi"
-    const val ID_PIXEL18_PANTHER = "pixel18-panther"
-
     /** Where root stages the unpacked image. */
     const val STAGE_NAME = "system.raw"
 
     /** The ext4 superblock magic 0xEF53, little endian at byte 1080 of the unpacked image. */
     const val EXT4_MAGIC_OFFSET = 1080L
     const val EXT4_MAGIC = 0xEF53
-
-    val FIND_N6 = ImageRef(
-        id = ID_FIND_N6,
-        label = "ColorOS 17, Find N6 global build",
-        shortName = "Find N6",
-        name = "ColorOS 17",
-        variant = "Find N6 global build",
-        blurb = "OPPO's global system from the Find N6, with Google Play, Live Alerts and the Dynamic Island.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        // 0.4.38: CPH2765_17.0.0.101(EX01) built without MysticGSI's debloat (UMS, Aod,
-        // Metis, LockAssistant kept), replacing the CN build. Same base as the Find
-        // X9 Ultra IN build (one vold, service.incremental and surfaceflinger).
-        gzName = "OneOS_ColorOS17_FindN6_Global.img.gz",
-        gzBytes = 7_213_271_568L,
-        gzSha256 = "b3061160ab3fdb37cd491e94c05e41238898320c1a5efb016debabc20991f3ee",
-        rawBytes = 14_829_686_784L,
-        rawSha256 = "eec6c10581657b17f3164d6f964c749b351c4a7ec07233840da5f6a0ce28a47c",
-        testedOn = "Galaxy Z Fold8 Ultra",
-        cpuRequired = emptyList(),
-        cpuUsedByApps = listOf("sve2", "sme"),
-        googleServices = true,
-        family = SystemFamily.COLOROS,
-    )
 
     /**
      * The global (India) build of the same phone, back in 0.4.11 (0.3.3-0.3.6
@@ -213,132 +174,29 @@ object Images {
      * offered next to [FIND_X9U_IN] on the same phones, untested (the owner's Fold cannot take the
      * IN build). Since 0.5.10 the only Find X9 Ultra IN build; a stage of the first one keeps its ColorOS
      * data when its phone moves to it ([DATA_UPGRADES]). Built
-     * without debloat (`--type=coloros --no-debloat`); its set has its own surfaceflinger and vold pins.
+     * without debloat (`--type=coloros --no-debloat`), then slimmed by hand for OneOSLite: 51 app folders removed
+     * (docs/lite-image.md), ext4 shrunk and recompressed; its set has its own surfaceflinger and vold pins.
      */
     val FIND_X9U_IN_1105 = ImageRef(
         id = ID_FIND_X9U_IN_1105,
-        label = "ColorOS 17, Find X9 Ultra IN build (November update)",
-        shortName = "Find X9 Ultra IN (Nov)",
+        label = "ColorOS 17, Find X9 Ultra IN build (November update, Lite)",
+        shortName = "Find X9 Ultra IN (Nov, Lite)",
         name = "ColorOS 17",
-        variant = "global build, November update",
-        blurb = "OPPO's newer global build from the Find X9 Ultra, with OPPO's latest fixes. Untested: try it and send a report.",
+        variant = "global build, November update, Lite",
+        blurb = "OPPO's newer global build from the Find X9 Ultra, with OPPO's latest fixes, trimmed of 51 bundled apps to save storage. Untested: try it and send a report.",
         downloadUrl = SHARED_FOLDER_URL,
         sdk = 37,
         buildId = "CP2A.260605.016",
-        gzName = "OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz",
-        gzBytes = 7_102_560_387L,
-        gzSha256 = "43eeb00bcb7105c406d5fe299259fb8e84568c6631e6c8d763bb3ff23b1d0d20",
-        rawBytes = 14_782_214_144L,
-        rawSha256 = "6c089f2d043d60f34b40dd58ad44f88621163163c1664121753311a115da8d7c",
+        gzName = "OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz",
+        gzBytes = 5_939_048_976L,
+        gzSha256 = "8135275b0338615c70026a75b99b8eb231b01688178d96a4d45924313dc15005",
+        rawBytes = 11_844_722_688L,
+        rawSha256 = "a1f1aa9c00d4388dfd582144c0bf5c59fda17f9c2da35dfbe6bef6dd1b1713df",
         testedOn = null,
         cpuRequired = emptyList(),
         cpuUsedByApps = listOf("sve2", "sme"),
         googleServices = true,
         family = SystemFamily.COLOROS,
-    )
-
-    /**
-     * Google's Pixel 11 Fold system (yogi, `google/yogi/yogi:17/CD1A.261005.003.B1`),
-     * built with MysticGSI (`scripts/build-gsi.sh --type pixel`,
-     * `out/oneos-pixel-yogi.img`; docs/pixel-guest.md). Runs 41-44 booted it on
-     * the Z Fold (F8U) from scripts/deploy-phone.sh; its set stages GmsCore.
-     */
-    val PIXEL_YOGI = ImageRef(
-        id = ID_PIXEL_YOGI,
-        label = "Pixel 11 Fold, yogi build",
-        shortName = "Pixel 11 Fold",
-        name = "Pixel 11 Fold",
-        variant = null,
-        blurb = "Google's system from the Pixel 11 Fold, with Google Play and Google's apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CD1A.261005.003.B1",
-        gzName = "OneOS_Pixel11Fold_Full_ZFold8.img.gz",
-        gzBytes = 3_288_346_862L,
-        gzSha256 = "8fbe950c47629c439af0807fc6bbb2afa29308c65c215849bcfa7a01f6b9290d",
-        rawBytes = 6_559_223_808L,
-        rawSha256 = "8b303c37916288545b3b4a317c368d89680b5c3ce09873dc764381ddd0e32830",
-        testedOn = "Z Fold (F8U)",
-        // Disassembly of the image's /system/bin/bootstrap/linker64 (2026-10-24,
-        // llvm-objdump; MysticGSI's build warning names MOPS and SME there, SVE/SVE2
-        // in /system/bin/init): unguarded SVE in the loader itself (__linker_init,
-        // ElfReader::Load, load_library, linker_memcpy) and SVE2 (MATCH in
-        // android::base::Split, EOR3, XAR), so the image is built for an SVE2 CPU.
-        // SME only in compiler-rt's SME state routines, each behind the CPU feature
-        // bit, and MOPS only in the memmove/memset ifunc variants: it booted on the
-        // F8U's SM8850, which has SVE, SVE2 and SME but no MOPS or SME2. No app or
-        // library scan beyond the loader.
-        cpuRequired = listOf("sve", "sve2"),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.PIXEL,
-    )
-
-    /**
-     * Google's Pixel 11 Pro system (kodiak, `CD1A.261005.003.B1`, the same build
-     * as the Pixel 11 Fold's), from 0.4.10 for the Galaxy S26 Ultra: the factory
-     * image, MysticGSI `--type pixel --no-debloat`, then Pixel Camera,
-     * PixelCameraServices, PixelDisplayService and grilservice removed, as for the
-     * Fold's full image. Its system code uses SVE in every process (RefBase's
-     * constructor), so only SM8850 phones take it. Untested.
-     */
-    val PIXEL_KODIAK = ImageRef(
-        id = ID_PIXEL_KODIAK,
-        label = "Pixel 11 Pro, kodiak build",
-        shortName = "Pixel 11 Pro",
-        name = "Pixel 11 Pro",
-        variant = null,
-        blurb = "Google's system from the Pixel 11 Pro, with Google Play and Google's apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CD1A.261005.003.B1",
-        gzName = "OneOS_Pixel11Pro_Full_S26U.img.gz",
-        gzBytes = 3_266_985_222L,
-        gzSha256 = "ee9b6005a086627220841618ea2edaa278c4e153460f7f947fc7fc9dea8d727c",
-        rawBytes = 6_529_871_872L,
-        rawSha256 = "ac661a520263fa73a2b9996f19763350457b1558863d1dc15326a365ce1784c6",
-        testedOn = null,
-        cpuRequired = listOf("sve", "sve2"),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.PIXEL,
-    )
-
-    /**
-     * Google's Pixel 9 Pro XL system (komodo, `google/komodo/komodo:17/CP3A.261005.005`),
-     * from 0.4.22 for the phones without SVE (Galaxy S25 Ultra, S25, S25+, S24
-     * Ultra): the factory image (owner's link), MysticGSI `--type pixel
-     * --no-debloat`, then Pixel Camera, PixelCameraServices, PixelDisplayService
-     * and grilservice removed, as for the Pixel 11 images. Disassembly
-     * (llvm-objdump, 2026-10-26) finds no SVE in libutils, libbinder, libhwui,
-     * libgui, libandroid_runtime, init, surfaceflinger, servicemanager,
-     * app_process64 or the boot image; the loader's only SVE (two cntd, which
-     * MysticGSI's build warning names) is in compiler-rt's SME state routines,
-     * behind the CPU feature bit. No app or library scan beyond those. Untested.
-     */
-    val PIXEL_KOMODO = ImageRef(
-        id = ID_PIXEL_KOMODO,
-        label = "Pixel 9 Pro XL, komodo build",
-        shortName = "Pixel 9 Pro XL",
-        name = "Pixel 9 Pro XL",
-        variant = null,
-        blurb = "Google's system from the Pixel 9 Pro XL, with Google Play and Google's apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP3A.261005.005",
-        gzName = "OneOS_Pixel9ProXL_Full_S25U.img.gz",
-        gzBytes = 2_925_465_896L,
-        gzSha256 = "b49a3f8e8825241083d564c6e49118e59049f5bc887443e19411909e6d770266",
-        rawBytes = 5_837_496_320L,
-        rawSha256 = "2ef2dfe164dc6cac44c574696da474e71a01d9a769eda9c1a265d018c1d45a5c",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.PIXEL,
     )
 
     /**
@@ -380,68 +238,6 @@ object Images {
         googleServices = true,
         presentsGms = true,
         family = SystemFamily.INFINITYX,
-    )
-
-    /**
-     * Xiaomi's HyperOS from the Xiaomi 18 Fold (lhasa, CN OTA OS4.0.26.0.XPNCNXM,
-     * `CP2A.260605.016`), MysticGSI's HyperOS patch set
-     * (`mysticgsi/out/oneos-hyperos-lhasa`). Local builds only up to 0.4.30;
-     * from 0.4.31 on every phone (owner, 2026-10-29: "Allow all users to try",
-     * made for the Z Fold8 Ultra and Z Fold8). Guarded like the other images,
-     * plus Xiaomi's own framework (docs/hyperos.md); no gvld pins yet, so Back
-     * to One UI restarts the phone. The CPU scan found MOPS only in the linker
-     * and libc ifunc variants, as in the Find N6 image. Untested.
-     */
-    val HYPEROS_LHASA = ImageRef(
-        id = ID_HYPEROS_LHASA,
-        label = "HyperOS, Xiaomi 18 Fold build",
-        shortName = "Xiaomi 18 Fold",
-        name = "HyperOS",
-        variant = null,
-        blurb = "Xiaomi's system from the Xiaomi 18 Fold. No Google apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz",
-        gzBytes = 4_666_011_150L,
-        gzSha256 = "745e43c2d116c4277af06b65c5d8fbaefec11731dcc23f0c067631fce04554a3",
-        rawBytes = 7_749_939_200L,
-        rawSha256 = "269309b8869d4de41c5c852d230b4b7075b8ff733d9244f4fb868ec7109baeac",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = false,
-        family = SystemFamily.HYPEROS,
-    )
-
-    /**
-     * HyperOS 4 Global (0.5.27, tested on the Galaxy A36): Xiaomi's global build OS4.0.5.0.XFRMIXM
-     * (`CP2A.260605.016`), MysticGSI's HyperOS patch set (`mysticgsi/out/oneos-hyperos-hongkong`). Google
-     * services: GmsCore and the Play Store are ordinary priv-apps in its product partition (as in the Nothing
-     * image), and its set also stages `gmssystem_payload.img`, so sessions present that GmsCore as on the
-     * One UI 9.5 image ([presentsGms]): Google services cannot be hidden for a launch.
-     */
-    val HYPEROS_HONGKONG = ImageRef(
-        id = ID_HYPEROS_HONGKONG,
-        label = "HyperOS 4 Global",
-        shortName = "HyperOS 4 Global",
-        name = "HyperOS 4",
-        variant = null,
-        blurb = "Xiaomi's HyperOS 4 global build. With Google apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_HyperOS4_Global.img.gz",
-        gzBytes = 5_626_496_228L,
-        gzSha256 = "c9dbf413b8d4cd14387b2cac68b6d5a62a160c920f7b63dc55f07216828258b7",
-        rawBytes = 10_482_176_000L,
-        rawSha256 = "29083fa42c8144637066015d9648f9c927ddf761eefdf78989024e88f13e1721",
-        testedOn = "Galaxy A36",
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.HYPEROS,
     )
 
     /**
@@ -510,100 +306,6 @@ object Images {
         // GmsCore in its product gmssystem APEX, Pixel's layout (the Metroid build's is a priv-app).
         presentsGms = true,
         family = SystemFamily.NOTHING,
-    )
-
-    /**
-     * OxygenOS 16 (0.4.67, experimental): OnePlus's Android 16 system from the CPH2745 (OP611FL1,
-     * 16.0.10.601(EX01), security patch 2026-09-01), for the Galaxies still on One UI 8.0/8.5 (SDK 36).
-     * Its own family: its data must never reach an Android 17 ColorOS session, nor ColorOS 17's this
-     * one. The core binaries hold no instruction past ARMv8.2 (only bti hints).
-     */
-    val OXYGEN16 = ImageRef(
-        id = ID_OXYGEN16,
-        label = "OxygenOS 16, OnePlus CPH2745 build",
-        shortName = "OxygenOS 16",
-        name = "OxygenOS 16",
-        variant = null,
-        blurb = "OnePlus's Android 16 system, for phones on One UI 8. Experimental. With Google apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 36,
-        buildId = "BP2A.250605.015",
-        gzName = "OneOS_OxygenOS16_CPH2745.img.gz",
-        gzBytes = 6_169_117_525L,
-        gzSha256 = "21e9b1fe37adb0ce4820610f017cdcce6373457c435aa242262b2e4ed214c5f0",
-        rawBytes = 12_273_344_512L,
-        rawSha256 = "dafbb026f97692b7d59b8f4ae2f46773e88e0d5bf0e1fee46b3636ff56b06e90",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        family = SystemFamily.OXYGENOS,
-    )
-
-    /**
-     * ColorOS 17 for tablets (0.5.41, testing; called OxygenOS 17 until 0.5.42: OnePlus ships no OxygenOS 17,
-     * the build is oplusrom 17.0, owner 2026-11-24): OnePlus's Android 17 system from the OnePlus Pad 4 OTA
-     * (OPD2514 / OP657AL1, OPD2514_11.C.08_1080_202610220019, CP2A.260605.016, security patch 2026-09-01),
-     * the only system Galaxy Tabs on One UI 9 are offered (owner, 2026-11-24). MysticGSI --no-debloat
-     * --type=oxygenos from system, system_ext, product, odm and the eight my_* partitions. The bionic
-     * linker's MOPS/SME/SVE2 routines run only when the CPU reports them.
-     */
-    val OXYGEN17_PAD = ImageRef(
-        id = ID_OXYGEN17_PAD,
-        label = "ColorOS 17, OnePlus Pad 4 build",
-        shortName = "ColorOS 17",
-        name = "ColorOS 17",
-        variant = "tablet",
-        blurb = "OnePlus's Android 17 tablet system, for Galaxy Tabs on One UI 9. Testing. With Google apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_OxygenOS17_Pad4.img.gz",
-        gzBytes = 5_823_156_363L,
-        gzSha256 = "015852af3c161867f764b47a18008de1d581681e300fac8f358a4e4ed8717183",
-        rawBytes = 11_920_068_608L,
-        rawSha256 = "3fd6ea6021333e942c985067e8d2fdf4ce6f28494cdfb182b07a76b07233c81c",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        // Still the OxygenOS family: its data has OnePlus's membership app (StageStatus.OXYGENOS_WORD,
-        // oneos_root.sh data_family), and the ids and file names stay as hosted. Only the name and the
-        // artwork (OsArtworkView, SystemsActivity) are ColorOS's.
-        family = SystemFamily.OXYGENOS,
-    )
-
-    /**
-     * OriginOS 7 (0.4.73, experimental): vivo's Android 17 system from the CN PD2609MA build
-     * (CP2A.260605.016, 260919185055, security patch 2026-09-01; ro.vivo.os.build.display.id
-     * "OriginOS 7"), for the Snapdragon S25/S26 series and the Z Fold7, Fold8 and Fold8 Ultra;
-     * 0.4.82 also the Snapdragon S24 and S23 phones, 0.4.83 the Exynos S24 and S24+ (untested there, Profiles.kt). Play
-     * services from the image's own gmssystem payload, the Play Store from One UI's copy (a CN
-     * build has only the 2022 updater stub). Its own family: vivo's data is not ColorOS's. The
-     * core binaries hold no SVE; libjxl, MediaTek's TFLite and some app libraries may use it
-     * (docs/originos.md, the host check). Tested on the Z Fold8 Ultra (runs 13-24).
-     */
-    val ORIGINOS7 = ImageRef(
-        id = ID_ORIGINOS7,
-        label = "OriginOS 7, vivo PD2609MA build",
-        shortName = "OriginOS 7",
-        name = "OriginOS 7",
-        variant = null,
-        blurb = "vivo's Android 17 system, for the S23 to S26 series and the Z Fold7 and Fold8 phones. Experimental. With Google apps.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_OriginOS7_PD2609MA.img.gz",
-        gzBytes = 8_548_707_904L,
-        gzSha256 = "f55cf849b1c0510d633595bc7d74946c650da628d110a370684e390c8fdb61ad",
-        rawBytes = 15_998_222_336L,
-        rawSha256 = "9eab3c6de0938a8f31a96be0bfdc9d2c511198aa40704e0206bd633becfdd8ee",
-        testedOn = "Galaxy Z Fold8 Ultra",
-        cpuRequired = emptyList(),
-        cpuUsedByApps = listOf("sve", "sve2"),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.ORIGINOS,
     )
 
     /**
@@ -678,71 +380,6 @@ object Images {
     val DATA_UPGRADES: Map<String, String> = mapOf(ID_FIND_X9U_IN to ID_FIND_X9U_IN_1105)
 
     /**
-     * PixelOS 17 (0.5.35, untested): PixelOS's official Android 17 (SDK 37) build for the POCO F7 / Redmi Turbo 4 Pro
-     * (onyx, PixelOS_onyx-17.0-20261115-0723, CP2A.260605.016, security patch 2026-11-01), a source-built AOSP system
-     * with Google's apps and the Pixel launcher, prepared with MysticGSI (--type=custom: its build.prop keeps the
-     * onyx tree's ro.miui.ui.version.* props, which made MysticGSI take it for MIUI; OneOS tells HyperOS by
-     * miui-services.jar, which it lacks). The Pixel-style system for the ARMv8.2 Galaxy A series: Google's Pixel 9 Pro XL
-     * build has PAuth retaa and RCpc2 ldapur in its linker and stops at once there, this one has neither (llvm-objdump on
-     * linker64, libc, libutils, libbinder, libhwui, surfaceflinger, init). Google services from its own gmssystem payload,
-     * presented as on the Pixel images. Pixel data is the family's (the Pixel launcher).
-     */
-    val PIXELOS_ONYX = ImageRef(
-        id = ID_PIXELOS_ONYX,
-        label = "PixelOS 17, POCO F7 build",
-        shortName = "PixelOS",
-        name = "PixelOS",
-        variant = null,
-        blurb = "PixelOS (Android 17): the Pixel experience with Google's apps, built for the Galaxy A series' CPUs.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_PixelOS17_POCOF7.img.gz",
-        gzBytes = 2_556_059_879L,
-        gzSha256 = "4362ae40bb217d9a51934d5e48f6678d460c0152327f74db654f3c4f9930f7ca",
-        rawBytes = 5_046_312_960L,
-        rawSha256 = "7913053cc74036ad5df18d188c4b47411856e4ea1b2b94389ce567f15489cdf3",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        // A custom ROM, not Google's Pixel software (owner, 11-21): a family, card and artwork of its own.
-        family = SystemFamily.PIXELOS,
-    )
-
-    /**
-     * Evolution X 12.4 (0.5.56, testing on the Galaxy A36): the Redmi Note 13 Pro 5G (garnet) build
-     * EvolutionX-17.0-20261117-garnet-12.4-Official, LineageOS-based with Google's apps and the Pixel launcher, prepared
-     * with MysticGSI (--type=custom --no-debloat). garnet's Snapdragon 7s Gen 2 has the A36's Cortex-A78/A55 cores (ARMv8.2):
-     * no PAuth retaa or RCpc2 ldapur in linker64, libc, libutils, libbinder, libhwui, surfaceflinger, init or
-     * libandroid_runtime (objdump). Google services from its own gmssystem payload. In the Pixel family for the A36 test
-     * (the A36 has no other Pixel-family image); its data is told by org.evolution.updater (oneos_root.sh data_family).
-     */
-    val EVOX_GARNET = ImageRef(
-        id = ID_EVOX_GARNET,
-        label = "Evolution X 17, Redmi Note 13 Pro build",
-        shortName = "Evolution X",
-        name = "Evolution X",
-        variant = null,
-        blurb = "Evolution X (Android 17): Pixel style with deep customization, built for the Galaxy A series' CPUs.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "CP2A.260605.016",
-        gzName = "OneOS_EvolutionX17_RedmiNote13Pro.img.gz",
-        gzBytes = 3_224_316_422L,
-        gzSha256 = "1eb2c32d932f4c0fbbee8624dcb02251aaa689a5e32c924eadea0d17a2beeb9f",
-        rawBytes = 6_170_165_248L,
-        rawSha256 = "1e6b04abd7bfcc6b5bc56171cc17f5f98f70db016f96eaa7118060ece3b8845b",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        presentsGms = true,
-        family = SystemFamily.PIXEL,
-    )
-
-    /**
      * Android 18 Developer Preview (testing on the Galaxy A36, owner 12-05: "Android18 is up. Wanna try it on A36"):
      * Google's own GSI with Google's apps, gsi_gms_arm64-exp-DP21.261120.006 from developer.android.com (SDK 37.2,
      * security patch 2026-11-05), prepared with MysticGSI (--type=custom, no debloat). Its linker64 carries MOPS, SME and
@@ -773,39 +410,7 @@ object Images {
         family = SystemFamily.PIXEL,
     )
 
-    /**
-     * Android 18 Developer Preview for the Pixel 7 (testing on the Galaxy A36, owner 12-05: "this GSI seems very basic.
-     * Could we maybe try Pixel's firmware"): Google's factory image panther_beta-dp21.261120.006 (system, system_ext,
-     * product), prepared with MysticGSI (--type=pixel, no debloat). The Pixel 7's Tensor G2 has the A36's core generation
-     * (Cortex-X1/A78/A55): no PAuth retaa/braa or RCpc2 ldapur in linker64, libc, libbinder, libhwui, surfaceflinger, init
-     * or libandroid_runtime (the Pixel 9 builds stop on those). The same DP21 platform as [ANDROID18_GSI], so the same
-     * preview handling; Google's apps from its product partition. Pixel family for its data, a card of its own.
-     */
-    val PIXEL18_PANTHER = ImageRef(
-        id = ID_PIXEL18_PANTHER,
-        label = "Pixel 18 (Android 18 Developer Preview, Pixel 7 build)",
-        shortName = "Pixel 18",
-        name = "Pixel 18",
-        variant = null,
-        blurb = "Android 18 Developer Preview with the full Pixel experience, from the Pixel 7's build. A preview: expect rough edges.",
-        downloadUrl = SHARED_FOLDER_URL,
-        sdk = 37,
-        buildId = "DP21.261120.006",
-        gzName = "OneOS_Pixel7_Android18_DP21.img.gz",
-        gzBytes = 3_300_412_688L,
-        gzSha256 = "ee241b04ddaf599c4a4f0458279fd810d87d129377bc33a0019896ac2cdba95e",
-        rawBytes = 6_322_204_672L,
-        rawSha256 = "8c3185baffaba2844286de8d9c8a1aaf5d7da3685b48abfb3a4bc866d68bc0e1",
-        testedOn = null,
-        cpuRequired = emptyList(),
-        cpuUsedByApps = emptyList(),
-        googleServices = true,
-        // Google Play services from its product APEX, staged as gmssystem_payload.img (as PixelOS).
-        presentsGms = true,
-        family = SystemFamily.PIXEL,
-    )
-
-    val ALL: List<ImageRef> = listOf(FIND_N6, FIND_X9U_IN_1105, PIXEL_YOGI, PIXEL_KODIAK, PIXEL_KOMODO, INFINITYX, HYPEROS_LHASA, HYPEROS_HONGKONG, NOTHING_METROID, NOTHING_ASTEROIDS, OXYGEN16, OXYGEN17_PAD, ORIGINOS7, LINEAGE24, ONEUI95, PIXELOS_ONYX, EVOX_GARNET, ANDROID18_GSI, PIXEL18_PANTHER)
+    val ALL: List<ImageRef> = listOf(FIND_X9U_IN_1105, INFINITYX, NOTHING_METROID, NOTHING_ASTEROIDS, LINEAGE24, ONEUI95, ANDROID18_GSI)
 
     fun byId(id: String, images: List<ImageRef> = ALL): ImageRef? = images.firstOrNull { it.id == id }
 

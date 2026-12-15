@@ -32,7 +32,6 @@ object GuestFeatures {
         val out = mutableListOf<Flag>()
         if (imageId == Images.ID_ONEUI95) out += Flag.MEDIA_CHIP
         if (Images.byId(imageId)?.gmsHideable == true) out += Flag.GOOGLE_APPS
-        if (imageId == Images.ID_PIXEL18_PANTHER) out += Flag.NOW_PLAYING
         return out
     }
 

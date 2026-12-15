@@ -7,8 +7,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ImagesTest {
-    private val n6 = Images.FIND_N6
-    private val pixel = Images.PIXEL_YOGI
+    // OneOSLite: the Find N6 and Pixel Fold images are gone; in these tests the two systems the Z Fold (F8U) takes first play their roles.
+    private val n6 = Images.INFINITYX
+    private val pixel = Images.NOTHING_METROID
+    private val asteroids = Images.NOTHING_ASTEROIDS
+
+    /** "the A image (a.gz) or the B image (b.gz)": the text a refusal names what a phone takes with. */
+    private fun takesText(p: PhoneProfile) = p.images().joinToString(" or ") { "the " + it.shortName + " image (" + it.gzName + ")" }
     private val xin = Images.FIND_X9U_IN_1105
 
     /** A sample of an image an earlier build took (none is retired in 0.4.11). */
@@ -23,41 +28,18 @@ class ImagesTest {
     @Test
     fun builtInTable() {
 
-        assertEquals("coloros17-findn6", n6.id)
-        assertEquals("OneOS_ColorOS17_FindN6_Global.img.gz", n6.gzName)
-        // 0.4.38: the global build (CPH2765 EX01, no debloat), 2026-11-01.
-        assertEquals(7_213_271_568L, n6.gzBytes)
-        assertEquals("b3061160ab3fdb37cd491e94c05e41238898320c1a5efb016debabc20991f3ee", n6.gzSha256)
-        assertEquals(Images.SHARED_FOLDER_URL, n6.downloadUrl)
-        assertEquals(14_829_686_784L, n6.rawBytes)
-        assertEquals("eec6c10581657b17f3164d6f964c749b351c4a7ec07233840da5f6a0ce28a47c", n6.rawSha256)
-        // The typical size the space hints quote stays the CN build's; a chosen image uses its own.
-        assertTrue(n6.rawBytes > SpaceRule.TYPICAL_IMAGE_BYTES)
 
-        // 0.3.7: the Pixel 11 Fold image, verified on the server (gunzip of the .gz == image, 2026-10-24).
-        assertEquals("pixel11fold-yogi", pixel.id)
-        assertEquals("OneOS_Pixel11Fold_Full_ZFold8.img.gz", pixel.gzName)
-        assertEquals(3_288_346_862L, pixel.gzBytes)
-        assertEquals("8fbe950c47629c439af0807fc6bbb2afa29308c65c215849bcfa7a01f6b9290d", pixel.gzSha256)
-        assertEquals(6_559_223_808L, pixel.rawBytes)
-        assertEquals("8b303c37916288545b3b4a317c368d89680b5c3ce09873dc764381ddd0e32830", pixel.rawSha256)
-        assertEquals("CD1A.261005.003.B1", pixel.buildId)
-        assertEquals("Pixel 11 Fold", pixel.name)
-        assertEquals(null, pixel.variant)
-        assertEquals("Z Fold (F8U)", pixel.testedOn)
-        assertEquals(6_559_223_808L - (1L shl 32), pixel.gzIsize)
-        // Its loader is built for SVE2 (the disassembly of its linker64); SME and MOPS have fallbacks.
-        assertEquals(listOf("sve", "sve2"), pixel.cpuRequired)
-        assertEquals(emptyList<String>(), pixel.cpuUsedByApps)
         // The Pixel images and Infinity-X (0.4.27) have Google services and their sessions present them; the
         // Find X9 Ultra IN build, Nothing OS (0.4.33) and the Find N6 global build (0.4.38) have them in the
         // image and a launch may hide them
         // (Nothing's are product/priv-app GmsCore, Phonesky, GooglePartnerSetup, GoogleRestore, ConfigUpdater
         // and system_ext/priv-app GoogleServicesFramework: six folders guest_prepare.sh's patterns cover).
         assertEquals(
-            listOf(n6, xin, pixel, Images.PIXEL_KODIAK, Images.PIXEL_KOMODO, Images.INFINITYX, Images.HYPEROS_HONGKONG, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.OXYGEN16, Images.OXYGEN17_PAD, Images.ORIGINOS7, Images.LINEAGE24, Images.ONEUI95, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.ANDROID18_GSI, Images.PIXEL18_PANTHER),
+            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI),
             Images.ALL.filter { it.googleServices },
         )
+        assertEquals(listOf(Images.ONEUI95), Images.ALL.filter { it.presentsGms && it.family == SystemFamily.ONEUI })
+        assertEquals(listOf(xin, Images.NOTHING_METROID, Images.LINEAGE24, Images.ANDROID18_GSI), Images.ALL.filter { it.gmsHideable })
         // 0.5.06: LineageOS 24 has none of its own: its Google apps are One UI's, laid over the guest at session time
         // (guest_google.sh, set "lineage"), as for the ColorOS images, so a launch may hide them (root's IMAGES_GMS)
         // and none is presented from a payload.
@@ -91,47 +73,10 @@ class ImagesTest {
         assertTrue(oneui.presentsGms)
         assertFalse(oneui.gmsHideable)
         assertEquals(SystemFamily.ONEUI, oneui.family)
-        // 0.4.73: OriginOS 7 presents the Play services of its own gmssystem payload, as the Pixel images.
-        assertEquals(listOf(pixel, Images.PIXEL_KODIAK, Images.PIXEL_KOMODO, Images.INFINITYX, Images.HYPEROS_HONGKONG, Images.NOTHING_ASTEROIDS, Images.ORIGINOS7, Images.ONEUI95, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER), Images.ALL.filter { it.presentsGms })
-        assertEquals(listOf(n6, xin, Images.NOTHING_METROID, Images.OXYGEN16, Images.OXYGEN17_PAD, Images.LINEAGE24, Images.ANDROID18_GSI), Images.ALL.filter { it.gmsHideable })
-        assertTrue(pixel.copy(presentsGms = false).gmsHideable)
         assertEquals(
-            listOf(n6, xin, pixel, Images.PIXEL_KODIAK, Images.PIXEL_KOMODO, Images.INFINITYX, Images.HYPEROS_LHASA, Images.HYPEROS_HONGKONG, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.OXYGEN16,
-                Images.OXYGEN17_PAD, Images.ORIGINOS7, Images.LINEAGE24, Images.ONEUI95, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.ANDROID18_GSI, Images.PIXEL18_PANTHER),
+            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI),
             Images.ALL,
         )
-        // 0.4.67: OxygenOS 16 is the one SDK 36 image, of its own family; nothing past ARMv8.2 in its core binaries.
-        assertEquals(listOf(Images.OXYGEN16), Images.ALL.filter { it.sdk == 36 })
-        assertEquals(SystemFamily.OXYGENOS, Images.OXYGEN16.family)
-        assertEquals(emptyList<String>(), Images.OXYGEN16.cpuRequired)
-        // HyperOS (docs/hyperos.md): on the shared folder from 0.4.31; its own system family.
-        val hyper = Images.HYPEROS_LHASA
-        assertEquals("hyperos-lhasa", hyper.id)
-        assertEquals("OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz", hyper.gzName)
-        assertEquals(4_666_011_150L, hyper.gzBytes)
-        assertEquals("745e43c2d116c4277af06b65c5d8fbaefec11731dcc23f0c067631fce04554a3", hyper.gzSha256)
-        assertEquals(7_749_939_200L, hyper.rawBytes)
-        assertEquals("269309b8869d4de41c5c852d230b4b7075b8ff733d9244f4fb868ec7109baeac", hyper.rawSha256)
-        assertEquals(Images.SHARED_FOLDER_URL, hyper.downloadUrl)
-        assertEquals(null, hyper.testedOn)
-        assertEquals(SystemFamily.HYPEROS, hyper.family)
-        assertEquals("HyperOS (Android 17)", hyper.displayName)
-        // HyperOS 4 Global (0.5.27): Xiaomi's global build, with Google apps (GmsCore presented from its gmssystem payload).
-        val hk = Images.HYPEROS_HONGKONG
-        assertEquals("hyperos-hongkong", hk.id)
-        assertEquals("HyperOS 4 Global", hk.label)
-        assertEquals("HyperOS 4", hk.name)
-        assertEquals("OneOS_HyperOS4_Global.img.gz", hk.gzName)
-        assertEquals(5_626_496_228L, hk.gzBytes)
-        assertEquals("c9dbf413b8d4cd14387b2cac68b6d5a62a160c920f7b63dc55f07216828258b7", hk.gzSha256)
-        assertEquals(10_482_176_000L, hk.rawBytes)
-        assertEquals("29083fa42c8144637066015d9648f9c927ddf761eefdf78989024e88f13e1721", hk.rawSha256)
-        assertEquals("CP2A.260605.016", hk.buildId)
-        assertEquals(37, hk.sdk)
-        assertEquals(Images.SHARED_FOLDER_URL, hk.downloadUrl)
-        assertEquals("Galaxy A36", hk.testedOn)
-        assertEquals(SystemFamily.HYPEROS, hk.family)
-        assertTrue(hk.googleServices && hk.presentsGms && !hk.gmsHideable)
         // Nothing OS 5.0 (docs/nothing.md): built here from the Metroid (A024) firmware with MysticGSI,
         // its own system family, untested on a phone. Its loader uses SVE/SVE2, as the Pixel 11 builds do.
         val nothing = Images.NOTHING_METROID
@@ -151,15 +96,18 @@ class ImagesTest {
         assertEquals(6_067_867_648L - (1L shl 32), nothing.gzIsize)
         // 0.4.11: the Find X9 Ultra IN build is back (0.3.3-0.3.6, dropped in 0.3.7); 0.5.10: the November build is the only one.
         assertEquals("coloros17-findx9u-in-1105", xin.id)
-        assertEquals("OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz", xin.gzName)
-        assertEquals(7_102_560_387L, xin.gzBytes)
-        assertEquals("43eeb00bcb7105c406d5fe299259fb8e84568c6631e6c8d763bb3ff23b1d0d20", xin.gzSha256)
-        assertEquals(14_782_214_144L, xin.rawBytes)
-        assertEquals("6c089f2d043d60f34b40dd58ad44f88621163163c1664121753311a115da8d7c", xin.rawSha256)
+        assertEquals("OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz", xin.gzName)
+        assertEquals(5_939_048_976L, xin.gzBytes)
+        assertEquals("8135275b0338615c70026a75b99b8eb231b01688178d96a4d45924313dc15005", xin.gzSha256)
+        assertEquals(11_844_722_688L, xin.rawBytes)
+        assertEquals("a1f1aa9c00d4388dfd582144c0bf5c59fda17f9c2da35dfbe6bef6dd1b1713df", xin.rawSha256)
         assertEquals(null, xin.testedOn)
-        assertEquals(xin, Images.byGzSize(7_102_560_387L))
-        assertEquals(xin, Images.byRawSize(14_782_214_144L))
-        assertEquals("Find X9 Ultra IN (Nov)", Images.shortName(xin.id))
+        assertEquals(xin, Images.byGzSize(5_939_048_976L))
+        assertEquals(xin, Images.byRawSize(11_844_722_688L))
+        // OneOSLite: the full 14.78 GB build (OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz) is not accepted.
+        assertNull(Images.byGzSize(7_102_560_387L))
+        assertNull(Images.byRawSize(14_782_214_144L))
+        assertEquals("Find X9 Ultra IN (Nov, Lite)", Images.shortName(xin.id))
         // 0.5.10: the first Find X9 Ultra IN build is retired: still known by name, no longer a table image,
         // and its stage's data may be kept for the November build (and for nothing else, never back).
         assertNull(Images.byId(Images.ID_FIND_X9U_IN))
@@ -172,35 +120,22 @@ class ImagesTest {
         assertEquals(listOf("coloros17-findx9u", "coloros17-findx9u-in"), Images.RETIRED.map { it.id })
         assertEquals(ImageIdentifier.R_RETIRED, ImageIdentifier.identify(ImageFileCheck("OneOS_ColorOS17_FindX9Ultra_S26U.img.gz", 5_290_346_735L), Profiles.S_ULTRA_8850).finding.reason)
         assertEquals("Find X8 Ultra", Images.shortName(old.id, retired = listOf(old)))
-        assertEquals("Find N6", Images.shortName(n6.id))
         assertEquals("not-an-image", Images.shortName("not-an-image"))
-        // Guest data stays with its own system (0.3.7): the ColorOS builds and the Pixel images.
+        // Guest data stays with its own system (0.3.7): ColorOS, Infinity-X, Nothing OS, LineageOS, One UI, and Android 18 (Pixel family for its data).
         assertEquals(
-            listOf(
-                SystemFamily.COLOROS, SystemFamily.COLOROS,
-                SystemFamily.PIXEL, SystemFamily.PIXEL, SystemFamily.PIXEL,
-                SystemFamily.INFINITYX, SystemFamily.HYPEROS, SystemFamily.HYPEROS, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.OXYGENOS, SystemFamily.OXYGENOS, SystemFamily.ORIGINOS, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXELOS, // 0.5.35: PixelOS its own family
-                SystemFamily.PIXEL, // 0.5.56: Evolution X in the Pixel family for the A36 test
-                SystemFamily.PIXEL, // Android 18 Developer Preview (Google's GSI) in the Pixel family for its data
-                SystemFamily.PIXEL, // Android 18 Developer Preview, Pixel 7 build
-            ),
+            listOf(SystemFamily.COLOROS, SystemFamily.INFINITYX, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXEL),
             Images.ALL.map { it.family },
         )
-        // The Pixel 9 Pro XL image (0.4.22) needs no SVE, unlike the Pixel 11 builds.
-        assertEquals(emptyList<String>(), Images.PIXEL_KOMODO.cpuRequired)
-        assertEquals(listOf("sve", "sve2"), Images.PIXEL_KODIAK.cpuRequired)
         for (i in Images.ALL) assertEquals(i.id, i.id.startsWith("coloros17-"), i.family == SystemFamily.COLOROS)
 
         for (i in Images.ALL) {
-            // 0.4.67: SDK 37 (One UI 9) for all but OxygenOS 16 (SDK 36, One UI 8); 0.5.41 OxygenOS 17 for tablets is SDK 37.
-            assertEquals(i.id, if (i.id == Images.ID_OXYGEN16) 36 else 37, i.sdk)
+            assertEquals(i.id, 37, i.sdk)
             for (h in listOf(i.gzSha256, i.rawSha256)) assertTrue(h.matches(Regex("[0-9a-f]{64}")))
         }
         // Sizes tell the images apart (the picker identifies by size first).
         val sizes = Images.ALL.flatMap { listOf(it.gzBytes, it.rawBytes) }
         assertEquals(sizes.size, sizes.toSet().size)
         assertEquals(xin, Images.byGzSize(xin.gzBytes))
-        assertEquals(n6, Images.byRawSize(14_829_686_784L))
         assertNull(Images.byGzSize(5_290_346_734L))
         assertTrue(xin.rawMatches(xin.rawBytes, xin.rawSha256.uppercase()))
         assertTrue(!xin.rawMatches(xin.rawBytes - 1, xin.rawSha256))
@@ -245,54 +180,36 @@ class ImagesTest {
 
     @Test
     fun wrongImageForThePhone() {
-        val n6OnS26 = id(ImageFileCheck("OneOS_ColorOS17_FindN6_Global.img.gz", n6.gzBytes, n6.gzSha256, n6.gzBytes))
-        assertEquals(ImageState.WRONG_FOR_PHONE, n6OnS26.state)
-        assertEquals(Level.BLOCK, n6OnS26.finding.level)
+        val asteroidsOnS26 = id(ImageFileCheck(asteroids.gzName, asteroids.gzBytes, asteroids.gzSha256, asteroids.gzBytes))
+        assertEquals(ImageState.WRONG_FOR_PHONE, asteroidsOnS26.state)
+        assertEquals(Level.BLOCK, asteroidsOnS26.finding.level)
         // The BLOCK names every image the phone takes.
-        assertEquals(
-            "This is the Find N6 image; Galaxy S26 Ultra takes the Find X9 Ultra IN (Nov) image (OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz) " +
-                "or the Pixel 11 Pro image (OneOS_Pixel11Pro_Full_S26U.img.gz) " +
-                "or the Infinity-X image (OneOS_InfinityX_FindX9Ultra.img.gz) or the OnePlus 15 image (OneOS_LineageOS24_OnePlus15.img.gz) or the Xiaomi 18 Fold image (OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz) " +
-                "or the HyperOS 4 Global image (OneOS_HyperOS4_Global.img.gz) or the Nothing OS image (OneOS_NothingOS5_Metroid.img.gz) or the OriginOS 7 image (OneOS_OriginOS7_PD2609MA.img.gz) or the PixelOS image (OneOS_PixelOS17_POCOF7.img.gz) or the Evolution X image (OneOS_EvolutionX17_RedmiNote13Pro.img.gz) or the Pixel 18 image (OneOS_Pixel7_Android18_DP21.img.gz) or the Galaxy S26 Ultra image (OneOS_OneUI9.5b2_S26Ultra.img.gz).",
-            n6OnS26.finding.detail,
-        )
-        // The Pixel image is the Fold's only (0.3.7): refused on an S Ultra and the Galaxy S25, by size alone already.
+        assertEquals("This is the " + asteroids.shortName + " image; Galaxy S26 Ultra takes " + takesText(Profiles.S_ULTRA_8850) + ".", asteroidsOnS26.finding.detail)
+        // The Nothing OS A-series build is the A phones only: refused on an S Ultra and the Galaxy S25, by size alone already.
         for (p in listOf(Profiles.S_ULTRA_8850, Profiles.S_ULTRA_8750, Profiles.S_8750)) {
-            for (check in listOf(ImageFileCheck(null, pixel.gzBytes, pixel.gzSha256, pixel.gzBytes), ImageFileCheck(null, pixel.gzBytes))) {
-                val pixelOnBar = ImageIdentifier.identify(check, p)
-                assertEquals(p.id, ImageState.WRONG_FOR_PHONE, pixelOnBar.state)
-                assertEquals(pixel, pixelOnBar.image)
-                assertTrue(pixelOnBar.finding.detail, pixelOnBar.finding.detail.startsWith("This is the Pixel 11 Fold image; ${p.label} takes the Find X9 Ultra IN (Nov) image"))
+            for (check in listOf(ImageFileCheck(null, asteroids.gzBytes, asteroids.gzSha256, asteroids.gzBytes), ImageFileCheck(null, asteroids.gzBytes))) {
+                val onBar = ImageIdentifier.identify(check, p)
+                assertEquals(p.id, ImageState.WRONG_FOR_PHONE, onBar.state)
+                assertEquals(asteroids, onBar.image)
+                assertTrue(onBar.finding.detail, onBar.finding.detail.startsWith("This is the " + asteroids.shortName + " image; " + p.label + " takes the " + xin.shortName + " image"))
             }
         }
-        // The Galaxy Z Fold7 takes the Find N6 image, Infinity-X (0.4.27) and HyperOS (0.4.31), no Pixel: Pixel 11's system code needs
-        // SVE, which SM8750 lacks.
-        val pixelOnFold7 = ImageIdentifier.identify(ImageFileCheck(null, pixel.gzBytes, pixel.gzSha256, pixel.gzBytes), Profiles.FOLD7)
-        assertEquals(ImageState.WRONG_FOR_PHONE, pixelOnFold7.state)
-        assertEquals(
-            "This is the Pixel 11 Fold image; Galaxy Z Fold7 takes the Find N6 image (OneOS_ColorOS17_FindN6_Global.img.gz) " +
-                "or the Infinity-X image (OneOS_InfinityX_FindX9Ultra.img.gz) or the OnePlus 15 image (OneOS_LineageOS24_OnePlus15.img.gz) or the Xiaomi 18 Fold image (OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz) " +
-                "or the HyperOS 4 Global image (OneOS_HyperOS4_Global.img.gz) or the Nothing OS image (OneOS_NothingOS5_Metroid.img.gz) or the OriginOS 7 image (OneOS_OriginOS7_PD2609MA.img.gz) or the Evolution X image (OneOS_EvolutionX17_RedmiNote13Pro.img.gz) or the Galaxy S26 Ultra image (OneOS_OneUI9.5b2_S26Ultra.img.gz).",
-            pixelOnFold7.finding.detail,
-        )
-        // The owner does not want the X9U (CN) image on his Fold; by size alone already.
+        // The Galaxy Z Fold7 takes no ColorOS image (the Find X9 Ultra IN build is for the bar phones), nor the A series' Nothing OS.
+        val xinOnFold7 = ImageIdentifier.identify(ImageFileCheck(null, xin.gzBytes, xin.gzSha256, xin.gzBytes), Profiles.FOLD7)
+        assertEquals(ImageState.WRONG_FOR_PHONE, xinOnFold7.state)
+        assertEquals("This is the " + xin.shortName + " image; Galaxy Z Fold7 takes " + takesText(Profiles.FOLD7) + ".", xinOnFold7.finding.detail)
+        // The owner does not want the X9U image on his Fold; by size alone already.
         for (check in listOf(ImageFileCheck(null, xin.gzBytes, xin.gzSha256, xin.gzBytes), ImageFileCheck(null, xin.gzBytes))) {
             val x9uOnFold = ImageIdentifier.identify(check, Profiles.F8U)
             assertEquals(ImageState.WRONG_FOR_PHONE, x9uOnFold.state)
             assertEquals(Level.BLOCK, x9uOnFold.finding.level)
             assertEquals(xin, x9uOnFold.image)
-            assertEquals(
-                "This is the Find X9 Ultra IN (Nov) image; Z Fold (F8U) takes the Find N6 image (OneOS_ColorOS17_FindN6_Global.img.gz) " +
-                    "or the Pixel 11 Fold image (OneOS_Pixel11Fold_Full_ZFold8.img.gz) or the Infinity-X image (OneOS_InfinityX_FindX9Ultra.img.gz) " +
-                    "or the OnePlus 15 image (OneOS_LineageOS24_OnePlus15.img.gz) or the Xiaomi 18 Fold image (OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz) " +
-                    "or the HyperOS 4 Global image (OneOS_HyperOS4_Global.img.gz) or the Nothing OS image (OneOS_NothingOS5_Metroid.img.gz) or the OriginOS 7 image (OneOS_OriginOS7_PD2609MA.img.gz) or the Evolution X image (OneOS_EvolutionX17_RedmiNote13Pro.img.gz) or the Galaxy S26 Ultra image (OneOS_OneUI9.5b2_S26Ultra.img.gz).",
-                x9uOnFold.finding.detail,
-            )
+            assertEquals("This is the " + xin.shortName + " image; Z Fold (F8U) takes " + takesText(Profiles.F8U) + ".", x9uOnFold.finding.detail)
         }
         // The unpacked image of one the phone does not take: what it takes, not that image's .gz.
-        val rawN6OnS25 = ImageIdentifier.identify(ImageFileCheck("n6.img", n6.rawBytes), Profiles.S_ULTRA_8750)
-        assertEquals(ImageState.UNCOMPRESSED, rawN6OnS25.state)
-        assertTrue(rawN6OnS25.finding.detail.contains("Galaxy S25 Ultra takes"))
+        val rawOnS25 = ImageIdentifier.identify(ImageFileCheck("asteroids.img", asteroids.rawBytes), Profiles.S_ULTRA_8750)
+        assertEquals(ImageState.UNCOMPRESSED, rawOnS25.state)
+        assertTrue(rawOnS25.finding.detail.contains("Galaxy S25 Ultra takes"))
     }
 
     /** Each profile takes its own images (0.3.3; 0.3.7: the Pixel image on the Fold only) and the check says which one the file is. */
@@ -303,36 +220,31 @@ class ImagesTest {
         val ifx = Images.INFINITYX
         // 0.5.06: LineageOS 24 (the OnePlus 15 build) right after Infinity-X on every phone that offers it.
         val lineage = Images.LINEAGE24
-        val hyper = Images.HYPEROS_LHASA
-        val hyperHk = Images.HYPEROS_HONGKONG // 0.5.27: HyperOS 4 Global right after it, on the same phones
         // 0.4.33: Nothing OS on the Z Fold (F8U); 0.4.35 on every SVE + SME phone.
         val nothing = Images.NOTHING_METROID
-        // 0.4.73: OriginOS 7 on the Snapdragon S25/S26 series and the Z Fold7/8 phones; 0.4.82 the Snapdragon S24 and S23 phones;
-        // 0.4.83 the Exynos S24 and S24+.
-        val origin = Images.ORIGINOS7
         val takes = mapOf(
-            Profiles.F8U to listOf(n6, pixel, ifx, lineage, hyper, hyperHk, nothing, origin, Images.EVOX_GARNET, Images.ONEUI95),
-            Profiles.S_ULTRA_8850 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
+            Profiles.F8U to listOf(ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_ULTRA_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
             // 0.4.22: the Pixel 9 Pro XL image on the phones without SVE.
-            Profiles.S_ULTRA_8750 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.S_8750 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.FOLD7 to listOf(n6, ifx, lineage, hyper, hyperHk, nothing, origin, Images.EVOX_GARNET, Images.ONEUI95),
-            Profiles.S_PLUS_8750 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.FOLD8 to listOf(n6, pixel, ifx, lineage, hyper, hyperHk, nothing, origin, Images.EVOX_GARNET, Images.ONEUI95),
-            Profiles.S_8850 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.S_ULTRA_8650 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95), // 0.4.82
-            Profiles.S_8550 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, Images.OXYGEN16, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95), // 0.4.82; 0.4.91 OxygenOS 16; 0.5.19 Nothing OS
-            Profiles.S_9945 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95), // 0.4.83
-            Profiles.S_PLUS_9945 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95), // 0.4.83
-            Profiles.S_FE_9945 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.S_PLUS_8850 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.S_PLUS_9965 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.S_9965 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.FLIP7 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, Images.EVOX_GARNET, Images.ONEUI95),
-            Profiles.A57 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, Images.NOTHING_ASTEROIDS, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.PIXEL18_PANTHER, Images.ONEUI95),
-            Profiles.FLIP5 to listOf(xin, Images.PIXEL_KOMODO, ifx, lineage, hyper, hyperHk, Images.OXYGEN16, nothing, origin, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.ONEUI95), // 0.5.54 Nothing, OxygenOS, PixelOS; 0.5.46 OriginOS; 0.5.57 Evolution X
-            Profiles.FLIP8 to listOf(xin, Images.PIXEL_KODIAK, ifx, lineage, hyper, hyperHk, nothing, Images.EVOX_GARNET, Images.ONEUI95),
-            Profiles.A36 to listOf(xin, ifx, lineage, hyper, hyperHk, Images.NOTHING_ASTEROIDS, Images.PIXELOS_ONYX, Images.EVOX_GARNET, Images.ANDROID18_GSI, Images.PIXEL18_PANTHER, Images.ONEUI95), // 0.4.57: no Pixel 9 Pro XL on ARMv8.2; 0.5.15: Nothing OS (A series); 0.5.35: PixelOS
+            Profiles.S_ULTRA_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.FOLD7 to listOf(ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_PLUS_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.FOLD8 to listOf(ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_ULTRA_8650 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.82
+            Profiles.S_8550 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.82; 0.4.91 OxygenOS 16; 0.5.19 Nothing OS
+            Profiles.S_9945 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.83
+            Profiles.S_PLUS_9945 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.83
+            Profiles.S_FE_9945 to listOf(xin, ifx, lineage, Images.ONEUI95),
+            Profiles.S_PLUS_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_PLUS_9965 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.S_9965 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.FLIP7 to listOf(xin, ifx, lineage, Images.ONEUI95),
+            Profiles.A57 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.ONEUI95),
+            Profiles.FLIP5 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.5.54 Nothing, OxygenOS, PixelOS; 0.5.46 OriginOS; 0.5.57 Evolution X
+            Profiles.FLIP8 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.A36 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.ANDROID18_GSI, Images.ONEUI95), // 0.4.57: no Pixel 9 Pro XL on ARMv8.2; 0.5.15: Nothing OS (A series); 0.5.35: PixelOS
         )
         for ((p, good) in takes) {
             assertEquals(p.id, good, p.images())
@@ -349,30 +261,18 @@ class ImagesTest {
                 }
             }
         }
-        // By size first: the Pixel file before Check file.
+        // By size first: the Nothing OS file before Check file.
         val sized = ImageIdentifier.identify(ImageFileCheck(pixel.gzName, pixel.gzBytes), Profiles.F8U)
         assertEquals(ImageState.NOT_CHECKED, sized.state)
         assertEquals(pixel, sized.image)
-        assertTrue(sized.finding.detail.contains("Pixel 11 Fold image"))
-        // The Pixel size with the Find N6 hash: damaged, not the Find N6 image.
+        assertTrue(sized.finding.detail.contains(pixel.shortName + " image"))
+        // The Nothing OS size with Infinity-X's hash: damaged, not Infinity-X.
         val mixed = ImageIdentifier.identify(ImageFileCheck(null, pixel.gzBytes, n6.gzSha256, pixel.gzBytes), Profiles.F8U)
         assertEquals(ImageState.DAMAGED, mixed.state)
         assertEquals(pixel, mixed.image)
         // Nothing picked: what the phone takes.
-        assertEquals(
-            "Z Fold (F8U) takes the Find N6 image (OneOS_ColorOS17_FindN6_Global.img.gz) or the Pixel 11 Fold image " +
-                "(OneOS_Pixel11Fold_Full_ZFold8.img.gz) or the Infinity-X image (OneOS_InfinityX_FindX9Ultra.img.gz) or the OnePlus 15 image (OneOS_LineageOS24_OnePlus15.img.gz) or the Xiaomi 18 Fold image " +
-                "(OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz) or the HyperOS 4 Global image (OneOS_HyperOS4_Global.img.gz) or the Nothing OS image (OneOS_NothingOS5_Metroid.img.gz) " +
-                "or the OriginOS 7 image (OneOS_OriginOS7_PD2609MA.img.gz) or the Evolution X image (OneOS_EvolutionX17_RedmiNote13Pro.img.gz) or the Galaxy S26 Ultra image (OneOS_OneUI9.5b2_S26Ultra.img.gz)",
-            ImageIdentifier.accepts(Profiles.F8U),
-        )
-        assertEquals(
-            "Galaxy S26 Ultra takes the Find X9 Ultra IN (Nov) image (OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz) " +
-                "or the Pixel 11 Pro image (OneOS_Pixel11Pro_Full_S26U.img.gz) " +
-                "or the Infinity-X image (OneOS_InfinityX_FindX9Ultra.img.gz) or the OnePlus 15 image (OneOS_LineageOS24_OnePlus15.img.gz) or the Xiaomi 18 Fold image (OneOS_HyperOS_Xiaomi18Fold_ZFold8.img.gz) " +
-                "or the HyperOS 4 Global image (OneOS_HyperOS4_Global.img.gz) or the Nothing OS image (OneOS_NothingOS5_Metroid.img.gz) or the OriginOS 7 image (OneOS_OriginOS7_PD2609MA.img.gz) or the PixelOS image (OneOS_PixelOS17_POCOF7.img.gz) or the Evolution X image (OneOS_EvolutionX17_RedmiNote13Pro.img.gz) or the Pixel 18 image (OneOS_Pixel7_Android18_DP21.img.gz) or the Galaxy S26 Ultra image (OneOS_OneUI9.5b2_S26Ultra.img.gz)",
-            ImageIdentifier.accepts(Profiles.S_ULTRA_8850),
-        )
+        assertEquals("Z Fold (F8U) takes " + takesText(Profiles.F8U), ImageIdentifier.accepts(Profiles.F8U))
+        assertEquals("Galaxy S26 Ultra takes " + takesText(Profiles.S_ULTRA_8850), ImageIdentifier.accepts(Profiles.S_ULTRA_8850))
     }
 
     /** Two images of one size (not the case today): the SHA-256 decides, and a match the phone does not take is refused. */
@@ -385,7 +285,7 @@ class ImagesTest {
         val other = ImageIdentifier.identify(ImageFileCheck(null, twin.gzBytes, twin.gzSha256, twin.gzBytes), p, images)
         assertEquals(ImageState.WRONG_FOR_PHONE, other.state)
         assertEquals(twin, other.image)
-        val accepts = p.copy(choices = p.choices + ImageChoice(twin.id, PackageSets.ID_PIXEL_F8U, false))
+        val accepts = p.copy(choices = p.choices + ImageChoice(twin.id, PackageSets.ID_NOTHING_F8U, false))
         assertEquals(twin, ImageIdentifier.identify(ImageFileCheck(null, twin.gzBytes, twin.gzSha256, twin.gzBytes), accepts, images).image)
     }
 
@@ -399,7 +299,7 @@ class ImagesTest {
         assertEquals(ImageState.NOT_CHECKED, sized.state)
         assertEquals(Level.OK, sized.finding.level)
         assertEquals(pixel, sized.image)
-        assertEquals("Pixel 11 Fold image already on this phone", sized.finding.title)
+        assertEquals(pixel.shortName + " image already on this phone", sized.finding.title)
         assertEquals(ImageState.VERIFIED, staged(pixel.rawBytes, pixel.rawSha256).state)
         assertEquals(ImageState.VERIFIED, staged(n6.rawBytes, n6.rawSha256).state)
         assertEquals(n6, staged(n6.rawBytes, n6.rawSha256.uppercase()).image)
@@ -411,13 +311,13 @@ class ImagesTest {
         val cnOnFold = staged(xin.rawBytes)
         assertEquals(ImageState.WRONG_FOR_PHONE, cnOnFold.state)
         assertEquals(Level.BLOCK, cnOnFold.finding.level)
-        assertTrue(cnOnFold.finding.detail.contains("Find X9 Ultra IN (Nov) image; Z Fold (F8U) takes the Find N6 image"))
-        val n6OnS26 = staged(n6.rawBytes, n6.rawSha256, Profiles.S_ULTRA_8850)
-        assertEquals(ImageState.WRONG_FOR_PHONE, n6OnS26.state)
-        assertTrue(n6OnS26.finding.detail, n6OnS26.finding.detail.contains("Galaxy S26 Ultra takes the Find X9 Ultra IN (Nov) image (OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz) or the Pixel 11 Pro image"))
-        val pixelOnS26 = staged(pixel.rawBytes, pixel.rawSha256, Profiles.S_ULTRA_8850)
-        assertEquals(ImageState.WRONG_FOR_PHONE, pixelOnS26.state)
-        assertEquals(pixel, pixelOnS26.image)
+        assertTrue(cnOnFold.finding.detail.contains(xin.shortName + " image; Z Fold (F8U) takes " + takesText(Profiles.F8U)))
+        val asteroidsOnS26 = staged(asteroids.rawBytes, asteroids.rawSha256, Profiles.S_ULTRA_8850)
+        assertEquals(ImageState.WRONG_FOR_PHONE, asteroidsOnS26.state)
+        assertTrue(asteroidsOnS26.finding.detail, asteroidsOnS26.finding.detail.contains("Galaxy S26 Ultra takes " + takesText(Profiles.S_ULTRA_8850)))
+        val android18OnS26 = staged(Images.ANDROID18_GSI.rawBytes, Images.ANDROID18_GSI.rawSha256, Profiles.S_ULTRA_8850)
+        assertEquals(ImageState.WRONG_FOR_PHONE, android18OnS26.state)
+        assertEquals(Images.ANDROID18_GSI, android18OnS26.image)
         // Nothing there, or not a OneOS image.
         assertEquals(Level.BLOCK, staged(null).finding.level)
         assertEquals(ImageState.UNKNOWN, staged(123L).state)
@@ -468,11 +368,11 @@ class ImagesTest {
             assertEquals(p.id, shown.size, shown.toSet().size)
             val names = p.images().map { Images.systemName(it, p) }
             assertEquals(p.id, names.size, names.toSet().size)
-            assertTrue(p.id, p.recommended != null)
+            assertEquals(p.id, p.choices.isNotEmpty(), p.recommended != null)
         }
-        assertEquals("ColorOS 17 · Find N6 global build (Android 17)", n6.displayName)
-        assertEquals("Pixel 11 Fold", pixel.nameWithVariant)
-        assertEquals("Pixel 11 Fold (Android 17)", pixel.displayName)
+        assertEquals("ColorOS 17 · global build, November update, Lite (Android 17)", xin.displayName)
+        assertEquals("Nothing OS 5.0", pixel.nameWithVariant)
+        assertEquals("Nothing OS 5.0 (Android 17)", pixel.displayName)
         assertEquals("Pixel 11 Fold", Images.systemName(pixel, Profiles.F8U))
         // {system}: the name, with the variant only when the phone takes another of that name
         // (the Fold takes ColorOS 17 and Pixel 11 Fold; from 0.4.11 the bar phones take two ColorOS 17 builds).
@@ -485,7 +385,7 @@ class ImagesTest {
         assertEquals("ColorOS 17 · Find N6 global build", Images.systemName(n6, twin))
         assertEquals("the other system", Images.systemName(null))
         // The Fold's recommended system is the one that has run on it.
-        assertEquals(Images.ID_FIND_N6, Profiles.F8U.recommended!!.imageId)
+        assertEquals(Images.ID_INFINITYX, Profiles.F8U.recommended!!.imageId)
         assertEquals(Images.ID_FIND_X9U_IN_1105, Profiles.S_ULTRA_8850.recommended!!.imageId)
     }
 

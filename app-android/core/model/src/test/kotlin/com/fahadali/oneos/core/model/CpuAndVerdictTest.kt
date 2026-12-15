@@ -97,9 +97,10 @@ class CpuAndVerdictTest {
         val r = CompatEvaluator.evaluate(Fixtures.facts(model = "SM-S948B", device = "m3s", soc = noProfile, sdk = 35))
         val f = r.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!
         assertEquals(Level.WARN, f.level)
-        assertEquals("Android version differs from the OneOS images (16, 17); switching may not work", f.title)
+        assertEquals("Android version differs from the OneOS images (17); switching may not work", f.title)
         assertNull(r.find(CompatEvaluator.ID_ANDROID_MATCHES))
-        assertEquals(Level.OK, CompatEvaluator.evaluate(Fixtures.facts(model = "SM-S948B", device = "m3s", soc = noProfile, sdk = 36)).level(CompatEvaluator.ID_ANDROID_MATCHES))
+        // OneOSLite: no OneOS image is Android 16 any more, so Android 16 differs too.
+        assertEquals(Level.WARN, CompatEvaluator.evaluate(Fixtures.facts(model = "SM-S948B", device = "m3s", soc = noProfile, sdk = 36)).level(CompatEvaluator.ID_ANDROID_DIFFERS))
         // 0.4.85: a profiled phone with its own systems (the Z Fold8 Ultra's are all Android 17).
         for (sdk in listOf(35, 36)) {
             val fold = CompatEvaluator.evaluate(Fixtures.facts(sdk = sdk))

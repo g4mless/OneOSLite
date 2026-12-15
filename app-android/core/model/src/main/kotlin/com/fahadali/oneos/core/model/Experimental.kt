@@ -38,11 +38,8 @@ object Experimental {
 
     /** The AOSP-family images an S22 on One UI 8 may run in a [aospOnA16] build, each only with its One UI 8 set. */
     val AOSP_A16_SETS: Map<String, String> = mapOf(
-        Images.ID_EVOX_GARNET to PackageSets.ID_EVOX_A16,
-        // 0.5.62 tester APK (owner 12-06: "Follow oneui 8 as tester"): Pixel 18 with its One UI 8 set.
-        Images.ID_PIXEL18_PANTHER to PackageSets.ID_PIXEL18_A16,
-        // 0.5.69 (owner 12-11: "pixelOS, evoX and infinityX for OneUI 8 devices"): every build, every One UI 8 phone.
-        Images.ID_PIXELOS_ONYX to PackageSets.ID_PIXELOS_A16,
+        // 0.5.69 (owner 12-11: "infinityX for OneUI 8 devices"): every build, every One UI 8 phone.
+        // OneOSLite: Evolution X, PixelOS and Pixel 18 are no longer offered.
         Images.ID_INFINITYX to PackageSets.ID_INFINITYX_A16,
         Images.ID_LINEAGE to PackageSets.ID_LINEAGE_A16,
     )
@@ -65,16 +62,13 @@ object Experimental {
     /**
      * One UI 9.5 on a One UI 8 phone, in a build with [on]; and 0.5.51 (owner: ColorOS for the S22s) ColorOS 17 Find X9
      * Ultra IN, only with its One UI 8 set [PackageSets.ID_X9U_IN_1105_A16] ([setId], the choice's set): its plain set
-     * lacks the image's Android 17 modules One UI 8 cannot lend. 0.5.57: Evolution X the same way, only with
-     * [PackageSets.ID_EVOX_A16] ([AOSP_A16_SETS]). 0.5.59 (pull request #416): Nothing OS 5 (Asteroids), only with
-     * [PackageSets.ID_NOTHING_A_A16]. 0.5.73: HyperOS 4 Global, only with [PackageSets.ID_HYPER_HK_A16].
+     * lacks the image's Android 17 modules One UI 8 cannot lend. 0.5.57: the AOSP-family systems the same way ([AOSP_A16_SETS]). 0.5.59 (pull request #416): Nothing OS 5 (Asteroids), only with
+     * [PackageSets.ID_NOTHING_A_A16].
      */
     fun a17OnA16Pair(hostSdk: Int, image: ImageRef?, on: Boolean = a17OnA16, setId: String? = null): Boolean =
         on && hostSdk == A16_HOST_SDK && image != null && image.sdk == A17_IMAGE_SDK &&
             (image.id == Images.ID_ONEUI95 || (image.id == Images.ID_FIND_X9U_IN_1105 && setId == PackageSets.ID_X9U_IN_1105_A16) ||
                 (image.id == Images.ID_NOTHING_ASTEROIDS && setId == PackageSets.ID_NOTHING_A_A16) ||
-                (image.id == Images.ID_HYPEROS_HONGKONG && setId == PackageSets.ID_HYPER_HK_A16) ||
-                (image.id == Images.ID_OXYGEN17_PAD && setId == PackageSets.ID_OXYGEN17_PAD) ||
                 (setId != null && AOSP_A16_SETS[image.id] == setId))
 
     /** [profile] offers One UI 9.5 to this SDK [hostSdk] phone in a build with [on] (no system chosen yet). */

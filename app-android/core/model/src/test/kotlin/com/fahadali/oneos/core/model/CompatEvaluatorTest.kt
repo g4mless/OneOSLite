@@ -18,7 +18,7 @@ class CompatEvaluatorTest {
         assertEquals(Verdict.COMPATIBLE, r.verdict)
         assertEquals(Level.OK, r.level("tested-model"))
         // Where it has run comes from the image table, not a fixed text.
-        assertEquals("Has run on the Z Fold (F8U): ColorOS 17 · Find N6 global build; Pixel 11 Fold; Infinity-X 4.1; LineageOS 24; Nothing OS 5.0; OriginOS 7.", r.find("tested-model")!!.detail)
+        assertEquals("Has run on the Z Fold (F8U): Infinity-X 4.1; LineageOS 24; Nothing OS 5.0.", r.find("tested-model")!!.detail)
         // 0.4.31: the testers' reports of 2026-10-29/30 (docs/compatibility.md) add
         // Infinity-X on the S26 Ultra, S25 Ultra, S25, S24 Ultra and Z Flip5, the CN
         // ColorOS build on the Galaxy A57, and the global build on the Z Flip5.
@@ -110,7 +110,7 @@ class CompatEvaluatorTest {
         val r = eval(Fixtures.s26Ultra())
         assertEquals(Verdict.COMPATIBLE, r.verdict)
         assertEquals(Level.OK, r.level("tested-model"))
-        assertEquals("Has run on the Galaxy S26 Ultra: ColorOS 17 · global build, November update; Infinity-X 4.1.", r.find("tested-model")!!.detail)
+        assertEquals("Has run on the Galaxy S26 Ultra: ColorOS 17 · global build, November update, Lite; Infinity-X 4.1.", r.find("tested-model")!!.detail)
         assertNull(r.find("untested-model"))
         assertNull(r.find("form-prefix-mismatch"))
         assertEquals(FormFactor.BAR, Fixtures.s26Ultra().form.form)
@@ -146,9 +146,6 @@ class CompatEvaluatorTest {
     fun chipOfAPhoneThatHasRunIsOk() {
         val a56 = eval(Fixtures.facts(model = "SM-A566B", device = "a56x", soc = SocProps(manufacturer = "Samsung", model = "s5e8855", platform = "s5e8855")))
         assertEquals(Level.OK, a56.level("soc-exynos"))
-        val a15 = eval(Fixtures.facts(model = "SM-A155F", device = "a15", soc = SocProps(manufacturer = "Mediatek", model = "MT6789")))
-        assertEquals(Level.OK, a15.level("soc-mediatek"))
-        assertNull(a15.find("soc-unknown"))
         // The A16 4G that sent it takes the A17's systems, and their runs.
         val a16 = eval(Fixtures.facts(model = "SM-A165F", device = "a16", soc = SocProps(manufacturer = "Mediatek", model = "MT6789")))
         assertEquals(Level.OK, a16.level("soc-mediatek"))
@@ -192,7 +189,7 @@ class CompatEvaluatorTest {
         assertEquals(Verdict.WARNING, r.verdict)
         assertEquals(0, r.count(Level.BLOCK))
         assertEquals(Level.OK, r.level("tested-model"))
-        assertEquals("Has run on the Galaxy S25: ColorOS 17 · global build, November update; Infinity-X 4.1; HyperOS 4; One UI 9.5.", r.find("tested-model")!!.detail)
+        assertEquals("Has run on the Galaxy S25: ColorOS 17 · global build, November update, Lite; Infinity-X 4.1; One UI 9.5.", r.find("tested-model")!!.detail)
         assertNull(r.find("untested-model"))
         assertNull(r.find(CompatEvaluator.ID_NO_PROFILE))
         assertNull(r.find("profile-form-mismatch"))
@@ -248,8 +245,8 @@ class CompatEvaluatorTest {
         val unknown = eval(Fixtures.facts(storage = null))
         assertEquals(Level.WARN, unknown.level("free-space-unknown"))
 
-        // The F8U profile's image (Find N6) and its files.
-        val need = SpaceRule.toStage(Images.FIND_N6, PackageSets.N6_F8U)
+        // The F8U profile's first image (Infinity-X) and its files.
+        val need = SpaceRule.toStage(Images.INFINITYX, PackageSets.INFINITYX)
         val exact = eval(Fixtures.facts(storage = StorageInfo(need, 512_000_000_000)))
         assertEquals(Level.OK, exact.level("free-space"))
         assertEquals(Level.WARN, eval(Fixtures.facts(storage = StorageInfo(need - 1, 512_000_000_000))).level("free-space-short"))
@@ -267,21 +264,12 @@ class CompatEvaluatorTest {
         ).copy(androidRelease = "16")
         val mediatek = SocProps(manufacturer = "Mediatek", model = "MT6789")
 
-        // Galaxy A15 (ColorOS 17 first in its list, OxygenOS 16 for One UI 8.5): no version warnings,
-        // and space is counted for OxygenOS 16, the system it can set up.
-        val oxygen = Images.byId(Images.ID_OXYGEN16)!!
-        val a15 = eval(bar("SM-A155F", "a15", mediatek))
-        assertNull(a15.find("oneui-unseen"))
-        assertNull(a15.find(CompatEvaluator.ID_ANDROID_DIFFERS))
-        assertTrue(a15.find(CompatEvaluator.ID_ANDROID_MATCHES)!!.detail.startsWith(oxygen.label))
-        val need = SpaceRule.toStage(oxygen, PackageSets.byId(PackageSets.ID_OXYGEN16))
-        assertEquals(Level.OK, eval(bar("SM-A155F", "a15", mediatek, free = need)).level("free-space"))
-        // 0.4.91: the Galaxy S23s still on One UI 8.5 (five Android 17 systems and OxygenOS 16): the same.
-        for ((model, device) in listOf("SM-S911B" to "dm1q", "SM-S916U" to "dm2q", "SM-S918B" to "dm3q")) {
-            val s23 = eval(bar(model, device, SocProps(manufacturer = "QTI", model = "SM8550")))
-            assertNull(model, s23.find("oneui-unseen"))
-            assertNull(model, s23.find(CompatEvaluator.ID_ANDROID_DIFFERS))
-            assertTrue(model, s23.find(CompatEvaluator.ID_ANDROID_MATCHES)!!.detail.startsWith(oxygen.label))
+        // OneOSLite dropped OxygenOS 16: the Galaxy A15 and the S23s on One UI 8.5 have only Android 17 systems, so One UI has to be updated first.
+        for ((model, device, soc) in listOf(Triple("SM-A155F", "a15", mediatek), Triple("SM-S911B", "dm1q", SocProps(manufacturer = "QTI", model = "SM8550")),
+            Triple("SM-S916U", "dm2q", SocProps(manufacturer = "QTI", model = "SM8550")), Triple("SM-S918B", "dm3q", SocProps(manufacturer = "QTI", model = "SM8550")))) {
+            val r = eval(bar(model, device, soc))
+            assertEquals(model, "The systems for this phone need Android 17: update One UI first", r.find(CompatEvaluator.ID_ANDROID_DIFFERS)!!.title)
+            assertNull(model, r.find(CompatEvaluator.ID_ANDROID_MATCHES))
         }
         // Low on space with a system already set up (the Galaxy A24 of the reports): a warning.
         val a24 = eval(bar("SM-A245F", "a24", mediatek, free = 14_400_000_000))
