@@ -66,6 +66,8 @@ data class ImageRef(
      * cannot turn that off. [PackageSetsTest] keeps this equal to the sets.
      */
     val presentsGms: Boolean = false,
+    /** OneOSLite: a direct download link for an image the upstream mirror does not have (the Lite image on Hugging Face); null = the mirror's. */
+    val directUrl: String? = null,
     /** Whose system it is: its guest data is kept only for an image of the same family. */
     val family: SystemFamily,
 ) {
@@ -74,7 +76,7 @@ data class ImageRef(
      * images/): one file, resumable, from a mirror near the user. [downloadUrl] (the Drive
      * folder) stays the fallback.
      */
-    val mirrorUrl: String get() = "${Images.MIRROR_FILES_URL}$gzName/download"
+    val mirrorUrl: String get() = directUrl ?: "${Images.MIRROR_FILES_URL}$gzName/download"
 
     /**
      * A launch may hide Google services (`ONEOS_GUEST_HIDE_GMS=1`, [SessionEnv],
@@ -112,6 +114,9 @@ object Images {
      * (scripts/gofile-to-drive.py checked each against its pinned size and SHA-256).
      */
     const val SHARED_FOLDER_URL = "https://drive.google.com/drive/folders/1KuyNegquzVGxX3WfqyjQW5NErAYNEsUv"
+    /** OneOSLite: where the Lite ColorOS image is hosted (Hugging Face dataset, resumable direct download). */
+    const val LITE_FOLDER_URL = "https://huggingface.co/datasets/ggg4mless/OneOSLite-images/tree/main/images"
+    const val LITE_URL = "https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/images/"
     /** The SourceForge mirror's image folder (0.4.59); [ImageRef.mirrorUrl] adds `<gzName>/download`. */
     const val MIRROR_FILES_URL = "https://sourceforge.net/projects/oneos-mirror/files/images/"
 
@@ -184,7 +189,8 @@ object Images {
         name = "ColorOS 17",
         variant = "global build, November update, Lite",
         blurb = "OPPO's newer global build from the Find X9 Ultra, with OPPO's latest fixes, trimmed of 51 bundled apps to save storage. Untested: try it and send a report.",
-        downloadUrl = SHARED_FOLDER_URL,
+        downloadUrl = LITE_FOLDER_URL,
+        directUrl = LITE_URL + "OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz?download=true",
         sdk = 37,
         buildId = "CP2A.260605.016",
         gzName = "OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz",
