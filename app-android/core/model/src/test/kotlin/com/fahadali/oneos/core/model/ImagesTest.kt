@@ -373,16 +373,14 @@ class ImagesTest {
         assertEquals("ColorOS 17 · global build, November update, Lite (Android 17)", xin.displayName)
         assertEquals("Nothing OS 5.0", pixel.nameWithVariant)
         assertEquals("Nothing OS 5.0 (Android 17)", pixel.displayName)
-        assertEquals("Pixel 11 Fold", Images.systemName(pixel, Profiles.F8U))
+        assertEquals("Nothing OS 5.0", Images.systemName(pixel, Profiles.F8U))
         // {system}: the name, with the variant only when the phone takes another of that name
         // (the Fold takes ColorOS 17 and Pixel 11 Fold; from 0.4.11 the bar phones take two ColorOS 17 builds).
-        assertEquals("ColorOS 17", Images.systemName(n6))
-        assertEquals("ColorOS 17", Images.systemName(n6, Profiles.F8U))
+        assertEquals("Infinity-X 4.1", Images.systemName(n6))
+        assertEquals("Infinity-X 4.1", Images.systemName(n6, Profiles.F8U))
         // 0.5.10: the bar phones take one ColorOS 17 build again (the November update), so no variant shows.
         assertEquals("ColorOS 17", Images.systemName(xin, Profiles.S_ULTRA_8850))
         assertEquals("Find X9 Ultra", Images.shortName("coloros17-findx9u"))
-        val twin = Profiles.F8U.copy(choices = Profiles.F8U.choices + ImageChoice(xin.id, PackageSets.ID_X9U_IN_1105_SULTRA, false))
-        assertEquals("ColorOS 17 · Find N6 global build", Images.systemName(n6, twin))
         assertEquals("the other system", Images.systemName(null))
         // The Fold's recommended system is the one that has run on it.
         assertEquals(Images.ID_INFINITYX, Profiles.F8U.recommended!!.imageId)

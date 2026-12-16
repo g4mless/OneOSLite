@@ -199,12 +199,12 @@ class GatesTest {
             val s23 = on(f)
             assertEquals(profile, s23.profile)
             assertNull(model, s23.image)
-            assertEquals(model, Level.OK, s23.level(SwitchGates.ID_ANDROID))
+            assertEquals(model, SwitchGates.R_ANDROID_OLDER, s23.find(SwitchGates.ID_ANDROID)!!.finding.reason)
             assertEquals(model, Level.OK, s23.level(SwitchGates.ID_INSTALLD))
             assertEquals(model, SwitchGates.R_IMAGE_NOTHING, s23.find(SwitchGates.ID_IMAGE)!!.finding.reason)
             val s23Color = on(f, stage(profile))
             assertEquals(model, 37, s23Color.image!!.sdk)
-            assertEquals(model, SwitchGates.R_ANDROID_DIFFERS, s23Color.find(SwitchGates.ID_ANDROID)!!.finding.reason)
+            assertEquals(model, SwitchGates.R_ANDROID_OLDER, s23Color.find(SwitchGates.ID_ANDROID)!!.finding.reason)
         }
 
         // Galaxy A56: every system is Android 17. "Update One UI first", and the installd gate has nothing to say.
@@ -581,7 +581,7 @@ class GatesTest {
         val pixelOnSm8750 = CpuRules.forImage(sveImage, Bundles.S25U.facts.cpu)
         assertEquals(CpuRules.ID_MISSING, pixelOnSm8750.id)
         assertEquals(Level.WARN, pixelOnSm8750.level)
-        assertEquals("CPU lacks SVE, SVE2 used by " + sveImage.shortName, pixelOnSm8750.title)
+        assertEquals("CPU lacks SVE, SVE2 used by " + sveImage.name, pixelOnSm8750.title)
         assertEquals(CpuRules.ID_OK, CpuRules.forImage(Images.NOTHING_METROID, Bundles.F8U.facts.cpu).id)
     }
 
@@ -602,13 +602,13 @@ class GatesTest {
         // Nothing picked: the BLOCK says what the phone takes.
         val none = eval(GatePhase.PREPARE, input(Bundles.F8U).copy(imageFile = null))
         assertEquals("Pick the image first", none.find(SwitchGates.ID_IMAGE)!!.finding.title)
-        assertTrue(none.find(SwitchGates.ID_IMAGE)!!.finding.detail.contains("OneOS_Pixel11Fold_Full_ZFold8.img.gz"))
+        assertTrue(none.find(SwitchGates.ID_IMAGE)!!.finding.detail.contains(Profiles.F8U.images().first().gzName))
         // SWITCH: a stage holding the CN image on the Fold.
         val cn = eval(GatePhase.SWITCH, input(Bundles.F8U).copy(stage = stage(Profiles.F8U, Images.ID_FIND_X9U_IN_1105, set = PackageSets.ID_X9U_IN_1105_SULTRA)))
         assertEquals(Level.BLOCK, cn.level(SwitchGates.ID_IMAGE))
         assertEquals("Prepared for another phone or image", cn.find(SwitchGates.ID_IMAGE)!!.finding.title)
         // SWITCH: a stage holding the Pixel image on an S Ultra.
-        val px = eval(GatePhase.SWITCH, input(Bundles.S26U).copy(stage = stage(Profiles.S_ULTRA_8850, Images.ID_NOTHING_METROID, set = PackageSets.ID_NOTHING_F8U)))
+        val px = eval(GatePhase.SWITCH, input(Bundles.S26U).copy(stage = stage(Profiles.S_ULTRA_8850, Images.ID_NOTHING_ASTEROIDS, set = PackageSets.ID_NOTHING_A)))
         assertEquals(Level.BLOCK, px.level(SwitchGates.ID_IMAGE))
         assertEquals("Prepared for another phone or image", px.find(SwitchGates.ID_IMAGE)!!.finding.title)
     }

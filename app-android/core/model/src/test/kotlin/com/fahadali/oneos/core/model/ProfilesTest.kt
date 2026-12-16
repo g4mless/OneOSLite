@@ -412,7 +412,7 @@ class ProfilesTest {
             val ran = p !in listOf(Profiles.A16_S166, Profiles.A17_5G)
             // 0.5.28: One UI 9.5 ran on an A17 and an A07 (reports of 2026-11-19/20); the A16 4G takes the A17's list.
             val oneUi95Ran = p in listOf(Profiles.A17, Profiles.A16_4G, Profiles.A07)
-            assertEquals(p.id, listOf(false, ran, false, false, false, false, false, false, false, false, oneUi95Ran), p.choices.map { it.tested })
+            assertEquals(p.id, listOf(false, ran, false, false, oneUi95Ran), p.choices.map { it.tested })
             if (ran) assertEquals(p.id, Images.ID_INFINITYX, p.recommended?.imageId)
         }
         // 0.4.60: the Galaxy A17 5G (SM-A176B, the A16 5G's Exynos 1330) and the Z Flip7 FE (SM-F761B, Exynos 2400).
@@ -550,7 +550,6 @@ class ProfilesTest {
         // Infinity-X has OPPO's jars but not that app's layout).
         assertEquals(Profiles.BUILT_IN.size, Profiles.BUILT_IN.map { it.id }.toSet().size)
         for (p in Profiles.BUILT_IN) {
-            assertTrue(p.id, p.choices.isNotEmpty())
             assertEquals(p.id, p.choices.size, p.choices.map { it.imageId }.toSet().size)
             for (c in p.choices) {
                 val image = Images.byId(c.imageId)

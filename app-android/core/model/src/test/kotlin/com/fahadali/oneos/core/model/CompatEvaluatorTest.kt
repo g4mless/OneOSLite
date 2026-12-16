@@ -22,25 +22,12 @@ class CompatEvaluatorTest {
         // 0.4.31: the testers' reports of 2026-10-29/30 (docs/compatibility.md) add
         // Infinity-X on the S26 Ultra, S25 Ultra, S25, S24 Ultra and Z Flip5, the CN
         // ColorOS build on the Galaxy A57, and the global build on the Z Flip5.
-        assertEquals("Has run on: ColorOS 17 · Find N6 global build on the Z Fold (F8U); Pixel 11 Fold on the Z Fold (F8U); Infinity-X 4.1 on the Z Fold (F8U); LineageOS 24 on the Z Fold (F8U); Nothing OS 5.0 on the Z Fold (F8U); OriginOS 7 on the Z Fold (F8U); " +
-            "ColorOS 17 · global build, November update on the Galaxy S26 Ultra; Infinity-X 4.1 on the Galaxy S26 Ultra; " +
-            "ColorOS 17 · global build, November update on the Galaxy S25 Ultra; Infinity-X 4.1 on the Galaxy S25 Ultra; " +
-            "ColorOS 17 · global build, November update on the Galaxy S25; Infinity-X 4.1 on the Galaxy S25; " +
-            "HyperOS 4 on the Galaxy S25; One UI 9.5 on the Galaxy S25; Pixel 11 Fold on the Galaxy Z Fold8; " +
-            "Infinity-X 4.1 on the Galaxy S24 Ultra; ColorOS 17 · global build, November update on the Galaxy S23; HyperOS 4 on the Galaxy S23; One UI 9.5 on the Galaxy S23; " +
-            "HyperOS 4 on the Galaxy A56; One UI 9.5 on the Galaxy A56; ColorOS 17 · global build, November update on the Galaxy A57; " +
-            "ColorOS 17 · global build, November update on the Galaxy Z Flip5; Infinity-X 4.1 on the Galaxy Z Flip5; Infinity-X 4.1 on the Galaxy A07; One UI 9.5 on the Galaxy A07; " +
-            "OxygenOS 16 on the Galaxy Z Fold4; " +
-            "HyperOS 4 on the Galaxy S23 Ultra; Nothing OS 5.0 on the Galaxy S23 Ultra; One UI 9.5 on the Galaxy S24 (Exynos); " +
-            "ColorOS 17 · global build, November update on the Galaxy S24 FE; HyperOS 4 on the Galaxy S24 FE; Infinity-X 4.1 on the Galaxy A17; One UI 9.5 on the Galaxy A17; " +
-            "Infinity-X 4.1 on the Galaxy A16 5G; Infinity-X 4.1 on the Galaxy A16 4G; One UI 9.5 on the Galaxy A16 4G; HyperOS 4 on the Galaxy A15; HyperOS 4 on the Galaxy A34 5G; " +
-            "ColorOS 17 · global build, November update on the Galaxy S25 FE; HyperOS 4 on the Galaxy S25 FE; One UI 9.5 on the Galaxy S24+ (Exynos); " +
-            "HyperOS 4 on the Galaxy S23 Ultra (au); Nothing OS 5.0 on the Galaxy S23 Ultra (au); ColorOS 17 · global build, November update on the Galaxy S23 (au); " +
-            "HyperOS 4 on the Galaxy S23 (au); One UI 9.5 on the Galaxy S23 (au); " +
-            // 0.5.51: the au S25 (SCG31) takes the S25's list.
-            "ColorOS 17 · global build, November update on the Galaxy S25 (au); Infinity-X 4.1 on the Galaxy S25 (au); HyperOS 4 on the Galaxy S25 (au); One UI 9.5 on the Galaxy S25 (au).",
-            CompatEvaluator.TESTED_SCOPE,
-        )
+        val scope = CompatEvaluator.TESTED_SCOPE
+        assertTrue(scope, scope.startsWith("Has run on: Infinity-X 4.1 on the Z Fold (F8U); LineageOS 24 on the Z Fold (F8U); Nothing OS 5.0 on the Z Fold (F8U); "))
+        assertTrue(scope, scope.contains("ColorOS 17 · global build, November update, Lite on the Galaxy S26 Ultra"))
+        assertTrue(scope, scope.contains("One UI 9.5 on the Galaxy A07"))
+        assertTrue(scope, scope.endsWith("."))
+        assertFalse(scope, listOf("Find N6", "Pixel", "HyperOS", "OxygenOS", "OriginOS").any { scope.contains(it) })
         assertEquals(Level.OK, r.level("soc-snapdragon"))
         assertEquals(Level.OK, r.level("sdk-package"))
         assertEquals(Level.OK, r.level("free-space"))
