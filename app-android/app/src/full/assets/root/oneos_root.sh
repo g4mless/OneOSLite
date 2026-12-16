@@ -1062,7 +1062,7 @@ image_raw() {
         nothingos5-asteroids) echo "5972463616 d21ded7b8b36b9cd8896e8159e7c274ae160f08de0f270eb17c14c63e66f6de6" ;;
         pixel9proxl-komodo) echo "5837496320 2ef2dfe164dc6cac44c574696da474e71a01d9a769eda9c1a265d018c1d45a5c" ;;
         infinityx41-findx9u) echo "6677426176 899ce57a069959b6463263074f35e5aadadeb7bb46f0c0a756d2ba64168545e2" ;;
-        lineage24-infiniti) echo "2327068672 f1ce7c1add2dae73c681b29ccb86068864d5f42886bc1c22d249891f3bdf6261" ;;
+        lineage24-infiniti) echo "1871872000 410b2792e692cdbf9ed88b0a994d83290263c898b39d3c9d2f2ce8dafe7c3f80" ;;
         pixelos17-onyx) echo "5046312960 7913053cc74036ad5df18d188c4b47411856e4ea1b2b94389ce567f15489cdf3" ;;
         evox17-garnet) echo "6170165248 1e6b04abd7bfcc6b5bc56171cc17f5f98f70db016f96eaa7118060ece3b8845b" ;;
         android18-gsi) echo "4274835456 276649ea4a7af0c2dc8bf540dc5c59eb130592601ae244eda170a5b4fdcbfa22" ;;

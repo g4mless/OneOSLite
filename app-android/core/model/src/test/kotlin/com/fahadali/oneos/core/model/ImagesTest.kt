@@ -407,4 +407,21 @@ class ImagesTest {
             if (f.level == Level.BLOCK) assertTrue("$raw", f.reason != null)
         }
     }
+
+    @Test
+    fun theLineageImageIsTheTrimmedLiteBuild() {
+        val lineage = Images.LINEAGE24
+        assertEquals("lineage24-infiniti", lineage.id)
+        assertEquals("OneOS_LineageOS24_OnePlus15_Lite.img.gz", lineage.gzName)
+        assertEquals(830_173_352L, lineage.gzBytes)
+        assertEquals("0e98241f8fbc904ea52f08559f0ffd69cddf594046ab3c3b650796e95329cd17", lineage.gzSha256)
+        assertEquals(1_871_872_000L, lineage.rawBytes)
+        assertEquals("410b2792e692cdbf9ed88b0a994d83290263c898b39d3c9d2f2ce8dafe7c3f80", lineage.rawSha256)
+        assertEquals(Images.LITE_URL + "OneOS_LineageOS24_OnePlus15_Lite.img.gz?download=true", lineage.directUrl)
+        assertEquals(lineage, Images.byGzSize(830_173_352L))
+        assertEquals(lineage, Images.byRawSize(1_871_872_000L))
+        // OneOSLite: the untrimmed 2.33 GB build is not accepted.
+        assertNull(Images.byGzSize(1_076_352_597L))
+        assertNull(Images.byRawSize(2_327_068_672L))
+    }
 }

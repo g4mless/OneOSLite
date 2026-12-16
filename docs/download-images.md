@@ -240,9 +240,9 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 
 ## LineageOS 24, OnePlus 15 build
 
-- File: `OneOS_LineageOS24_OnePlus15.img.gz` (1.08 GB)
-- SHA-256: `20fdf29d8dae4579b28608b7d94b6355cc720964994a4c130d34bb6568354c33`
-- Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_LineageOS24_OnePlus15.img.gz/download
+- File: `OneOS_LineageOS24_OnePlus15_Lite.img.gz` (0.83 GB)
+- SHA-256: `0e98241f8fbc904ea52f08559f0ffd69cddf594046ab3c3b650796e95329cd17`
+- Download: https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/images/OneOS_LineageOS24_OnePlus15_Lite.img.gz?download=true
 - Phones:
   - Z Fold (F8U) (SM-F976, SM8850)
   - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
