@@ -113,6 +113,7 @@ object ImageFetcher {
 
     /** The sources in the order to try: the user's choice first, or by measured speed on Auto. */
     private fun pickSources(app: Context, image: ImageRef, cancelled: () -> Boolean): List<String> {
+        if (image.directUrl != null) return listOf(DownloadSources.HF)
         val pref = MirrorProbe.preference(app)
         val speeds = if (pref == DownloadSources.AUTO) {
             MirrorProbe.probe(DownloadSources.IMAGE_SOURCES.associateWith { DownloadSources.imageUrl(it, image.gzName) })
@@ -144,7 +145,7 @@ object ImageFetcher {
                 progress(Progress(Phase.DOWNLOADING, part.length(), image.gzBytes, source = source, fellBack = fellBack))
                 try {
                     // 30 s without a byte is a stall (the read times out): the next try or source resumes the .part.
-                    SetDownloader.download(part, DownloadSources.imageUrl(source, image.gzName), image.gzBytes, image.gzName, cancelled, connections, 30_000) { done ->
+                    SetDownloader.download(part, image.directUrl ?: DownloadSources.imageUrl(source, image.gzName), image.gzBytes, image.gzName, cancelled, connections, 30_000) { done ->
                         val now = SystemClock.elapsedRealtime()
                         meter.add(now, done)
                         if (now - lastPush >= 250 || done == image.gzBytes) {
