@@ -959,6 +959,9 @@ case "${ONEOS_PROFILE:-}:$(getprop ro.product.model)" in tab-s9-fe:*|tab-s9-fe-5
 if [ $BRIDGE = 1 ]; then
     cat > /data/oneos_bl_bridge.sh <<'BLEOF'
 BL=$1; MAX=$2; ON=$3; LED=$4; BL2=$5; MAX2=$6; FAST=${7:-0}
+# LEDFL: the lowest LED value written while awake (the LED bridge only; 1 elsewhere). ColorOS's slider minimum mapped to 1 of 255,
+# which is a black screen on the Galaxy A07's panel (session logs e554de90: 'inner Awake: 1'), so the range starts at LEDFL.
+LEDFL=${8:-1}
 # DUAL: a cover panel node passed (the Galaxy Z Fold4 only, see guest_start.sh).
 DUAL=0; [ -n "$BL2" ] && [ -w "$BL2/brightness" ] && DUAL=1
 case "${ONEOS_GUEST_BL_BRIDGE:-1}" in force) BLFORCE=1 ;; *) BLFORCE=0 ;; esac
@@ -1210,7 +1213,7 @@ while :; do
             else
                 v2=0
                 f=$(timeout 3 cmd display get-brightness 0 2>/dev/null | head -n 1)
-                v=$(echo "$f" | awk -v m="$MAX" -v n="$NORM" -v lo="$lo" -v nm="$nm" -v hi="$hi" -v s="$SCALE" '
+                v=$(echo "$f" | awk -v m="$MAX" -v n="$NORM" -v lo="$lo" -v nm="$nm" -v hi="$hi" -v s="$SCALE" -v fl="$LEDFL" '
                     {
                         x = -1
                         for (i = 1; i <= NF; i++) if ($i ~ /^[0-9]*[.]?[0-9]+(E-?[0-9]+)?$/) { x = $i + 0; break }
@@ -1223,7 +1226,9 @@ while :; do
                             if (x > 1) exit
                             y = x * n
                         }
-                        y = int(y + 0.5); if (y < 1) y = 1; if (y > m) y = m; print y; exit
+                        y = int(y + 0.5); if (y < 1) y = 1; if (y > m) y = m
+                        if (fl + 0 > 1 && m > fl + 0) y = int(fl + (y - 1) * (m - fl) / (m - 1) + 0.5)
+                        print y; exit
                     }')
                 if [ -z "$v" ] && [ "$LED" = 1 ]; then v=$ON; fi
             fi
@@ -1252,7 +1257,13 @@ while :; do
     fi
 done
 BLEOF
-    $BB sh /data/oneos_bl_bridge.sh "$BL" "$BLMAX" "$BLON" "$LEDBL" "$BLCOVER" "$BL2MAX" "$BLFAST" </dev/null >> /data/backlight.log 2>&1 &
+    # The LED bridge's lowest value while awake (ONEOS_GUEST_LED_MIN, default 6 of 255; 1 = ColorOS's own minimum).
+    LEDFLOOR=1
+    if [ $LEDBL = 1 ]; then
+        LEDFLOOR=${ONEOS_GUEST_LED_MIN:-6}
+        case "$LEDFLOOR" in ''|*[!0-9]*) LEDFLOOR=6 ;; esac
+    fi
+    $BB sh /data/oneos_bl_bridge.sh "$BL" "$BLMAX" "$BLON" "$LEDBL" "$BLCOVER" "$BL2MAX" "$BLFAST" "$LEDFLOOR" </dev/null >> /data/backlight.log 2>&1 &
     if [ $LEDBL = 1 ]; then echo "[Pivoted Root] Backlight: LED bridge started for $BL"
     elif [ -n "$BLCOVER" ]; then echo "[Pivoted Root] Backlight: dual-panel brightness bridge started for inner $BL and cover $BL2; see backlight.log"
     else echo "[Pivoted Root] Backlight: brightness bridge started for $BL (it runs only if the composer refuses brightness and the system does not use the lights HAL; see backlight.log)"; fi
