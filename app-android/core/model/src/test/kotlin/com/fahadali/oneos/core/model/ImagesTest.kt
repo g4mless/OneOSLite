@@ -97,12 +97,12 @@ class ImagesTest {
         // 0.4.11: the Find X9 Ultra IN build is back (0.3.3-0.3.6, dropped in 0.3.7); 0.5.10: the November build is the only one.
         assertEquals("coloros17-findx9u-in-1105", xin.id)
         assertEquals("OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz", xin.gzName)
-        assertEquals(3_894_762_977L, xin.gzBytes)
-        assertEquals("fc68705433478924ed47e891cc73f3197f89bad70e5672d6a07df81ddd309c7d", xin.gzSha256)
+        assertEquals(3_903_174_424L, xin.gzBytes)
+        assertEquals("3e6a9deeb2809a92802a6493be7c8c992d3ffd2f6e5346761014625b56bc8873", xin.gzSha256)
         assertEquals(7_577_600_000L, xin.rawBytes)
-        assertEquals("f1467aa477e1b1b40875f08786fd77808add88fe70916ada8440a4667edda3c7", xin.rawSha256)
+        assertEquals("60f0cdf844f3dcfb8a4e46a173e47a116669b71c679f85dd3fe2faeabf20f04e", xin.rawSha256)
         assertEquals(null, xin.testedOn)
-        assertEquals(xin, Images.byGzSize(3_894_762_977L))
+        assertEquals(xin, Images.byGzSize(3_903_174_424L))
         assertEquals(xin, Images.byRawSize(7_577_600_000L))
         // OneOSLite: the full 14.78 GB build (OneOS_ColorOS17_FindX9Ultra_IN_1105.img.gz) is not accepted.
         assertNull(Images.byGzSize(7_102_560_387L))
