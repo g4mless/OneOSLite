@@ -2,7 +2,7 @@
 <resources>
     <!-- English copies of the texts in core/model (Images.blurb, the phones' notes). Looked up by ModelText;
          ModelStringsTest keeps them equal to the model. Translate in values-<lang>/strings_model.xml. -->
-    <string name="image_desc_coloros17_findx9u_in_1105">OPPO\'s newer global build from the Find X9 Ultra, with OPPO\'s latest fixes, trimmed of 60 bundled apps to save storage. Untested: try it and send a report.</string>
+    <string name="image_desc_coloros17_findx9u_in_1105">OPPO\'s newer global build from the Find X9 Ultra, with OPPO\'s latest fixes, trimmed of 142 bundled apps to save storage. Untested: try it and send a report.</string>
     <string name="image_desc_infinityx41_findx9u">A custom Android 17 system made for the Find X9 Ultra, with Google Play and Google\'s apps.</string>
     <string name="image_desc_nothingos5_metroid">Nothing\'s system from the A024 (Metroid). With Google apps.</string>
     <string name="image_desc_nothingos5_asteroids">Nothing\'s system from the Phone (3a), for the Galaxy A series. With Google apps.</string>
