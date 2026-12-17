@@ -6,8 +6,8 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 
 ## ColorOS 17, Find X9 Ultra IN build (November update, Lite)
 
-- File: `OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz` (3.90 GB)
-- SHA-256: `3e6a9deeb2809a92802a6493be7c8c992d3ffd2f6e5346761014625b56bc8873`
+- File: `OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz` (3.49 GB)
+- SHA-256: `54f3a43a10b0a170571b3a233f54c45cfd4fa1e15e2e0fbdbed3634e89d8a0dc`
 - Download: https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/images/OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz?download=true
 - Phones:
   - Galaxy S26 Ultra (SM-S948, SM8850)

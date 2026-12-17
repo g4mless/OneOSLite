@@ -180,7 +180,9 @@ object Images {
      * IN build). Since 0.5.10 the only Find X9 Ultra IN build; a stage of the first one keeps its ColorOS
      * data when its phone moves to it ([DATA_UPGRADES]). Built
      * without debloat (`--type=coloros --no-debloat`), then slimmed by hand for OneOSLite: 51 app folders removed
-     * (docs/lite-image.md), ext4 shrunk and recompressed; its set has its own surfaceflinger and vold pins.
+     * (docs/lite-image.md), ext4 shrunk and recompressed; its set has its own surfaceflinger and vold pins. Since the
+     * 141-app build (raw 60f0cdf8…) also without the Google app (GoogleVelvet_CTS), Global Search, Shelf
+     * (AssistantScreen) and my_product/etc/aisubsystem.
      */
     val FIND_X9U_IN_1105 = ImageRef(
         id = ID_FIND_X9U_IN_1105,
@@ -188,16 +190,16 @@ object Images {
         shortName = "Find X9 Ultra IN (Nov, Lite)",
         name = "ColorOS 17",
         variant = "global build, November update, Lite",
-        blurb = "OPPO's newer global build from the Find X9 Ultra, with OPPO's latest fixes, trimmed of 141 bundled apps to save storage. Untested: try it and send a report.",
+        blurb = "OPPO's newer global build from the Find X9 Ultra, with OPPO's latest fixes, trimmed of 144 bundled apps (Google app, Global Search and Shelf among them) and its AI models to save storage. Untested: try it and send a report.",
         downloadUrl = LITE_FOLDER_URL,
         directUrl = LITE_URL + "OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz?download=true",
         sdk = 37,
         buildId = "CP2A.260605.016",
         gzName = "OneOS_ColorOS17_FindX9Ultra_IN_1105_Lite.img.gz",
-        gzBytes = 3_903_174_424L,
-        gzSha256 = "3e6a9deeb2809a92802a6493be7c8c992d3ffd2f6e5346761014625b56bc8873",
-        rawBytes = 7_577_600_000L,
-        rawSha256 = "60f0cdf844f3dcfb8a4e46a173e47a116669b71c679f85dd3fe2faeabf20f04e",
+        gzBytes = 3_485_257_036L,
+        gzSha256 = "54f3a43a10b0a170571b3a233f54c45cfd4fa1e15e2e0fbdbed3634e89d8a0dc",
+        rawBytes = 6_881_280_000L,
+        rawSha256 = "262473b65b7d07bf3bbb2c2d3527e9293dc51d00fd15c6efe8f7e941f051e5b8",
         testedOn = null,
         cpuRequired = emptyList(),
         cpuUsedByApps = listOf("sve2", "sme"),
