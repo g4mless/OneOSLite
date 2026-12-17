@@ -318,6 +318,12 @@ data class StageStatus(
         val RUNTIME = setOf(
             "oneos_wdog_feeder.sh", "bring_watch.sh", "guest_panel_fit.sh",
             "oneos_exynos_steady.sh", "oneos_uxboost.sh", "oneos_colormode.sh", "oneos_aodfp.sh", "oneos_aodzone.sh",
+            // OneOSLite (A07: "Update" after every return): what guest_prepare.sh makes at every switch (checked by
+            // sha256 or made again before it is bound) and oneos_switch.sh's logcat capture; the return keeps them.
+            "libaudioflinger_sb_patched.so", "libaudiohal_aidl.session.so", "libaudiohal_aidl_volcurve.so", "libaudiohalvendorextn_disabled.so",
+            "libutils_pwait2_shim.so", "libvkmanager.session.so", "oneui95_libaudiopolicycomponents.so", "oneos_services_patched.jar",
+            "oneos_Settings_patched.apk", "oneos_ColorPanoramicSystemUI_patched.apk", "oneos_KeyguardPersonalityClocks_patched.apk", "oneos_OplusScreenRecorder_patched.apk",
+            "oneos_Wallpapers_patched.apk", "oneos_telephony_common_patched.jar", "oneos_oplus_telephony_common_patched.jar", "logcat_capture.sh",
         )
 
         /** The list's entry ids and their output files. */

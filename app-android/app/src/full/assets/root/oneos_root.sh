@@ -1547,6 +1547,13 @@ check_files() { # <names>
             guest_panel_fit.sh) ;;
             # 0.5.75 (A26 Exynos: "Update" on every start): oneos_switch.sh writes these at every switch as well
             oneos_exynos_steady.sh|oneos_uxboost.sh|oneos_colormode.sh|oneos_aodfp.sh|oneos_aodzone.sh) ;;
+            # OneOSLite (A07: "Update" after every return): guest_prepare.sh makes these at every switch (each
+            # checked by its sha256 or made again before it is bound), oneos_switch.sh the logcat capture; none
+            # is removed by the return
+            libaudioflinger_sb_patched.so|libaudiohal_aidl.session.so|libaudiohal_aidl_volcurve.so|libaudiohalvendorextn_disabled.so) ;;
+            libutils_pwait2_shim.so|libvkmanager.session.so|oneui95_libaudiopolicycomponents.so|oneos_services_patched.jar) ;;
+            oneos_Settings_patched.apk|oneos_ColorPanoramicSystemUI_patched.apk|oneos_KeyguardPersonalityClocks_patched.apk|oneos_OplusScreenRecorder_patched.apk) ;;
+            oneos_Wallpapers_patched.apk|oneos_telephony_common_patched.jar|oneos_oplus_telephony_common_patched.jar|logcat_capture.sh) ;;
             *_patched*|*_payload.img|*.apk|*.jar|*.so|*.sh|*.tar|Fold8AngleRelay.dex|zygote_exec|oneos_btaudio|oneos_essential_key|socket_exec|clean_apex_info_list.xml|oneui_floating_add.txt|oneos-*)
                 in_list "$n" "$1" || refuse "$n is in the stage but was not prepared (left from an older stage)" ;;
         esac
