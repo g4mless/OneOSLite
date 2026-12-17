@@ -75,7 +75,7 @@ class ChannelPublisherTests(unittest.TestCase):
             manifest=publisher.prepare('lineage','dynamic-1',inputs,root/'release',profile='f8')
             data=json.loads(manifest.read_text())
             self.assertEqual('f8-lineage.json',manifest.name)
-            self.assertEqual('410b2792e692cdbf9ed88b0a994d83290263c898b39d3c9d2f2ce8dafe7c3f80',data['imageSha256'])
+            self.assertEqual('74309e4a7fa846bf10b8cdfa2ae5190afbc6b8b6fe18161fc9681b90f2b1abf8',data['imageSha256'])
             infinity=publisher.prepare('infinityx','dynamic-infinity',inputs,root/'infinity',profile='f8')
             infinity_data=json.loads(infinity.read_text())
             self.assertEqual('f8-infinityx.json',infinity.name)
