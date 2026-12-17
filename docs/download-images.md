@@ -322,9 +322,9 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
 
 ## One UI 9.5, Galaxy S26 Ultra build
 
-- File: `OneOS_OneUI9.5b2_S26Ultra.img.gz` (7.92 GB)
-- SHA-256: `5685da06cd728a086d6c9e663d06bc7e567d8a5d6b9410b08f556610773f46bb`
-- Download: https://sourceforge.net/projects/oneos-mirror/files/images/OneOS_OneUI9.5b2_S26Ultra.img.gz/download
+- File: `OneOS_OneUI9.5b2_S26Ultra_Lite.img.gz` (2.35 GB)
+- SHA-256: `2291b282ed569f843a2bce514aea139a0aab19680528bf71b7b01c4ee6474a23`
+- Download: https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/images/OneOS_OneUI9.5b2_S26Ultra_Lite.img.gz?download=true
 - Phones:
   - Z Fold (F8U) (SM-F976, SM8850), not tested yet
   - Galaxy S26 Ultra (SM-S948, SM8850), not tested yet
