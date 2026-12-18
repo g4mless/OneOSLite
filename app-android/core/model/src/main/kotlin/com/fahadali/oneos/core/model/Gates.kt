@@ -652,6 +652,11 @@ object SwitchGates {
     private fun keepsData(input: GateInput): Boolean = input.reclaimBytes > 0 && input.stage?.dataStaged == true
 
     private fun space(phase: GatePhase, input: GateInput, image: ImageRef?, set: PackageSet?): Finding? {
+        // OneOSLite: an update that reuses the stage's system.raw (reclaimBytes, KEEP mode) only stages the files
+        // again; it is not stopped for free space (a Galaxy with < 12 GB free could not get back to ColorOS).
+        if (phase == GatePhase.PREPARE && input.reclaimBytes > 0) {
+            return Finding(ID_SPACE, Level.OK, "Free space not checked", "An update of the system already on the phone.")
+        }
         val need = when (phase) {
             GatePhase.SWITCH -> SpaceRule.launch(input.stage?.dataStaged == true)
             GatePhase.PREPARE -> image?.let { SpaceRule.toStage(it, set, keepsData(input)) } ?: return null

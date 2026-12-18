@@ -344,12 +344,10 @@ class GatesTest {
         val kept = i.copy(stage = i.stage!!.copy(dataStaged = true), reclaimBytes = raw)
         val need = SpaceRule.toStage(Images.FIND_X9U_IN_1105, PackageSets.X9U_IN_1105_SULTRA, keepsData = true)
         assertEquals(raw + PackageSets.X9U_IN_1105_SULTRA.approxBytes + SpaceRule.LAUNCH_STAGED_BYTES, need)
-        assertEquals(Level.OK, eval(GatePhase.PREPARE, kept.copy(freeBytes = need - raw)).level(SwitchGates.ID_SPACE))
-        assertEquals(Level.BLOCK, eval(GatePhase.PREPARE, kept.copy(freeBytes = need - raw - 1)).level(SwitchGates.ID_SPACE))
-        // Kept image but no data yet (set up, never started): the data still needs its room.
+        // OneOSLite: an update of the kept system.raw is not stopped for free space, with or without its data.
+        assertEquals(Level.OK, eval(GatePhase.PREPARE, kept.copy(freeBytes = 0)).level(SwitchGates.ID_SPACE))
         val noData = i.copy(stage = i.stage!!.copy(dataStaged = false), reclaimBytes = raw)
-        val full = SpaceRule.toStage(Images.FIND_X9U_IN_1105, PackageSets.X9U_IN_1105_SULTRA)
-        assertEquals(Level.BLOCK, eval(GatePhase.PREPARE, noData.copy(freeBytes = full - raw - 1)).level(SwitchGates.ID_SPACE))
+        assertEquals(Level.OK, eval(GatePhase.PREPARE, noData.copy(freeBytes = 0)).level(SwitchGates.ID_SPACE))
     }
 
     @Test
@@ -362,8 +360,6 @@ class GatesTest {
         val n6Need = SpaceRule.toStage(Images.INFINITYX, PackageSets.INFINITYX)
         assertEquals(Level.BLOCK, eval(GatePhase.PREPARE, input(Bundles.F8U).copy(freeBytes = n6Need - 1)).level(SwitchGates.ID_SPACE))
         assertEquals(Level.OK, eval(GatePhase.PREPARE, input(Bundles.F8U).copy(freeBytes = n6Need)).level(SwitchGates.ID_SPACE))
-        // An adopted stage's old system.raw that root removes first counts.
-        assertEquals(Level.OK, eval(GatePhase.PREPARE, i.copy(freeBytes = need - 100, reclaimBytes = 100)).level(SwitchGates.ID_SPACE))
         // At launch the image is staged: 11 GiB.
         assertEquals(Level.OK, eval(GatePhase.SWITCH, i.copy(freeBytes = 11L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
         assertEquals(Level.BLOCK, eval(GatePhase.SWITCH, i.copy(freeBytes = 11L * SpaceRule.GIB - 1)).level(SwitchGates.ID_SPACE))
