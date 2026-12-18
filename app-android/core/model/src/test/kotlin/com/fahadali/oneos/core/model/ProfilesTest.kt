@@ -264,7 +264,7 @@ class ProfilesTest {
                 Profiles.FOLD8, Profiles.S_8850, Profiles.S_8850_JP, Profiles.S_ULTRA_8650, Profiles.S_8650, Profiles.S_8550, Profiles.S_PLUS_8550,
                 Profiles.S_PLUS_8850, Profiles.S_PLUS_9965, Profiles.FLIP5, Profiles.FOLD6, Profiles.FLIP8, Profiles.FOLD5, Profiles.S_ULTRA_8550, Profiles.S_9945, Profiles.S_EDGE_8750,
                 Profiles.S_9965, Profiles.S_PLUS_9945, Profiles.S_ULTRA_8550_JP, Profiles.S_8550_JP, Profiles.S_PLUS_8650,
-                Profiles.S_8750_JP), // 0.5.51: the au S25; 0.5.54: the Z Flip5 and Z Fold5 (owner)
+                Profiles.S_8750_JP, Profiles.S_8550_DCM), // 0.5.51: the au S25; 0.5.54: the Z Flip5 and Z Fold5 (owner); 0.5.77: the docomo S23
             Profiles.BUILT_IN.filter { it.choice(Images.ID_NOTHING_METROID) != null },
         )
         // Galaxy S23 and S23+ (0.4.11): the X9U image, untested, with the will-most-likely-not-start note.
@@ -302,13 +302,13 @@ class ProfilesTest {
                 Profiles.S_FE_9925, Profiles.S_FE_8450, Profiles.S_PLUS_9925, Profiles.S_ULTRA_9925, Profiles.S_ULTRA_8450,
                 Profiles.A55, Profiles.A37, Profiles.S25_FE, Profiles.S_8450, Profiles.M55S, Profiles.S_ULTRA_8450_JP, Profiles.S_PLUS_9945,
                 Profiles.S_ULTRA_8550_JP, Profiles.S_9925, Profiles.A16_MTK, Profiles.S_8550_JP,
-                Profiles.M35, Profiles.M36, Profiles.A15_5G, Profiles.S_PLUS_8650,
+                Profiles.M35, Profiles.M36, Profiles.M47, Profiles.A15_5G, Profiles.S_PLUS_8650,
                 // 0.5.28: the Galaxy S26 FE (Exynos 2500), the Z Flip7's systems on the bar settings.
                 Profiles.S26_FE,
                 // 0.5.42: the Galaxy S22+ with Snapdragon.
                 Profiles.S_PLUS_8450,
                 // 0.5.41: the Galaxy Tabs, OxygenOS 17 for tablets only (testing).
-                Profiles.TAB_S9, Profiles.GTA9, Profiles.GTA9_WIFI, Profiles.TAB_S10_FE, Profiles.TAB_S10_FE_WIFI, Profiles.TAB_S10_FE_PLUS_WIFI, Profiles.TAB_S12_ULTRA, Profiles.TAB_S9_FE_PLUS, Profiles.TAB_S9_FE,
+                Profiles.TAB_S9, Profiles.GTA9, Profiles.GTA9_WIFI, Profiles.GTA11_WIFI, Profiles.TAB_S10_FE, Profiles.TAB_S10_FE_WIFI, Profiles.TAB_S10_FE_PLUS_WIFI, Profiles.TAB_S12_ULTRA, Profiles.TAB_S9_FE_PLUS, Profiles.TAB_S9_FE,
                 // 0.5.47: the Galaxy Tab S9 FE 5G (owner).
                 Profiles.TAB_S9_FE_5G,
                 Profiles.TAB_S9_ULTRA, Profiles.TAB_S11,
@@ -322,6 +322,8 @@ class ProfilesTest {
                 Profiles.S_8750_JP,
                 // 0.5.57: the au S22 (SCG13), the docomo S22 (SC-51C) and S22 Ultra (SC-52C).
                 Profiles.S_8450_JP, Profiles.S_8450_DCM, Profiles.S_ULTRA_8450_DCM,
+                // 0.5.77: the docomo Galaxy S23 (SC-51D).
+                Profiles.S_8550_DCM,
             ),
             Profiles.BUILT_IN,
         )
@@ -375,6 +377,11 @@ class ProfilesTest {
         // is matched in any case, the model number only as the phone writes it.
         assertEquals(Profiles.S_8550_JP, Profiles.resolve("SCG19", "SCG19", "SM8550").profile)
         assertEquals(Profiles.S_8550_JP, Profiles.resolve("SCG19", "scg19", "SM8550").profile)
+        // 0.5.77: the docomo S23 (SC-51D) the same way.
+        assertEquals(Profiles.S_8550_DCM, Profiles.resolve("SC-51D", "SC-51D", "SM8550").profile)
+        assertEquals(Profiles.S_8550_DCM, Profiles.resolve("SC-51D", "sc-51d", "SM8550").profile)
+        assertEquals(listOf(Profiles.S_8550.choices, Profiles.S_8550.notes), listOf(Profiles.S_8550_DCM.choices, Profiles.S_8550_DCM.notes))
+        assertNull(Profiles.resolve("SC-51D", "SC-51D", "SM8450").profile)
         // 0.5.51: the au S25 (SCG31) the same way: the S25's systems and note (vendor device pa1q).
         assertEquals(Profiles.S_8750_JP, Profiles.resolve("SCG31", "SCG31", "SM8750").profile)
         assertEquals(Profiles.S_8750_JP, Profiles.resolve("SCG31", "scg31", "SM8750").profile)
@@ -447,6 +454,12 @@ class ProfilesTest {
         // 0.5.35 (PR #327): the Galaxy M36 5G (SM-M366B, m36x), the M35's chip and vendor, so the A26's systems; untested.
         assertEquals(Profiles.M36, Profiles.resolve("SM-M366B", "m36x", "s5e8835").profile)
         assertEquals(listOf("m36", "Galaxy M36 5G", FormFactor.BAR), listOf(Profiles.M36.id, Profiles.M36.label, Profiles.M36.form))
+        // 0.5.77 (pull request #531): the Galaxy M47 5G (SM-M476B, m47xq), the A36's SM6475, so the A27's choices and notes.
+        assertEquals(Profiles.M47, Profiles.resolve("SM-M476B", "m47xq", "SM6475").profile)
+        assertEquals(listOf("m47", "Galaxy M47 5G", FormFactor.BAR), listOf(Profiles.M47.id, Profiles.M47.label, Profiles.M47.form))
+        assertEquals(listOf(Profiles.A27.choices, Profiles.A27.notes), listOf(Profiles.M47.choices, Profiles.M47.notes))
+        assertNull(Profiles.resolve("SM-M476B", "a36xq", "SM6475").profile)
+        assertNull(Profiles.resolve("SM-M476B", "m47xq", "s5e8835").profile)
         assertNull(Profiles.resolve("SM-M366B", "m35x", "s5e8835").profile)
         // Galaxy Tab S9 FE Wi-Fi (SM-X510, gts9fewifi, s5e8835; PR #371): the A26's Exynos 1380 systems plus OxygenOS 17 Pad.
         assertEquals(Profiles.TAB_S9_FE, Profiles.resolve("SM-X510", "gts9fewifi", "s5e8835").profile)
@@ -774,7 +787,7 @@ class ProfilesTest {
                 assertNull(p.id, p.choice(Images.ID_ONEUI95))
             }
         }
-        assertEquals(70, Profiles.BUILT_IN.count { it.choice(Images.ID_ONEUI95) != null }) // 0.5.71: + the M17 5G; 0.5.70: + the Tab S10 Lite and Lite 5G; 0.5.51: + the au S25; + the Tab S10 FE+; + the Tab S11 Ultra 5G; pull request #482: + the Tab A9 and Tab A9 Wi-Fi; 0.5.68: + the A37
+        assertEquals(73, Profiles.BUILT_IN.count { it.choice(Images.ID_ONEUI95) != null }) // 0.5.77: + the Tab A11, + the docomo S23, + the M47 5G; 0.5.71: + the M17 5G; 0.5.70: + the Tab S10 Lite and Lite 5G; 0.5.51: + the au S25; + the Tab S10 FE+; + the Tab S11 Ultra 5G; pull request #482: + the Tab A9 and Tab A9 Wi-Fi; 0.5.68: + the A37
         assertEquals(emptyList<String>(), Profiles.A06.choices.map { it.imageId })
     }
 }

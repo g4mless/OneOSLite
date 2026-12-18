@@ -2786,6 +2786,54 @@
       ]
     },
     {
+      "id": "m47",
+      "label": "Galaxy M47 5G",
+      "model": "SM-M476",
+      "codename": "m47xq",
+      "chip": "SM6475",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update, Lite)",
+          "set": "x9u-in-1105-sultra",
+          "tested": false
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-asteroids",
+          "label": "Nothing OS 5.0, A series build",
+          "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "android18-gsi",
+          "label": "Android 18 Developer Preview, Google GSI",
+          "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95-a16",
+          "tested": false
+        }
+      ]
+    },
+    {
       "id": "a15-5g",
       "label": "Galaxy A15 5G",
       "model": "SM-A156",
@@ -2985,6 +3033,24 @@
           "image": "coloros17-findx9u-in-1105",
           "label": "ColorOS 17, Find X9 Ultra IN build (November update, Lite)",
           "set": "x9u-in-1105-a16",
+          "tested": false
+        }
+      ]
+    },
+    {
+      "id": "gta11wifi",
+      "label": "Galaxy Tab A11",
+      "model": "SM-X130",
+      "codename": "gta11wifi",
+      "chip": "MT8781V/NA",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95-a16",
           "tested": false
         }
       ]
@@ -3388,6 +3454,48 @@
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a-a16",
           "tested": false
+        }
+      ]
+    },
+    {
+      "id": "s-8550-dcm",
+      "label": "Galaxy S23 (docomo)",
+      "model": "SC-51D",
+      "codename": "SC-51D",
+      "chip": "SM8550",
+      "form": "bar",
+      "enabled": true,
+      "disabledReason": null,
+      "systems": [
+        {
+          "image": "coloros17-findx9u-in-1105",
+          "label": "ColorOS 17, Find X9 Ultra IN build (November update, Lite)",
+          "set": "x9u-in-1105-sultra",
+          "tested": true
+        },
+        {
+          "image": "infinityx41-findx9u",
+          "label": "Infinity-X 4.1, Find X9 Ultra build",
+          "set": "infinityx",
+          "tested": false
+        },
+        {
+          "image": "lineage24-infiniti",
+          "label": "LineageOS 24, OnePlus 15 build",
+          "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "nothingos5-metroid",
+          "label": "Nothing OS 5.0, Metroid build",
+          "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "oneui95-s948b",
+          "label": "One UI 9.5, Galaxy S26 Ultra build",
+          "set": "oneui95-a16",
+          "tested": true
         }
       ]
     }
