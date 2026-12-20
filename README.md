@@ -39,6 +39,30 @@ WeWaffles, and builds its guest images with
 > a phone you can afford to reset. Nothing here is supported by Samsung,
 > Google or OPPO.
 
+## OneOSLite focus: the Helio G99 family
+
+This fork (branch `lite`) ships aggressively debloated Lite guest images and
+is officially focused on one phone family: Samsung's Helio G99 (MediaTek
+MT6789) phones. The upstream code and phone profiles for other devices stay
+intact, so merging upstream stays cheap; the focus is on support, testing
+and the assumptions the Lite images are built on, not on deleting devices.
+
+| Tier | Phones | Meaning |
+|---|---|---|
+| Primary, tested | Galaxy A07 4G (SM-A075) | The maintainer's phone. Lite images are boot-tested here first; this is the target every image is sized and trimmed for. |
+| Family, best-effort | Galaxy A15 (SM-A155), A16 4G (SM-A165), A17 (SM-A175) | Same MT6789, vendor/board API 31, kernel 6.12 and One UI 9 / Android 17 host as the A07, so the same Lite images and assumptions apply. Not maintainer-tested — panels, cameras and RAM differ — so reports from these phones decide what gets fixed. |
+| Not in focus | Galaxy A24 (SM-A245), A07 5G, A15 5G, A16 5G, everything else | The A24 is MT6789 but its vendor API is unconfirmed and upstream offers it no systems yet. The A07 5G and A15 5G are MT6835 and the A16 5G is Exynos, despite the names. Other phones keep whatever upstream gives them, without Lite support. |
+
+Why one family: a single set of shared assumptions is what makes the
+aggressive debloating safe. The whole family runs a vendor/board API 31
+(Android 12 era) vendor frozen from the Helio G99 BSP under a One UI 9 /
+Android 17 system, so the VNDK v31 the vendor needs is supplied by the host
+One UI's APEXes, which OneOS bind-mounts into the guest — Lite images
+therefore carry no VNDK v32-or-newer APEXes of their own. The chip has no
+SVE/SME, and limited RAM and storage are the design target, not an
+afterthought. Images and fixes that only make sense outside those
+assumptions are out of scope for this fork.
+
 ## Status
 
 App version 0.4.93. Galaxy Z Fold, S, Z Flip, A, F and M phones with Snapdragon,
