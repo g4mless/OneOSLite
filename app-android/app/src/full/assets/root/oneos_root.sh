@@ -2091,6 +2091,10 @@ do_launch() {
     [ $# -eq 2 ] && ge "$(awk -v a="$1" -v s="$2" 'BEGIN { printf "%.0f", a * s }')" 11811160064 ||
         refuse "less than 11 GiB free on /data"
 
+    # OneOSLite 0.5.88: RestlessOS is still bring-up (0.5.87 first boot black-screened
+    # with Full session logs off, so no logcat to tell slow boot from a SystemUI crash
+    # loop). Its sessions always capture full logs until it boots reliably.
+    [ "$M_IMAGE" = restlessos17 ] && fulllogs=1
     # This launch's Google services choice (the Switch screen; Prepare wrote 0),
     # its Cool down when hot (Advanced; Prepare wrote 1), its Samsung IMS choice
     # and (0.4.32) its Knox edm stub choice (both Advanced; Prepare wrote 0), its

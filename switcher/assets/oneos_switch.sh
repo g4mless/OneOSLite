@@ -7392,6 +7392,18 @@ RETURN_BLACK="${ONEOS_RETURN_BLACK:-150}"
 # dexopt); its 120 s home grace expired before 'Home activated' was logged and
 # auto-return sent a booted guest back. Vivo gets 300 s.
 WM_GRACE=120; [ "$GUEST_VIVO" = 1 ] && WM_GRACE=300
+# OneOSLite 0.5.88: RestlessOS (GrapheneOS-based GSI; VanadiumConfig + its AppStore
+# are in no other guest) first-boots far slower than the 150 s black limit on the
+# A07: 0.5.87 was still progressing at the 220 s return (odrefresh 54 s, dexopt-ui
+# 91 s, app-storage sweep and launcher/settings/phone only starting as it was
+# killed, SystemUI not yet up, boot not completed). Give it 540 s black / 300 s WM
+# grace (vivo/GTA9 precedent) so a slow first boot can finish; the key chord still
+# returns at once, and its sessions force full logs (oneos_root.sh) either way.
+if { [ -d "$STAGE/rootfs/system/product/app/VanadiumConfig" ] || [ -d "$STAGE/rootfs/product/app/VanadiumConfig" ]; } && { [ -d "$STAGE/rootfs/system/product/priv-app/AppStore" ] || [ -d "$STAGE/rootfs/product/priv-app/AppStore" ]; }; then
+    [ "$RETURN_BLACK" -lt 540 ] && RETURN_BLACK=540
+    WM_GRACE=300
+    echo "RestlessOS guest: black-screen limit ${RETURN_BLACK}s, WM grace ${WM_GRACE}s (slow first boot, 0.5.88)"
+fi
 RETURN_MAX="${ONEOS_RETURN_MAX:-600}"
 # ONEOS_SESSION_MAX (seconds, multiple of 10): end every session after this
 # long, even one that reached the home screen, after a last round of
