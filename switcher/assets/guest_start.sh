@@ -2710,7 +2710,7 @@ fi
 
 case "$(getprop init.svc.zygote)" in running|restarting) setprop ctl.stop zygote 2>/dev/null || true; sleep 0.3 ;; esac
 echo "[Pivoted Root] Cleaning stale sockets..."
-rm -f /dev/socket/zygote /dev/socket/usap_pool_primary 2>/dev/null || true
+rm -f /dev/socket/zygote /dev/socket/usap_pool_primary /dev/socket/zygote_compat /dev/socket/usap_pool_compat 2>/dev/null || true
 
 # HyperOS starts its "rust" packages (the launcher with Recents, Weather; their
 # code is a Flutter library, the APK has no dex) through hyos_spawner, a
@@ -4851,6 +4851,14 @@ esac
 # stream volume: the guest shell has no supported active-A2DP setter, and forcing
 # play/pause or volume=7 caused unwanted playback/volume reduction.
 
+# Compat zygote: an image shipping init.zygote64_compat.rc (GrapheneOS-based
+# RestlessOS) expects init to start zygote_compat beside the primary; its
+# framework connects to that socket in bootCompleted and system_server dies
+# at finishBooting without it. Launch it the same way, in the background.
+if [ -f /system/etc/init/hw/init.zygote64_compat.rc ]; then
+    echo "[Pivoted Root] Launching guest compat zygote (zygote_compat) via zygote_exec..."
+    ONEOS_GUEST_COMPAT_ZYGOTE=1 /data/zygote_exec </dev/null >>/data/takeover.log 2>&1 &
+fi
 echo "[Pivoted Root] Launching guest Zygote & SystemServer via zygote_exec..."
 if [ -f /data/oneos_root/enabled ]; then
     /system/bin/sh /data/oneos_runtime.sh pre || exit 3

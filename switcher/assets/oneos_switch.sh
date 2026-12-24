@@ -3535,8 +3535,9 @@ protect_zygote_sockets() {
         [ $n -lt 3000 ] || { echo "Zygote sockets: the guest zygote did not start within 300 s, not protected"; return 0; }
         sleep 0.1
     done
-    for s in zygote usap_pool_primary; do
+    for s in zygote usap_pool_primary zygote_compat usap_pool_compat; do
         f=/dev/socket/$s
+        case "$s" in *_compat) [ -S "$f" ] || continue ;; esac
         if [ -S "$f" ] && ! $BB awk -v m="$f" '$5 == m { f = 1 } END { exit !f }' /proc/self/mountinfo &&
            $BB mount --bind "$f" "$f"; then
             echo "Zygote sockets: $f bound onto itself at $(date +%T) (One UI's zygote is $(getprop init.svc.zygote))"

@@ -21,6 +21,7 @@
  * (dex2oat64 --compiler-filter=verify) and runs framework code JIT-compiled
  * only. ONEOS_GUEST_JIT_ZYGOTE itself is not passed on to zygote.
  */
+#define _GNU_SOURCE
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -70,12 +71,22 @@ int main(void) {
     static char *envp[32];
     int n = 0;
 
-    setpgid(0, 0);
-    make_socket("/dev/socket/zygote", 3);
-    make_socket("/dev/socket/usap_pool_primary", 4);
+    /* Compat zygote (GrapheneOS/RestlessOS, init.zygote64_compat.rc): a second
+     * 64-bit zygote without hardened malloc for compat apps. Its framework's
+     * ZygoteProcess.bootCompleted unconditionally connects to zygote_compat
+     * after the primary, so a guest shipping that rc dies at finishBooting
+     * ("Failed to inform zygote of boot_completed", ENOENT) unless this
+     * launcher also stands in for init for it (RestlessOS 17, 2026-12-25).
+     * guest_start.sh launches it with ONEOS_GUEST_COMPAT_ZYGOTE=1. */
+    const char *compat_env = getenv("ONEOS_GUEST_COMPAT_ZYGOTE");
+    int compat = compat_env && strcmp(compat_env, "1") == 0;
 
-    envp[n++] = "ANDROID_SOCKET_zygote=3";
-    envp[n++] = "ANDROID_SOCKET_usap_pool_primary=4";
+    setpgid(0, 0);
+    make_socket(compat ? "/dev/socket/zygote_compat" : "/dev/socket/zygote", 3);
+    make_socket(compat ? "/dev/socket/usap_pool_compat" : "/dev/socket/usap_pool_primary", 4);
+
+    envp[n++] = compat ? "ANDROID_SOCKET_zygote_compat=3" : "ANDROID_SOCKET_zygote=3";
+    envp[n++] = compat ? "ANDROID_SOCKET_usap_pool_compat=4" : "ANDROID_SOCKET_usap_pool_primary=4";
     for (size_t i = 0; i < sizeof(kInherited) / sizeof(kInherited[0]); i++) {
         const char *name = kInherited[i][0];
         const char *value = getenv(name);
@@ -114,8 +125,9 @@ int main(void) {
     if (force_jit) argv[a++] = "-Xforcejitzygote";
     argv[a++] = "/system/bin";
     argv[a++] = "--zygote";
-    argv[a++] = "--start-system-server";
-    argv[a++] = "--socket-name=zygote";
+    if (!compat) argv[a++] = "--start-system-server";
+    argv[a++] = compat ? "--socket-name=zygote_compat" : "--socket-name=zygote";
+    if (compat) argv[a++] = "--enable-lazy-preload";
     argv[a] = NULL;
     execve("/system/bin/app_process64", argv, envp);
     return 127;

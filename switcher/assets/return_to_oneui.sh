@@ -496,7 +496,7 @@ in_init_ns() {
 }
 zs_bound() { awk -v m="$1" '$5 == m { f = 1 } END { exit !f }' /proc/1/mountinfo 2>/dev/null; }
 zs_left=""
-for f in /dev/socket/zygote /dev/socket/usap_pool_primary; do
+for f in /dev/socket/zygote /dev/socket/usap_pool_primary /dev/socket/zygote_compat /dev/socket/usap_pool_compat; do
     n=0
     while [ $n -lt 5 ] && zs_bound "$f"; do
         if [ -n "$BB" ]; then in_init_ns "$BB" umount -l "$f" 2>/dev/null; else in_init_ns umount -D -l "$f" 2>/dev/null; fi

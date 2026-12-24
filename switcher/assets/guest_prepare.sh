@@ -13797,7 +13797,7 @@ done
 [ $pass -le 5 ] || { echo "soft reboot: guest processes still running after 5 passes:$left"; exit 1; }
 # The zygote sockets were bound onto themselves in init's namespace (the
 # switch's protect_zygote_sockets): off, so guest_start.sh can make new ones.
-for s in zygote usap_pool_primary; do
+for s in zygote usap_pool_primary zygote_compat usap_pool_compat; do
     f=/dev/socket/$s
     n=0
     while [ $n -lt 5 ] && $BB awk -v m="$f" '$5 == m { f = 1 } END { exit !f }' /proc/self/mountinfo; do
@@ -13870,7 +13870,7 @@ stat -c %d $S/rootfs > $S/guest_rootdev 2>/dev/null
       n=$((n + 1)); [ $n -lt 3000 ] || exit 0
       sleep 0.1
   done
-  for s in zygote usap_pool_primary; do
+  for s in zygote usap_pool_primary zygote_compat usap_pool_compat; do
       f=/dev/socket/$s
       [ -S "$f" ] && ! $BB awk -v m="$f" '$5 == m { f = 1 } END { exit !f }' /proc/self/mountinfo &&
           $BB mount --bind "$f" "$f" && echo "$(date +%T) soft reboot: $f pinned again"
