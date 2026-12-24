@@ -212,11 +212,14 @@ def invoke_kind(lines, i):
     return "invoke-direct" if " private " in lines[i] else "invoke-virtual"
 
 
-def set_hook():
+def set_hook(user_reg="p3"):
+    invoke = (f"invoke-direct/range {{p0 .. p3}}, {LSS}->oneosGuestLockSet({CRED}{CRED}I)I"
+              if user_reg == "p3" else
+              f"invoke-direct {{p0, p1, p2, {user_reg}}}, {LSS}->oneosGuestLockSet({CRED}{CRED}I)I")
     return f"""\
     # OneOS: the guest's own screen lock is asked first (patches/guest_local_lock.py). Below
     # zero it has nothing to do here, and the guard that follows answers as before.
-    invoke-direct/range {{p0 .. p3}}, {LSS}->oneosGuestLockSet({CRED}{CRED}I)I
+    {invoke}
 
     move-result v0
 
@@ -592,10 +595,18 @@ def patch_lss(lines, rel, pkg_text):
         raise Skip(f"{rel}: no field mStrongAuth")
 
     # The Android 18 preview adds (ZI) at the end: p0 .. p3, all the set hook uses, stay where they were.
+    s_user = "p3"
     try:
         s_i, s_end, s_locals = method(lines, "setLockCredentialInternal", f"({CRED}{CRED}IZ)Z", rel)
     except Skip:
-        s_i, s_end, s_locals = method(lines, "setLockCredentialInternal", f"({CRED}{CRED}IZZI)Z", rel)
+        try:
+            s_i, s_end, s_locals = method(lines, "setLockCredentialInternal", f"({CRED}{CRED}IZZI)Z", rel)
+        except Skip:
+            # GrapheneOS inserts a LockDomain before the user id (p4).
+            s_i, s_end, s_locals = method(
+                lines, "setLockCredentialInternal",
+                f"({CRED}{CRED}Lcom/android/internal/widget/LockDomain;IZ)Z", rel)
+            s_user = "p4"
     v_i, v_end, v_locals = method(lines, "doVerifyCredential", f"({CRED}I{CALLBACK}I){VCR}", rel)
     t_i, t_end, t_locals = method(lines, "getCredentialType", "(I)I", rel)
     g_i, _, g_locals = method(lines, "verifyGatekeeperPasswordHandle", f"(JJI){VCR}", rel)
@@ -662,7 +673,7 @@ def patch_lss(lines, rel, pkg_text):
     g_at = entry(lines, g_i)
 
     edits = [
-        (s_at, s_at, set_hook()),
+        (s_at, s_at, set_hook(s_user)),
         (v_at, v_at, verify_hook()),
         (t_i + 1, t_i + 2, [f"    .locals {t_locals + 1}"]),
         (t_code[-2][0] + 1, t_code[-2][0] + 1, front),

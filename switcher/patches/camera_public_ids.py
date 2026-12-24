@@ -51,7 +51,11 @@ def main(root):
     locals_m = re.search(r"\.locals (\d+)", body)
     scratch = int(locals_m.group(1)) - 1
     if scratch < 0 or f"v{scratch}" == reg:
-        sys.exit("camera_public_ids: no scratch register")
+        # GrapheneOS shape: no free local; reserve one more (pN renumbering is
+        # by name in smali, existing vN keep their meaning).
+        scratch = int(locals_m.group(1))
+        body = body[:locals_m.start()] + f".locals {scratch + 1}" + body[locals_m.end():]
+        m = list(ADD.finditer(body))[0]
     s = f"v{scratch}"
     guard = (
         f"    # OneOS: only the public IDs 0 and 1 (camera_public_ids.py; Samsung's vendor IDs stay hidden).\n"

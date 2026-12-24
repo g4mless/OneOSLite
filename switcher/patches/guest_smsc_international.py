@@ -20,7 +20,7 @@ import re
 import sys
 
 CLASS = "com/android/internal/telephony/IccSmsInterfaceManager.smali"
-HEADER = re.compile(r"^\.method public (?:\S+ )?getSmscAddressFromIccEf\(Ljava/lang/String;\)Ljava/lang/String;$")
+HEADER = re.compile(r"^\.method public (?:\S+ )?getSmscAddressFromIccEf\((?:Ljava/lang/String;|Lcom/android/internal/telephony/CallingPackage;)\)Ljava/lang/String;$")  # CallingPackage: GrapheneOS
 HELPER = "oneosSmscAddress"
 
 HELPER_SMALI = f"""

@@ -150,6 +150,11 @@ def main():
     start = smali.find(HEADER)
     if start < 0 and patch_lambda(root):
         return
+    if start < 0 and "WebViewZygote;->getProcess" not in smali:
+        # GrapheneOS (RestlessOS): no WebView zygote start in SystemImpl at
+        # all, so there is no call here that could take system_server down.
+        print("SystemImpl: no ensureZygoteStarted and no WebViewZygote.getProcess call (GrapheneOS shape); nothing to wrap", file=sys.stderr)
+        return
     if start < 0 or smali.count(HEADER) != 1:
         sys.exit("SystemImpl.ensureZygoteStarted not found")
     body_start = start + len(HEADER) + 1

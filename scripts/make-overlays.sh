@@ -355,6 +355,15 @@ BUILDS = [
         "service.incremental.so": "1339d102b7b94e15c0b0c55b2da5cdafc9535bffada6f6add31ff292c54bae9a",
         "crashrecovery-google.capex": "3e1b708504c3e9ab5e4716ea9467f04938ce34162c3e985d3caa488d7e8343c6",
     }, [("vold", 0xe15d, NAME), ("vold", 0x6a054, TRY_START), ("service.incremental.so", 0x9b0a, NAME)]),
+    # RestlessOS 17.0.0-202611021750 (GrapheneOS-fork GSI, CP2A.260605.016):
+    # vold's only "\0vold\0" at 0xe05a (10 adrp+add refs: start() at 0x666fc,
+    # 9 log tags), try_start's only tbz w19, #0, +0xd4 at 0x660dc;
+    # service.incremental.so string at 0x64591 (adr 0xc079c, adrp+add 0xc2e30).
+    ("RestlessOS 17.0.0-202611021750", {
+        "vold": "e15decfee90063e83970afbaca4e5a095f10f3247da5ff45abcfe5def379444f",
+        "service.incremental.so": "337b7945e896bbe1925131316983af4f745cba2f6c151dfcdc9792d859782f10",
+        "crashrecovery-aosp.apex": "71e1943ac42ce842e1046f77c3b56476b2cad3561b910dd4431e8e0acc7f7422",
+    }, [("vold", 0xe059, NAME), ("vold", 0x660dc, TRY_START), ("service.incremental.so", 0x64590, NAME)]),
 ]
 def read(name):
     p = os.path.join(work, name)
