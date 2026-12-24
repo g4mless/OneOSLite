@@ -30,6 +30,12 @@
           "tested": true
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-f8",
@@ -69,6 +75,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -114,6 +126,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -156,6 +174,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -189,6 +213,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -234,6 +264,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -267,6 +303,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -312,6 +354,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -351,6 +399,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -396,6 +450,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -435,6 +495,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -480,6 +546,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -519,6 +591,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -564,6 +642,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -606,6 +690,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -639,6 +729,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -684,6 +780,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -723,6 +825,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -768,6 +876,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -801,6 +915,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -846,6 +966,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -885,6 +1011,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -936,6 +1068,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -969,6 +1107,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1032,6 +1176,12 @@
           "tested": true
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1065,6 +1215,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1110,6 +1266,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1152,6 +1314,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1185,6 +1353,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1230,6 +1404,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1269,6 +1449,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1314,6 +1500,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1353,6 +1545,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1398,6 +1596,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1437,6 +1641,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1482,6 +1692,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1521,6 +1737,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1572,6 +1794,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1611,6 +1839,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1656,6 +1890,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -1689,6 +1929,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1803,6 +2049,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -1995,6 +2247,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -2310,6 +2568,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2352,6 +2616,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2385,6 +2655,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -2550,6 +2826,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2590,6 +2872,12 @@
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
           "tested": true
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
         },
         {
           "image": "oneui95-s948b",
@@ -2694,6 +2982,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2736,6 +3030,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2775,6 +3075,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -2823,6 +3129,12 @@
           "image": "android18-gsi",
           "label": "Android 18 Developer Preview, Google GSI",
           "set": "android18",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -2886,6 +3198,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -2919,6 +3237,12 @@
           "image": "lineage24-infiniti",
           "label": "LineageOS 24, OnePlus 15 build",
           "set": "lineage",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {
@@ -3324,6 +3648,12 @@
           "tested": false
         },
         {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
+          "tested": false
+        },
+        {
           "image": "oneui95-s948b",
           "label": "One UI 9.5, Galaxy S26 Ultra build",
           "set": "oneui95-a16",
@@ -3489,6 +3819,12 @@
           "image": "nothingos5-metroid",
           "label": "Nothing OS 5.0, Metroid build",
           "set": "nothing-f8u",
+          "tested": false
+        },
+        {
+          "image": "helloui17-wukong",
+          "label": "Hello UI 17, motorola signature 27 build",
+          "set": "helloui17",
           "tested": false
         },
         {

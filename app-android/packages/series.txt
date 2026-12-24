@@ -1,6 +1,6 @@
 # The series downloads (app/build.gradle.kts -Poneos.series=<id>): each line is
 # a series id and the package sets its APK carries. ApkSeries lists the same
 # sets, every set its phones' systems use (ApkSeriesTest).
-fold infinityx lineage nothing-f8u oneui95 oneui95-f8
-s26 infinityx lineage nothing-f8u oneui95 x9u-in-1105-sultra
-s25 android18 infinityx lineage nothing-a nothing-f8u oneui95 x9u-in-1105-sultra
+fold infinityx lineage nothing-f8u oneui95 oneui95-f8 helloui17
+s26 infinityx lineage nothing-f8u oneui95 x9u-in-1105-sultra helloui17
+s25 android18 infinityx lineage nothing-a nothing-f8u oneui95 x9u-in-1105-sultra helloui17
