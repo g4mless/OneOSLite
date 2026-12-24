@@ -34,6 +34,8 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
         SystemFamily.INFINITYX -> R.drawable.os_infinity
         SystemFamily.LINEAGE -> R.drawable.os_lineage
         SystemFamily.ONEUI -> R.drawable.os_oneui
+        SystemFamily.ORIGINOS -> R.drawable.os_originos
+        SystemFamily.MOTOROLA -> R.drawable.os_helloui
         else -> R.drawable.os_coloros
     })
     fun bindArtwork(resource: Int) {
@@ -52,6 +54,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
             R.drawable.os_originos -> SystemFamily.ORIGINOS
             R.drawable.os_lineage -> SystemFamily.LINEAGE
             R.drawable.os_oneui -> SystemFamily.ONEUI
+            R.drawable.os_helloui -> SystemFamily.MOTOROLA
             else -> SystemFamily.COLOROS
         }
         frame()
@@ -77,6 +80,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
             SystemFamily.ORIGINOS -> R.drawable.os_originos_header
             SystemFamily.LINEAGE -> R.drawable.os_lineage_header
             SystemFamily.ONEUI -> R.drawable.os_oneui_header
+            SystemFamily.MOTOROLA -> R.drawable.os_helloui_header
             else -> R.drawable.os_coloros_header
         }
         if (rendered != resource) { rendered = resource; setImageResource(resource) }
