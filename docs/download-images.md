@@ -504,3 +504,14 @@ Downloads: each system's own link below (the SourceForge mirror, resumable); all
   - Galaxy S26 FE (SM-S741, s5e9955), not tested yet
   - Galaxy S25 (au) (SCG31, SM8750), not tested yet
   - Galaxy S23 (docomo) (SC-51D, SM8550), not tested yet
+
+## RestlessOS 17, GrapheneOS-based GSI
+
+- File: `OneOS_RestlessOS17_Lite.img.gz` (1.36 GB)
+- SHA-256: `b92db853474d82a8b7ce615b3a1d7f7ee58659131444704a5c0dbf4b426e80ef`
+- Download: https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/images/OneOS_RestlessOS17_Lite.img.gz?download=true
+- Phones:
+  - Galaxy A07 (SM-A075, MT6789), not tested yet
+  - Galaxy A17 (SM-A175, MT6789), not tested yet
+  - Galaxy A16 4G (SM-A165, MT6789), not tested yet
+  - Galaxy A15 (SM-A155, MT6789), not tested yet

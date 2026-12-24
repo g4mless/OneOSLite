@@ -32,11 +32,11 @@ IMAGE_SYSTEM = {
     'infinityx41-findx9u': 'infinityx', 'lineage24-infiniti': 'lineage',
     'hyperos-lhasa': 'hyperos', 'hyperos-hongkong': 'hyperos4',
     'oxygenos16-cph2745': 'oxygenos', 'oneui95-s948b': 'oneui',
-    'helloui17-wukong': 'helloui',
+    'helloui17-wukong': 'helloui', 'restlessos17': 'restlessos',
 }
 # Card order (the "Featured" sort and the 3D ring). Cards not listed go last.
 ORDER = ['coloros', 'originos', 'nothing', 'pixel', 'pixel18', 'android18', 'evox', 'pixelos', 'helloui', 'infinityx',
-         'lineage', 'hyperos', 'hyperos4', 'oxygenos', 'oneui']
+         'lineage', 'hyperos', 'hyperos4', 'oxygenos', 'oneui', 'restlessos']
 # Systems the live page did not have. art = os_*.webp in app/src/full/res/drawable-nodpi. Texts come from the
 # Images.kt blurbs and comments and the release notes; ratings are editorial, so new systems carry none.
 NEW_SYSTEMS = {
@@ -70,6 +70,11 @@ NEW_SYSTEMS = {
         base='Android 17', status='New · tested on the Galaxy A36',
         best=['Clean Moto style', 'Moto gestures', 'Google apps'],
         feats=['Motorola’s Hello UI from the signature 27 build (Android 17)', 'Moto’s own apps and gestures, with Google apps', 'Fingerprint, face unlock and Galaxy haptics worked out on the Galaxy A36']),
+    'restlessos': dict(name='RestlessOS 17', short='RestlessOS', maker='RestlessOS project', kind='Custom ROM', color='#5b8c5a', art='os_android18', py='50%',
+        tag='An unofficial GrapheneOS-fork GSI, with no Google services.',
+        base='Android 17 GSI', status='Experimental · untested, Helio G99 phones only',
+        best=['No Google services', 'GrapheneOS-based'],
+        feats=['RestlessOS 17.0.0 GSI, an unofficial GrapheneOS fork (Android 17)', 'No Google services, and none are borrowed', 'Experimental and untested: expect rough edges']),
     'oxygenos': dict(name='OxygenOS 16', short='OxygenOS', maker='OnePlus', kind='OEM skin', color='#a23b72', art='os_oxygenos', py='50%',
         tag='OnePlus’s Android 16 system for phones on One UI 8.',
         base='Android 16', status='Experimental · for phones on One UI 8',

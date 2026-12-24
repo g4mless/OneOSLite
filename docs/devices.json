@@ -966,6 +966,12 @@
           "tested": false
         },
         {
+          "image": "restlessos17",
+          "label": "RestlessOS 17, GrapheneOS-based GSI",
+          "set": "restlessos",
+          "tested": false
+        },
+        {
           "image": "helloui17-wukong",
           "label": "Hello UI 17, motorola signature 27 build",
           "set": "helloui17",
@@ -1452,6 +1458,12 @@
           "tested": false
         },
         {
+          "image": "restlessos17",
+          "label": "RestlessOS 17, GrapheneOS-based GSI",
+          "set": "restlessos",
+          "tested": false
+        },
+        {
           "image": "helloui17-wukong",
           "label": "Hello UI 17, motorola signature 27 build",
           "set": "helloui17",
@@ -1593,6 +1605,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "restlessos17",
+          "label": "RestlessOS 17, GrapheneOS-based GSI",
+          "set": "restlessos",
           "tested": false
         },
         {
@@ -2049,6 +2067,12 @@
           "image": "nothingos5-asteroids",
           "label": "Nothing OS 5.0, A series build",
           "set": "nothing-a",
+          "tested": false
+        },
+        {
+          "image": "restlessos17",
+          "label": "RestlessOS 17, GrapheneOS-based GSI",
+          "set": "restlessos",
           "tested": false
         },
         {

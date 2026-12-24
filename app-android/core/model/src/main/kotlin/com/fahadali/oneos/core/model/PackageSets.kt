@@ -176,6 +176,7 @@ object PackageSets {
     const val ID_EVOX = "evox"
     const val ID_ANDROID18 = "android18"
     const val ID_HELLOUI17 = "helloui17"
+    const val ID_RESTLESSOS = "restlessos"
     const val ID_LINEAGE_A16 = "lineage-a16"
     const val ID_INFINITYX_A16 = "infinityx-a16"
 
@@ -896,7 +897,21 @@ object PackageSets {
         approxBytes = 842_801_052L,
     )
 
-    val ALL: List<PackageSet> = listOf(X9U_IN_1105_SULTRA, INFINITYX, NOTHING_F8U, NOTHING_A, LINEAGE, ONEUI95, ONEUI95_F8, ONEUI95_A16, X9U_IN_1105_A16, NOTHING_A_A16, ANDROID18, LINEAGE_A16, INFINITYX_A16, HELLOUI17)
+    /**
+     * RestlessOS 17 (OneOSLite, experimental, untested): [Images.RESTLESSOS17]
+     * with the Android 18 GSI set's files as they are ([ANDROID18], same
+     * sourceDir, hashes and guards; packages/restlessos.sha256 names the
+     * same files). No set has been built from the RestlessOS image itself
+     * yet, so its guard jars are the Android 18 preview's, not RestlessOS's
+     * own: a first, untested attempt on the Helio G99 phones. No gmssystem
+     * payload and no Google services are borrowed or presented.
+     */
+    val RESTLESSOS = ANDROID18.copy(
+        id = ID_RESTLESSOS,
+        imageId = Images.ID_RESTLESSOS17,
+    )
+
+    val ALL: List<PackageSet> = listOf(X9U_IN_1105_SULTRA, INFINITYX, NOTHING_F8U, NOTHING_A, LINEAGE, ONEUI95, ONEUI95_F8, ONEUI95_A16, X9U_IN_1105_A16, NOTHING_A_A16, ANDROID18, LINEAGE_A16, INFINITYX_A16, HELLOUI17, RESTLESSOS)
 
     fun byId(id: String, sets: List<PackageSet> = ALL): PackageSet? = sets.firstOrNull { it.id == id }
 }

@@ -128,6 +128,9 @@ val packageSets: Map<String, Pair<File, List<String>>> = linkedMapOf(
     // Hello UI 17 (Motorola, owner's A36 test 12-19; every One UI 9 phone from 0.5.79): tethering stays One UI's;
     // Google's cellbroadcast is staged. Last, in PackageSets.ALL's order (PackagesTest).
     put("helloui17", File(repoRoot, "out/overlays_helloui17_r5") to listOf("tethering_payload.img"))
+    // RestlessOS 17 (OneOSLite, experimental, untested): the Android 18 GSI set files as they are
+    // (packages/restlessos.sha256 names the same hashes, already published). Last, in PackageSets.ALL's order.
+    put("restlessos", File(repoRoot, "out/overlays_android18_r8") to listOf("tethering_payload.img", "cellbroadcast_payload.img"))
 }
 // The series downloads (0.4.25): -Poneos.series=<id> packs only the sets that
 // app-android/packages/series.txt lists for it (ApkSeries keeps the same lists,
@@ -645,8 +648,8 @@ android {
         // 0.5.00 (129, published 11-13): every system on the S23 family (SM8550, HIDL audio HAL) plays A2DP through
         // the vendor's Bluetooth module with offload off, as One UI does; 0.4.99's bridge got the session but the
         // offload path failed with -38 (ColorOS 7eeafc87, 5528e31a; Pixel e353ca45). Not tried yet.
-        versionCode = 226
-        versionName = "0.5.83"
+        versionCode = 228
+        versionName = "0.5.85"
         // 0.4.56 (73), TEST CHANNEL ONLY: the Find N6 set's Theme Store logs every OkHttp request and reply (n6g_r7,
         // patches/theme_store_netlog.py) for the owner's "No Data" log; the next public build goes back to n6g_r6.
         // Send to the OneOS team (0.4.29, both editions): the report service's

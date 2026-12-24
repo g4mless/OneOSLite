@@ -138,6 +138,8 @@ object Images {
     const val ID_ANDROID18_GSI = "android18-gsi"
     const val ID_PIXEL18_PANTHER = "pixel18-panther"
     const val ID_HELLOUI17 = "helloui17-wukong"
+    /** Starts with "restless": switcher/assets/boot_status.sh names the boot splash from it. */
+    const val ID_RESTLESSOS17 = "restlessos17"
 
     /** Where root stages the unpacked image. */
     const val STAGE_NAME = "system.raw"
@@ -457,7 +459,43 @@ object Images {
         family = SystemFamily.MOTOROLA,
     )
 
-    val ALL: List<ImageRef> = listOf(FIND_X9U_IN_1105, INFINITYX, NOTHING_METROID, NOTHING_ASTEROIDS, LINEAGE24, ONEUI95, ANDROID18_GSI, HELLOUI17)
+    /**
+     * RestlessOS 17 (OneOSLite, experimental, untested): the RestlessOS
+     * 17.0.0-202611021750 arm64 GSI, an unofficial GrapheneOS-fork build
+     * (Android 17, SDK 37, CP2A.260605.016, security patch 2026-10-05),
+     * converted ext4 and grown only (resize2fs), no debloat. It has no
+     * Google services and none are borrowed or presented
+     * (googleServices/presentsGms false, not in root's IMAGES_GMS), no VNDK
+     * APEX of its own (the host's v31 stays) and its own TrichromeWebView,
+     * so the WebView borrow is a no-op. Pixel family for its data, like
+     * the Android 18 GSI; its own os_restlessos artwork since 0.5.85. Offered on the Helio G99
+     * (MT6789) phones only (Galaxy A07, A17, A16 4G, A15), untested.
+     */
+    val RESTLESSOS17 = ImageRef(
+        id = ID_RESTLESSOS17,
+        label = "RestlessOS 17, GrapheneOS-based GSI",
+        shortName = "RestlessOS",
+        name = "RestlessOS 17",
+        variant = null,
+        blurb = "RestlessOS 17, an unofficial GrapheneOS-fork GSI (Android 17) with no Google services. Experimental and untested: expect rough edges.",
+        downloadUrl = LITE_FOLDER_URL,
+        directUrl = LITE_URL + "OneOS_RestlessOS17_Lite.img.gz?download=true",
+        sdk = 37,
+        buildId = "CP2A.260605.016",
+        gzName = "OneOS_RestlessOS17_Lite.img.gz",
+        gzBytes = 1_358_574_649L,
+        gzSha256 = "b92db853474d82a8b7ce615b3a1d7f7ee58659131444704a5c0dbf4b426e80ef",
+        rawBytes = 3_523_215_360L,
+        rawSha256 = "87314646b83dea1965528dd14e41b981105ae6de33a9f55d485b6ec8d9b05c02",
+        testedOn = null,
+        cpuRequired = emptyList(),
+        cpuUsedByApps = emptyList(),
+        googleServices = false,
+        presentsGms = false,
+        family = SystemFamily.PIXEL,
+    )
+
+    val ALL: List<ImageRef> = listOf(FIND_X9U_IN_1105, INFINITYX, NOTHING_METROID, NOTHING_ASTEROIDS, LINEAGE24, ONEUI95, ANDROID18_GSI, HELLOUI17, RESTLESSOS17)
 
     fun byId(id: String, images: List<ImageRef> = ALL): ImageRef? = images.firstOrNull { it.id == id }
 

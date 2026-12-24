@@ -918,12 +918,15 @@ profile_set() {
         "a07 hyperos-lhasa") echo hyper-f8u ;;
         "a07 hyperos-hongkong") echo hyper-hk ;;
         "a07 helloui17-wukong") echo helloui17 ;;
+        "a07 restlessos17") echo restlessos ;;
         "a17 hyperos-lhasa") echo hyper-f8u ;;
         "a17 hyperos-hongkong") echo hyper-hk ;;
         "a17 helloui17-wukong") echo helloui17 ;;
+        "a17 restlessos17") echo restlessos ;;
         "a16-4g hyperos-lhasa") echo hyper-f8u ;;
         "a16-4g hyperos-hongkong") echo hyper-hk ;;
         "a16-4g helloui17-wukong") echo helloui17 ;;
+        "a16-4g restlessos17") echo restlessos ;;
         "a16 hyperos-lhasa") echo hyper-f8u ;;
         "a16 hyperos-hongkong") echo hyper-hk ;;
         "a16 helloui17-wukong") echo helloui17 ;;
@@ -942,6 +945,7 @@ profile_set() {
         "a15 hyperos-lhasa") echo hyper-f8u ;;
         "a15 hyperos-hongkong") echo hyper-hk ;;
         "a15 helloui17-wukong") echo helloui17 ;;
+        "a15 restlessos17") echo restlessos ;;
         "a55 coloros17-findx9u-in-1105") echo x9u-in-1105-sultra ;;
         "a55 infinityx41-findx9u") echo infinityx ;;
         "a55 lineage24-infiniti") echo lineage ;;
@@ -1164,6 +1168,7 @@ image_raw() {
         android18-gsi) echo "4274835456 276649ea4a7af0c2dc8bf540dc5c59eb130592601ae244eda170a5b4fdcbfa22" ;;
         pixel18-panther) echo "6322204672 8c3185baffaba2844286de8d9c8a1aaf5d7da3685b48abfb3a4bc866d68bc0e1" ;;
         helloui17-wukong) echo "17787023360 678135b00a9e708f9e688b1358214d486cad0466dfa094c236669a496e785416" ;;
+        restlessos17) echo "3523215360 87314646b83dea1965528dd14e41b981105ae6de33a9f55d485b6ec8d9b05c02" ;;
         oxygenos16-cph2745) echo "12273344512 dafbb026f97692b7d59b8f4ae2f46773e88e0d5bf0e1fee46b3636ff56b06e90" ;;
         oxygenos17-opd2514) echo "11920068608 3fd6ea6021333e942c985067e8d2fdf4ce6f28494cdfb182b07a76b07233c81c" ;;
         originos7-pd2609ma) echo "15998222336 9eab3c6de0938a8f31a96be0bfdc9d2c511198aa40704e0206bd633becfdd8ee" ;;
@@ -1202,6 +1207,8 @@ set_files() {
         pixelos) echo "$SET_PIXELOS framework_patched_oneui95.jar libcamera_client_patched_oneui95.so" ;;
         evox) echo "$SET_EVOX framework_patched_oneui95.jar libcamera_client_patched_oneui95.so" ;;
         android18) echo "$SET_ANDROIDPREVIEW" ;;
+        # RestlessOS 17 (OneOSLite, experimental): the Android 18 GSI set files as they are; no set built from its image yet.
+        restlessos) echo "$SET_ANDROIDPREVIEW" ;;
         helloui17) echo "$SET_PIXELOS framework_patched_oneui95.jar libcamera_client_patched_oneui95.so surfaceflinger_patched cellbroadcast_payload.img motorola.enterprise_payload.img motorola.motosecure_payload.img SettingsMoto_patched.apk SettingsMoto_patched.apk.src_sha256 SystemUIMoto_patched.apk SystemUIMoto_patched.apk.src_sha256" ;;
         pixel18) echo "$SET_ANDROIDPREVIEW gmssystem_payload.img OneOSPixelSystemUI.apk OneOSPixelLauncher.apk SettingsGoogle_patched.apk SettingsGoogle_patched.apk.src_sha256 framework_patched_oneui95.jar libcamera_client_patched_oneui95.so" ;;
         pixel18-a16) echo "$SET_ANDROIDPREVIEW gmssystem_payload.img OneOSPixelSystemUI.apk OneOSPixelLauncher.apk SettingsGoogle_patched.apk SettingsGoogle_patched.apk.src_sha256 media_payload.img media.swcodec_payload.img resolv_payload.img ipsec_payload.img uwb_payload.img devicelock_payload.img scheduling_payload.img neuralnetworks_payload.img tzdata_payload.img npumanager_payload.img webapp_payload.img tethering_connectivity_native_a17.so framework_patched_oneui8.jar framework_patched_oneui85.jar service-telecom_patched.jar service-telecom_patched.jar.src_sha256" ;;
@@ -1245,6 +1252,7 @@ set_image() {
         pixelos) echo pixelos17-onyx ;;
         evox) echo evox17-garnet ;;
         android18) echo android18-gsi ;;
+        restlessos) echo restlessos17 ;;
         pixel18) echo pixel18-panther ;;
         helloui17) echo helloui17-wukong ;;
         evox-a16) echo evox17-garnet ;;
@@ -1269,7 +1277,7 @@ set_image() {
 image_family() {
     case "$1" in
         coloros17-findn6|coloros17-findx9u|coloros17-findx9u-in|coloros17-findx9u-in-1105) echo coloros ;;
-        pixel11fold-yogi|pixel11pro-kodiak|pixel9proxl-komodo|evox17-garnet|android18-gsi|pixel18-panther) echo pixel ;;
+        pixel11fold-yogi|pixel11pro-kodiak|pixel9proxl-komodo|evox17-garnet|android18-gsi|pixel18-panther|restlessos17) echo pixel ;;
         pixelos17-onyx) echo pixelos ;;
         infinityx41-findx9u) echo infinityx ;;
         lineage24-infiniti) echo lineage ;;

@@ -74,9 +74,33 @@ class ImagesTest {
         assertFalse(oneui.gmsHideable)
         assertEquals(SystemFamily.ONEUI, oneui.family)
         assertEquals(
-            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI, Images.HELLOUI17),
+            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI, Images.HELLOUI17, Images.RESTLESSOS17),
             Images.ALL,
         )
+        // RestlessOS 17 (OneOSLite, experimental, untested): the unofficial GrapheneOS-fork GSI, no Google
+        // services borrowed or presented, Pixel family, on the Lite download like LineageOS.
+        val restless = Images.RESTLESSOS17
+        assertEquals("restlessos17", restless.id)
+        assertTrue(Images.ID_RESTLESSOS17.startsWith("restless"))
+        assertEquals("RestlessOS 17, GrapheneOS-based GSI", restless.label)
+        assertEquals("RestlessOS 17", restless.name)
+        assertEquals("RestlessOS 17 (Android 17)", restless.displayName)
+        assertEquals(37, restless.sdk)
+        assertEquals("CP2A.260605.016", restless.buildId)
+        assertEquals("OneOS_RestlessOS17_Lite.img.gz", restless.gzName)
+        assertEquals(1_358_574_649L, restless.gzBytes)
+        assertEquals("b92db853474d82a8b7ce615b3a1d7f7ee58659131444704a5c0dbf4b426e80ef", restless.gzSha256)
+        assertEquals(3_523_215_360L, restless.rawBytes)
+        assertEquals("87314646b83dea1965528dd14e41b981105ae6de33a9f55d485b6ec8d9b05c02", restless.rawSha256)
+        assertEquals(Images.LITE_FOLDER_URL, restless.downloadUrl)
+        assertEquals(Images.LITE_URL + "OneOS_RestlessOS17_Lite.img.gz?download=true", restless.directUrl)
+        assertEquals(null, restless.testedOn)
+        assertFalse(restless.googleServices)
+        assertFalse(restless.presentsGms)
+        assertFalse(restless.gmsHideable)
+        assertEquals(SystemFamily.PIXEL, restless.family)
+        assertEquals(restless, Images.byGzSize(1_358_574_649L))
+        assertEquals(restless, Images.byRawSize(3_523_215_360L))
         // Nothing OS 5.0 (docs/nothing.md): built here from the Metroid (A024) firmware with MysticGSI,
         // its own system family, untested on a phone. Its loader uses SVE/SVE2, as the Pixel 11 builds do.
         val nothing = Images.NOTHING_METROID
@@ -123,7 +147,7 @@ class ImagesTest {
         assertEquals("not-an-image", Images.shortName("not-an-image"))
         // Guest data stays with its own system (0.3.7): ColorOS, Infinity-X, Nothing OS, LineageOS, One UI, and Android 18 (Pixel family for its data).
         assertEquals(
-            listOf(SystemFamily.COLOROS, SystemFamily.INFINITYX, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXEL, SystemFamily.MOTOROLA),
+            listOf(SystemFamily.COLOROS, SystemFamily.INFINITYX, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXEL, SystemFamily.MOTOROLA, SystemFamily.PIXEL),
             Images.ALL.map { it.family },
         )
         for (i in Images.ALL) assertEquals(i.id, i.id.startsWith("coloros17-"), i.family == SystemFamily.COLOROS)

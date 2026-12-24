@@ -350,7 +350,10 @@ class ProfilesTest {
         // 0.4.74: the A34 got One UI 9 (Android 17): the A07's systems, untested, and OxygenOS 16 for One UI 8.
         // 0.4.74: so did the A15 (MT6789, the A07's chip).
         for (p in listOf(Profiles.A34, Profiles.A15)) {
-            assertEquals(p.id, listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95), p.choices.map { it.imageId })
+            // RestlessOS 17 (OneOSLite, experimental) on the Helio G99 A15 only, not the A34.
+            val ids = if (p == Profiles.A15) listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_RESTLESSOS17, Images.ID_HELLOUI17, Images.ID_ONEUI95)
+                else listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95)
+            assertEquals(p.id, ids, p.choices.map { it.imageId })
             // 0.5.28: HyperOS 4 Global ran on both (reports of 2026-11-20: 114 min on an A34, 8 h on an A15).
             assertEquals(p.id, emptyList<String>(), p.choices.filter { it.tested }.map { it.imageId })
             assertEquals(FormFactor.BAR, p.form)
@@ -419,13 +422,17 @@ class ProfilesTest {
         assertEquals(listOf("SM-S721", "r12s", "s5e9945"), listOf(Profiles.S_FE_9945.modelPrefix, Profiles.S_FE_9945.codename, Profiles.S_FE_9945.socModel))
         assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95), Profiles.A26.choices.map { it.imageId }) // 0.4.57: no Pixel 9 Pro XL; 0.4.66: HyperOS (owner)
         for (p in listOf(Profiles.A17, Profiles.A16, Profiles.A16_4G, Profiles.A07, Profiles.A16_S166, Profiles.A17_5G)) {
-            val ids = listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95)
+            // RestlessOS 17 (OneOSLite, experimental, untested) on the Helio G99 phones (A17, A16 4G, A07) only.
+            val g99 = p in listOf(Profiles.A17, Profiles.A16_4G, Profiles.A07)
+            val ids = if (g99) listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_RESTLESSOS17, Images.ID_HELLOUI17, Images.ID_ONEUI95)
+                else listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95)
             assertEquals(p.id, ids, p.choices.map { it.imageId })
             // Tested only where a tester's session reached the home screen; that one is preselected.
             val ran = p !in listOf(Profiles.A16_S166, Profiles.A17_5G)
             // 0.5.28: One UI 9.5 ran on an A17 and an A07 (reports of 2026-11-19/20); the A16 4G takes the A17's list.
             val oneUi95Ran = p in listOf(Profiles.A17, Profiles.A16_4G, Profiles.A07)
-            assertEquals(p.id, listOf(false, ran, false, false, false, oneUi95Ran), p.choices.map { it.tested })
+            val tested = if (g99) listOf(false, ran, false, false, false, false, oneUi95Ran) else listOf(false, ran, false, false, false, oneUi95Ran)
+            assertEquals(p.id, tested, p.choices.map { it.tested })
             if (ran) assertEquals(p.id, Images.ID_INFINITYX, p.recommended?.imageId)
         }
         // 0.4.60: the Galaxy A17 5G (SM-A176B, the A16 5G's Exynos 1330) and the Z Flip7 FE (SM-F761B, Exynos 2400).
@@ -671,7 +678,7 @@ class ProfilesTest {
         assertEquals(FormFactor.FOLD, Bundles.Q4Q.facts.form.form)
         assertEquals(Profiles.A07, profile("SM-A075F", "a07", "MT6789"))
         assertNull(profile("SM-A075F", "a07", "s5e8855"))
-        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_HELLOUI17, Images.ID_ONEUI95), Profiles.A07.choices.map { it.imageId })
+        assertEquals(listOf(Images.ID_FIND_X9U_IN_1105, Images.ID_INFINITYX, Images.ID_LINEAGE, Images.ID_NOTHING_ASTEROIDS, Images.ID_RESTLESSOS17, Images.ID_HELLOUI17, Images.ID_ONEUI95), Profiles.A07.choices.map { it.imageId })
         assertEquals(listOf(Profiles.ID_NOTE_MEDIATEK, Profiles.ID_NOTE_OLDER_VENDOR), Profiles.A07.notes.map { it.id })
         assertNull(profile("SM-F766U", "b7s", "s5e9965"))
         assertNull(profile("SM-S947U", "m3q", "SM8850")) // S26+ model number, S26 Ultra codename

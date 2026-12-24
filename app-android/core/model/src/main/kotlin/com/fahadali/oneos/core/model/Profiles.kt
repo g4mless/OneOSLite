@@ -231,6 +231,13 @@ object Profiles {
     private val LINEAGE_CHOICE = ImageChoice(Images.ID_LINEAGE, PackageSets.ID_LINEAGE, tested = false)
 
     /**
+     * RestlessOS 17 (OneOSLite, experimental, untested): the unofficial
+     * GrapheneOS-fork GSI, on the Helio G99 (MT6789) phones only (Galaxy
+     * A07, A17, A16 4G through the A17, and A15), before Hello UI 17.
+     */
+    private val RESTLESSOS_CHOICE = ImageChoice(Images.ID_RESTLESSOS17, PackageSets.ID_RESTLESSOS, tested = false)
+
+    /**
      * One UI 9.5 (0.5.22, untested): Samsung's Android 17 system from the Galaxy S26 Ultra, [PackageSets.ONEUI95], last
      * on every phone that runs One UI 9 (offers an SDK 37 system): not the phones held on One UI 8 (their only system is
      * OxygenOS 16). A phone with both kinds of system takes it only while it is on One UI 9 (the Android version gate).
@@ -724,7 +731,7 @@ object Profiles {
         codename = "a07",
         socModel = "MT6789",
         form = FormFactor.BAR,
-        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_TESTED, LINEAGE_CHOICE, NOTHING_A_CHOICE) + ONEUI95_CHOICE.copy(tested = true),
+        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_TESTED, LINEAGE_CHOICE, NOTHING_A_CHOICE, RESTLESSOS_CHOICE) + ONEUI95_CHOICE.copy(tested = true),
         notes = listOf(MEDIATEK, olderVendor("31 (Android 12)", "6.12")),
     ))
 
@@ -973,7 +980,7 @@ object Profiles {
         codename = "a17",
         socModel = "MT6789",
         form = FormFactor.BAR,
-        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_TESTED, LINEAGE_CHOICE, NOTHING_A_CHOICE) + ONEUI95_CHOICE.copy(tested = true),
+        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_TESTED, LINEAGE_CHOICE, NOTHING_A_CHOICE, RESTLESSOS_CHOICE) + ONEUI95_CHOICE.copy(tested = true),
         notes = listOf(MEDIATEK, olderVendor("31 (Android 12)", "6.12")),
     ))
 
@@ -1116,7 +1123,7 @@ object Profiles {
         codename = "a15",
         socModel = "MT6789",
         form = FormFactor.BAR,
-        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_CHOICE, LINEAGE_CHOICE, NOTHING_A_CHOICE) + ONEUI95_CHOICE,
+        choices = listOf(X9U_IN_1105_CHOICE, INFINITYX_CHOICE, LINEAGE_CHOICE, NOTHING_A_CHOICE, RESTLESSOS_CHOICE) + ONEUI95_CHOICE,
         notes = listOf(MEDIATEK, olderVendor("31 (Android 12)", "6.12")),
     ))
 

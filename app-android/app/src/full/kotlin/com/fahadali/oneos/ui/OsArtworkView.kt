@@ -18,6 +18,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
     private var hyperOsGlobal = false
     private var evox = false
     private var android18 = false
+    private var restlessos = false
     internal val artworkFamily: SystemFamily get() = family
     init {
         scaleType = ScaleType.CENTER_CROP
@@ -27,7 +28,8 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
         clipToOutline = true
     }
     // OneOSLite: only the systems still offered have artwork here (ColorOS 17 is the default).
-    fun bind(image: ImageRef?) = bindArtwork(if (image?.id == com.fahadali.oneos.core.model.Images.ID_ANDROID18_GSI) R.drawable.os_android18
+    fun bind(image: ImageRef?) = bindArtwork(if (image?.id == com.fahadali.oneos.core.model.Images.ID_RESTLESSOS17) R.drawable.os_restlessos
+        else if (image?.id == com.fahadali.oneos.core.model.Images.ID_ANDROID18_GSI) R.drawable.os_android18
         else when (image?.family) {
         SystemFamily.PIXEL -> R.drawable.os_pixel
         SystemFamily.NOTHING -> R.drawable.os_nothing
@@ -44,6 +46,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
         hyperOsGlobal = resource == R.drawable.os_hyperos_global
         evox = resource == R.drawable.os_evox
         android18 = resource == R.drawable.os_android18 || resource == R.drawable.os_pixel18
+        restlessos = resource == R.drawable.os_restlessos
         family = when (resource) {
             R.drawable.os_hyperos, R.drawable.os_hyperos_global -> SystemFamily.HYPEROS
             R.drawable.os_nothing -> SystemFamily.NOTHING
@@ -70,7 +73,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
     private fun frame() {
         if (artwork == 0) return
         val header = tag?.toString()?.startsWith("heading") == true && height > 0 && width.toFloat() / height > .8f
-        val resource = if (!header) artwork else if (hyperOsGlobal) R.drawable.os_hyperos_global_header else if (evox) R.drawable.os_evox_header else if (android18) (if (artwork == R.drawable.os_pixel18) R.drawable.os_pixel18_header else R.drawable.os_android18_header) else when (family) {
+        val resource = if (!header) artwork else if (restlessos) R.drawable.os_restlessos_header else if (hyperOsGlobal) R.drawable.os_hyperos_global_header else if (evox) R.drawable.os_evox_header else if (android18) (if (artwork == R.drawable.os_pixel18) R.drawable.os_pixel18_header else R.drawable.os_android18_header) else when (family) {
             SystemFamily.HYPEROS -> R.drawable.os_hyperos_header
             SystemFamily.NOTHING -> R.drawable.os_nothing_header
             SystemFamily.INFINITYX -> R.drawable.os_infinity_header
@@ -88,7 +91,7 @@ class OsArtworkView @JvmOverloads constructor(context: Context, attrs: Attribute
         val bitmap = (drawable as? BitmapDrawable)?.bitmap ?: return
         scaleType = ScaleType.MATRIX
         val bottom = if (tag == "heading_progress") minOf(112 * resources.displayMetrics.density, height * .30f) else 0f
-        val crop = ArtworkFraming.transform(family, bitmap.width, bitmap.height, width, height, bottom, hyperOsGlobal, evox, android18)
+        val crop = ArtworkFraming.transform(family, bitmap.width, bitmap.height, width, height, bottom, hyperOsGlobal, evox, android18, restlessos)
         imageMatrix = Matrix().apply { setScale(crop.scale, crop.scale); postTranslate(crop.x, crop.y) }
     }
 }
