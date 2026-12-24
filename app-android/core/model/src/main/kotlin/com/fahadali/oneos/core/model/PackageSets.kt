@@ -898,17 +898,29 @@ object PackageSets {
     )
 
     /**
-     * RestlessOS 17 (OneOSLite, experimental, untested): [Images.RESTLESSOS17]
-     * with the Android 18 GSI set's files as they are ([ANDROID18], same
-     * sourceDir, hashes and guards; packages/restlessos.sha256 names the
-     * same files). No set has been built from the RestlessOS image itself
-     * yet, so its guard jars are the Android 18 preview's, not RestlessOS's
-     * own: a first, untested attempt on the Helio G99 phones. No gmssystem
-     * payload and no Google services are borrowed or presented.
+     * RestlessOS 17 (OneOSLite, experimental): [Images.RESTLESSOS17] with a set
+     * built by make-overlays.sh from the RestlessOS image itself
+     * (out/overlays_restlessos_r1, 0.5.86): its own guard jars and vold as
+     * "gvld" (pinned build), no ims-ext-common (the GSI has none), no
+     * gmssystem payload and no Google services borrowed or presented, no
+     * Samsung Camera tars and no One UI 9.5 camera variants (the Helio G99
+     * phones are on One UI 9). Set files are hosted by hash in the fork's
+     * Hugging Face dataset (source "hflite"). Replaces the Android 18 GSI set
+     * copy whose vold_patched needed a keystore2 V7 library the guest lacks
+     * (A07 boot death, 2026-12-24).
      */
-    val RESTLESSOS = ANDROID18.copy(
+    val RESTLESSOS = LINEAGE.copy(
         id = ID_RESTLESSOS,
         imageId = Images.ID_RESTLESSOS17,
+        sourceDir = "out/overlays_restlessos_r1",
+        files = LINEAGE.files.filter {
+            it.name !in setOf(
+                "ims-ext-common_patched.jar", "OneOSPixelDoze.apk", "libbootanimation_preapex_patched.so",
+                "samcam_a.tar", "samcam_bar.tar",
+                "framework_patched_oneui95.jar", "libcamera_client_patched_oneui95.so",
+            )
+        },
+        approxBytes = 428_323_298L,
     )
 
     val ALL: List<PackageSet> = listOf(X9U_IN_1105_SULTRA, INFINITYX, NOTHING_F8U, NOTHING_A, LINEAGE, ONEUI95, ONEUI95_F8, ONEUI95_A16, X9U_IN_1105_A16, NOTHING_A_A16, ANDROID18, LINEAGE_A16, INFINITYX_A16, HELLOUI17, RESTLESSOS)

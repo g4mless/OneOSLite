@@ -42,6 +42,7 @@ object SetDownloader {
      */
     fun url(source: String, sha256: String): String =
         if (source == DownloadSources.HF) DownloadSources.hfSetUrl(sha256)
+        else if (source == DownloadSources.HFLITE) DownloadSources.hfLiteSetUrl(sha256)
         else if (source == "sf") {
             require(Regex("[0-9a-f]{64}").matches(sha256))
             SF_FILES + sha256
@@ -57,7 +58,7 @@ object SetDownloader {
 
     /** The server a source names, as setup shows it ("from Hugging Face", 0.5.57, owner: show the mirror for the fixes too). */
     fun label(source: String): String = when {
-        source == DownloadSources.HF -> "Hugging Face"
+        source == DownloadSources.HF || source == DownloadSources.HFLITE -> "Hugging Face"
         source == "sf" -> "SourceForge"
         source.startsWith("gh:") -> "GitHub"
         else -> "Google Drive"

@@ -56,6 +56,7 @@ object DownloadMath {
 object DownloadSources {
     const val AUTO = "auto"
     const val HF = "hf"
+    const val HFLITE = "hflite"
     const val SF = "sf"
     const val GH = "gh"
 
@@ -81,6 +82,12 @@ object DownloadSources {
     fun hfSetUrl(sha256: String): String {
         require(SHA.matches(sha256))
         return "${HF_BASE}files/$sha256"
+    }
+
+    /** A OneOSLite set file by hash in the fork's Hugging Face dataset (source "hflite"). */
+    fun hfLiteSetUrl(sha256: String): String {
+        require(SHA.matches(sha256))
+        return "https://huggingface.co/datasets/ggg4mless/OneOSLite-images/resolve/main/files/$sha256"
     }
 
     /** The preference's choice for a stored string; anything unknown means [AUTO]. */

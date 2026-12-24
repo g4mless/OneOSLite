@@ -130,7 +130,7 @@ val packageSets: Map<String, Pair<File, List<String>>> = linkedMapOf(
     put("helloui17", File(repoRoot, "out/overlays_helloui17_r5") to listOf("tethering_payload.img"))
     // RestlessOS 17 (OneOSLite, experimental, untested): the Android 18 GSI set files as they are
     // (packages/restlessos.sha256 names the same hashes, already published). Last, in PackageSets.ALL's order.
-    put("restlessos", File(repoRoot, "out/overlays_android18_r8") to listOf("tethering_payload.img", "cellbroadcast_payload.img"))
+    put("restlessos", File(repoRoot, "out/overlays_restlessos_r1") to listOf("tethering_payload.img", "cellbroadcast_payload.img"))
 }
 // The series downloads (0.4.25): -Poneos.series=<id> packs only the sets that
 // app-android/packages/series.txt lists for it (ApkSeries keeps the same lists,
@@ -152,7 +152,7 @@ val setRemoteIds: Map<String, String> = File(packagesDir, "remote.txt").takeIf {
     ?.map { it.trim() }?.filter { it.isNotEmpty() && !it.startsWith("#") }
     ?.associate { l ->
         // gh:<tag> (GitHub), sf (SourceForge, 0.4.65), or a Drive file id.
-        val src = "(gh:(?:[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+:)?[a-z0-9][a-z0-9.-]{0,39}|sf|[A-Za-z0-9_-]{20,80})"
+        val src = "(gh:(?:[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+:)?[a-z0-9][a-z0-9.-]{0,39}|sf|hflite|[A-Za-z0-9_-]{20,80})"
         val m = Regex("^([0-9a-f]{64}) ($src(,$src){0,15})$").matchEntire(l)
             ?: throw GradleException("packages/remote.txt: not a '<sha256> <source>[,<source>...]' line: $l")
         m.groupValues[1] to m.groupValues[2]
@@ -648,8 +648,8 @@ android {
         // 0.5.00 (129, published 11-13): every system on the S23 family (SM8550, HIDL audio HAL) plays A2DP through
         // the vendor's Bluetooth module with offload off, as One UI does; 0.4.99's bridge got the session but the
         // offload path failed with -38 (ColorOS 7eeafc87, 5528e31a; Pixel e353ca45). Not tried yet.
-        versionCode = 228
-        versionName = "0.5.85"
+        versionCode = 229
+        versionName = "0.5.86"
         // 0.4.56 (73), TEST CHANNEL ONLY: the Find N6 set's Theme Store logs every OkHttp request and reply (n6g_r7,
         // patches/theme_store_netlog.py) for the owner's "No Data" log; the next public build goes back to n6g_r6.
         // Send to the OneOS team (0.4.29, both editions): the report service's
