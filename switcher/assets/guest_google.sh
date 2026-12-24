@@ -39,6 +39,13 @@ say() { echo "Google apps: $*"; }
 # gmssystem payload (guest_prepare.sh GMS_WANT), but its Play Store is the same
 # 2022 CN stub without a launcher entry (F8U run 13: "Play Store missing"):
 # STORE_ONLY, One UI's Play Store over the stub and Play services left alone.
+# The OriginOS Lite image also carries no WebView of its own (the empty
+# product/app/WebViewGoogle64 folder is only a mount point): prepare binds One
+# UI's factory WebView folder there instead (borrow_webview below). The
+# guest's GmsConfigOverlayCommon already lists com.google.android.webview
+# with Google's signing certificate, which One UI's copy carries too, so the
+# guest's WebViewUpdateService accepts it as the provider. An image that
+# still ships its own WebView APK in that folder keeps it.
 STORE_ONLY=0
 # LineageOS (0.5.06, set "lineage"): the image has no Google apps at all, no
 # GmsCore folder to bind over and no Google permission files. FULL: One UI's
@@ -270,6 +277,49 @@ prepare_full() {
     remove_installed com.google.android.gsf
     : > "$CACHE/active"
 }
+# One UI's factory WebView in a vivo guest whose image carries none (see the
+# STORE_ONLY note at the top). Unlike Play services this needs no snapshot
+# copy: the factory folder is bound read-only straight from One UI's product
+# partition, as guest_prepare.sh binds One UI's /product/apex. The APK keeps
+# its native libraries inside itself (extractNativeLibs=false), so the bound
+# folder is all the guest's package manager and WebView loader need. Never
+# chcon the host folder: its files already carry system_file, and a recursive
+# relabel would touch One UI's own copy. Failure leaves the guest without a
+# WebView provider (apps using WebView fail; the guest still boots), never
+# stops the switch.
+borrow_webview() {
+    [ $STORE_ONLY = 1 ] || return 0
+    PRODUCT="$ROOTFS/system/product"
+    [ -L "$PRODUCT" ] && PRODUCT="$ROOTFS/product"
+    target="$PRODUCT/app/WebViewGoogle64"
+    [ -d "$target" ] && [ ! -L "$target" ] || {
+        say "the image has no product/app/WebViewGoogle64 folder: WebView not borrowed"
+        return 0
+    }
+    for apk in "$target"/*.apk; do
+        [ -e "$apk" ] && { say "the image ships its own WebView: One UI's not borrowed"; return 0; }
+    done
+    "$BB" umount -l "$target" 2>/dev/null
+    for host in /product/app/WebViewGoogle /product/app/WebViewGoogle64 \
+                /system_ext/app/WebViewGoogle /system/app/WebViewGoogle; do
+        [ -d "$host" ] && [ ! -L "$host" ] || continue
+        found=
+        for apk in "$host"/*.apk; do [ -f "$apk" ] && found=1; done
+        [ -n "$found" ] || continue
+        if "$BB" mount --bind "$host" "$target" &&
+           "$BB" mount --make-private "$target" &&
+           "$BB" mount -o remount,bind,ro "$host" "$target"; then
+            say "WebView from One UI ($host) -> ${target#$ROOTFS/} (read-only)"
+            remove_installed com.google.android.webview
+            return 0
+        fi
+        "$BB" umount -l "$target" 2>/dev/null
+        say "could not bind One UI's WebView ($host) over ${target#$ROOTFS/}: guest has no WebView provider"
+        return 0
+    done
+    say "One UI has no factory WebView folder: guest has no WebView provider"
+    return 0
+}
 case "$1" in
 snapshot)
     selected || exit 0
@@ -301,6 +351,9 @@ prepare)
     rm -f "$CACHE/active"
     selected || exit 0
     ROOTFS="$STAGE/rootfs"
+    # WebView first: it borrows straight from One UI's partition and must not
+    # depend on the Play Store snapshot copy below having succeeded.
+    borrow_webview
     [ -d "$CACHE" ] || { say "no copy from One UI (see the snapshot line before One UI stopped)"; exit 0; }
     names="GmsCore Phonesky"; [ $STORE_ONLY = 1 ] && names=Phonesky
     [ $FULL = 1 ] && names="GmsCore Phonesky GoogleServicesFramework"
