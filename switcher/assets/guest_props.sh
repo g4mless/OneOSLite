@@ -2409,12 +2409,16 @@ ro.miui.backdrop_sampling_enabled=true"
         # S23 Ultra c70e1b54 reached the lock screen, then the same boot_completed
         # crash; the loop skipped every key) gets the 64-bit-only value.
         g64=$(sed -n "s/^ro.system.product.cpu.abilist64=//p" "$ROOTFS/system/build.prop" 2>/dev/null | tail -n 1)
-        for key in ro.product.cpu.abilist ro.product.cpu.abilist32 ro.system.product.cpu.abilist ro.system.product.cpu.abilist32; do
-            if grep -q "^$key=" "$ROOTFS/system/build.prop" 2>/dev/null; then
-                g=$(sed -n "s/^$key=//p" "$ROOTFS/system/build.prop" | tail -n 1)
-            else
-                case "$key" in *32) g="" ;; *) g=${g64:-arm64-v8a} ;; esac
-            fi
+        # Never the image's own lists: a generic GSI image (RestlessOS 17,
+        # 2026-12-25) ships ro.system.product.cpu.abilist32=armeabi-v7a,armeabi,
+        # equal to One UI's, so copying it (or skipping on equality) left the
+        # 32-bit list in place; with ro.product.cpu.abilist32 emptied, libc's
+        # ro.product.* fallback found it, SUPPORTED_32_BIT_ABIS stayed
+        # non-empty, and bootCompleted died connecting to the missing
+        # zygote_secondary socket after an otherwise complete boot. Force
+        # 64-bit-only on every partition key the fallback can read.
+        for key in ro.product.cpu.abilist ro.product.cpu.abilist32 ro.system.product.cpu.abilist ro.system.product.cpu.abilist32 ro.vendor.product.cpu.abilist ro.vendor.product.cpu.abilist32 ro.odm.product.cpu.abilist ro.odm.product.cpu.abilist32 ro.system_ext.product.cpu.abilist ro.system_ext.product.cpu.abilist32 ro.product.product.cpu.abilist ro.product.product.cpu.abilist32; do
+            case "$key" in *32) g="" ;; *) g=${g64:-arm64-v8a} ;; esac
             h=$(getprop "$key")
             [ "$g" != "$h" ] || continue
             echo "$key=$h" >> "$OVR" && "$RP" -n "$key" "$g" 2>/dev/null &&
