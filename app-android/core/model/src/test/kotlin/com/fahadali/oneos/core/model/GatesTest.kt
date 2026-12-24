@@ -73,6 +73,26 @@ class GatesTest {
         assertEquals(r.gates.size, r.gates.map { it.id }.toSet().size)
     }
 
+    /** 12-20: a stage that differs only by a OneOS fix: a WARN while the staged files are still trusted, else a block. */
+    @Test
+    fun fixReadyWarnsWhenOptionalAndBlocksOtherwise() {
+        val i = input(Bundles.F8U)
+        val changed = i.copy(stage = i.stage!!.copy(filesVerified = false))
+        fun image(x: GateInput) = eval(GatePhase.SWITCH, x).find(SwitchGates.ID_IMAGE)!!.finding
+        val warn = image(changed.copy(hotfixReady = true, hotfixOptional = true))
+        assertEquals(Level.WARN, warn.level)
+        assertEquals(SwitchGates.R_IMAGE_FIX_READY, warn.reason)
+        assertFalse(eval(GatePhase.SWITCH, changed.copy(hotfixReady = true, hotfixOptional = true)).blocked)
+        val block = image(changed.copy(hotfixReady = true, hotfixOptional = false))
+        assertEquals(Level.BLOCK, block.level)
+        assertEquals(SwitchGates.R_IMAGE_FIX_READY, block.reason)
+        // Not a fix: the stage changed, Update as before. A verified stage is fine whatever the fix flags say.
+        assertEquals(SwitchGates.R_IMAGE_FILES_CHANGED, image(changed).reason)
+        assertEquals(Level.OK, image(i.copy(hotfixReady = true, hotfixOptional = true)).level)
+        // The start adds the fix: no "Update" in either text.
+        for (f in listOf(warn, block)) assertFalse(f.detail, f.detail.contains("Update"))
+    }
+
     @Test
     fun f8uSwitchHasNothingToTick() {
         val r = eval(GatePhase.SWITCH, input(Bundles.F8U))
@@ -360,10 +380,9 @@ class GatesTest {
         val n6Need = SpaceRule.toStage(Images.INFINITYX, PackageSets.INFINITYX)
         assertEquals(Level.BLOCK, eval(GatePhase.PREPARE, input(Bundles.F8U).copy(freeBytes = n6Need - 1)).level(SwitchGates.ID_SPACE))
         assertEquals(Level.OK, eval(GatePhase.PREPARE, input(Bundles.F8U).copy(freeBytes = n6Need)).level(SwitchGates.ID_SPACE))
-        // At launch the image is staged: 11 GiB.
-        assertEquals(Level.OK, eval(GatePhase.SWITCH, i.copy(freeBytes = 11L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
-        assertEquals(Level.BLOCK, eval(GatePhase.SWITCH, i.copy(freeBytes = 11L * SpaceRule.GIB - 1)).level(SwitchGates.ID_SPACE))
-        assertEquals(Level.BLOCK, eval(GatePhase.SWITCH, i.copy(freeBytes = null)).level(SwitchGates.ID_SPACE))
+        // OneOSLite: switching back into a staged system is not stopped for free space, known or not.
+        assertEquals(Level.OK, eval(GatePhase.SWITCH, i.copy(freeBytes = 0)).level(SwitchGates.ID_SPACE))
+        assertEquals(Level.OK, eval(GatePhase.SWITCH, i.copy(freeBytes = null)).level(SwitchGates.ID_SPACE))
     }
 
     @Test
@@ -375,12 +394,12 @@ class GatesTest {
         // Issue 265: 8 GiB free is enough for a system that already has its data.
         assertEquals(Level.OK, eval(GatePhase.SWITCH, staged.copy(freeBytes = 8L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
         assertEquals(Level.OK, eval(GatePhase.SWITCH, staged.copy(freeBytes = need)).level(SwitchGates.ID_SPACE))
+        // OneOSLite: even below the logs+margin need, switching is not stopped for free space.
         val short = eval(GatePhase.SWITCH, staged.copy(freeBytes = need - 1))
-        assertEquals(Level.BLOCK, short.level(SwitchGates.ID_SPACE))
+        assertEquals(Level.OK, short.level(SwitchGates.ID_SPACE))
         assertEquals(need, short.launchBytes)
-        assertTrue(short.find(SwitchGates.ID_SPACE)!!.finding.detail.contains("short"))
-        // Without its data in the stage the full 11 GiB stays.
-        assertEquals(Level.BLOCK, eval(GatePhase.SWITCH, i.copy(freeBytes = 8L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
+        // Without its data in the stage it is not stopped either.
+        assertEquals(Level.OK, eval(GatePhase.SWITCH, i.copy(freeBytes = 8L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
         assertEquals(SpaceRule.LAUNCH_BYTES, eval(GatePhase.SWITCH, i).launchBytes)
         // Setting up (PREPARE) is unchanged.
         assertEquals(Level.BLOCK, eval(GatePhase.PREPARE, staged.copy(freeBytes = 8L * SpaceRule.GIB)).level(SwitchGates.ID_SPACE))
@@ -432,11 +451,13 @@ class GatesTest {
         val r = SwitchGates.evaluate(GatePhase.SWITCH, GateInput(f, null, null, null, null))
         for (id in listOf(
             SwitchGates.ID_ROOT, SwitchGates.ID_IMAGE, SwitchGates.ID_INSTALLD, SwitchGates.ID_OLD_SWITCHER,
-            SwitchGates.ID_STAGE, SwitchGates.ID_SPACE, SwitchGates.ID_SCREEN_LOCK, SwitchGates.ID_BATTERY,
+            SwitchGates.ID_STAGE, SwitchGates.ID_SCREEN_LOCK, SwitchGates.ID_BATTERY,
         )) {
             assertEquals(id, Level.BLOCK, r.level(id))
         }
         assertTrue(r.blocked)
+        // OneOSLite: switching is never stopped for free space, even unknown.
+        assertEquals(Level.OK, r.level(SwitchGates.ID_SPACE))
     }
 
     @Test
@@ -550,7 +571,7 @@ class GatesTest {
             // 0.4.22: the SM8750 phones the Pixel 9 Pro XL image (no SVE needed).
             val usual = listOf(Images.FIND_X9U_IN_1105)
             // 0.4.27: Infinity-X, on every phone; 0.5.06: LineageOS 24 after it; 0.4.31: HyperOS; then Nothing OS.
-            val last = listOf(Images.NOTHING_METROID, Images.ONEUI95) // 0.4.35 the S26 Ultra, 0.4.36 the S25s too; 0.4.73 OriginOS 7; 0.5.22 One UI 9.5; 0.5.61 Pixel 18
+            val last = listOf(Images.NOTHING_METROID, Images.HELLOUI17, Images.ONEUI95) // 0.4.35 the S26 Ultra, 0.4.36 the S25s too; 0.4.73 OriginOS 7; 0.5.22 One UI 9.5; 0.5.61 Pixel 18
             assertEquals(
                 usual + Images.INFINITYX + Images.LINEAGE24 + last,
                 p.images(),

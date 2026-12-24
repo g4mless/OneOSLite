@@ -181,6 +181,19 @@ data class GateInput(
      * WARN and a tick at the Android version gate, and the installd gate takes One UI 8's tables for it.
      */
     val a17OnA16: Boolean = Experimental.a17OnA16,
+    /**
+     * 12-20 (OneOS fixes, docs/hotfix-spec.md): the staged files differ from the app's effective lists only because
+     * the signed fix in use changed (the app tells: stage whole as root wrote it, only the fix's names differ). The
+     * same block as [SwitchGates.R_IMAGE_FILES_CHANGED], worded as the update it is: [SwitchGates.R_IMAGE_FIX_READY].
+     */
+    val hotfixReady: Boolean = false,
+    /**
+     * With [hotfixReady]: the stage is still a good one to start (review 12-20: a block here left a phone that went
+     * offline after the fix arrived with no way to start at all, since the fix's files must be downloaded). True when
+     * only a newer fix arrived over the built-in files or a fix that is still trusted; false when the staged fix was
+     * turned off on this phone, withdrawn, or "built-in files only" is on. Then a WARN with the update offered.
+     */
+    val hotfixOptional: Boolean = false,
 )
 
 /**
@@ -258,6 +271,9 @@ object SwitchGates {
     const val R_IMAGE_OTHER_VERSION = "other-version"
     const val R_IMAGE_OTHER_SET = "other-set"
     const val R_IMAGE_FILES_CHANGED = "files-changed"
+
+    /** 12-20: the stage differs only by a OneOS fix that arrived without an app update ([GateInput.hotfixReady]). */
+    const val R_IMAGE_FIX_READY = "fix-ready"
     const val R_INSTALLD_DIFFERS = "differs"
     const val R_OLD_SWITCHER_INSTALLED = "installed"
     const val R_OLD_SWITCHER_UNKNOWN = "unknown"
@@ -576,6 +592,21 @@ object SwitchGates {
                     "${p.choice(m.imageId)?.packageSetId}. Prepare again.",
                 R_IMAGE_OTHER_SET,
             )
+            // A newer OneOS fix is the only difference and the staged files are still good. 12-20 (owner): the start
+            // adds it first (LaunchJob, HotfixStart); if that cannot happen before anything is written, the stage starts
+            // as it is, which is what the phone ran before.
+            !stage.filesVerified && input.hotfixReady && input.hotfixOptional -> Finding(
+                ID_IMAGE, Level.WARN, "A OneOS fix is ready",
+                "OneOS has fixed files for ${image.shortName} without an app update. They are added when you start it " +
+                    "(only the changed files are written).",
+                R_IMAGE_FIX_READY,
+            )
+            // The staged fix was turned off or withdrawn (or one was turned off): the start puts the files back first.
+            !stage.filesVerified && input.hotfixReady -> block(
+                ID_IMAGE, "The OneOS fix changed",
+                "The OneOS fix for ${image.shortName} changed. The files that worked before are put back when you start it.",
+                R_IMAGE_FIX_READY,
+            )
             !stage.filesVerified -> block(
                 ID_IMAGE, "Prepared files changed",
                 "The image or a staged file no longer matches what was verified when it was prepared. Prepare again.",
@@ -654,8 +685,10 @@ object SwitchGates {
     private fun space(phase: GatePhase, input: GateInput, image: ImageRef?, set: PackageSet?): Finding? {
         // OneOSLite: an update that reuses the stage's system.raw (reclaimBytes, KEEP mode) only stages the files
         // again; it is not stopped for free space (a Galaxy with < 12 GB free could not get back to ColorOS).
-        if (phase == GatePhase.PREPARE && input.reclaimBytes > 0) {
-            return Finding(ID_SPACE, Level.OK, "Free space not checked", "An update of the system already on the phone.")
+        // Switching back into a system already on the phone is not stopped either: its image is staged, and
+        // the launch margin must not lock the owner out of their own guest.
+        if (phase == GatePhase.SWITCH || input.reclaimBytes > 0) {
+            return Finding(ID_SPACE, Level.OK, "Free space not checked", "The system is already on the phone.")
         }
         val need = when (phase) {
             GatePhase.SWITCH -> SpaceRule.launch(input.stage?.dataStaged == true)

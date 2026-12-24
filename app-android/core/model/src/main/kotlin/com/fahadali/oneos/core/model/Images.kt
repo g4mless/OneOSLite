@@ -10,7 +10,7 @@ import java.util.Locale
  * packages too, and its updater, com.infinity.updater, tells it apart.
  */
 /** PIXELOS (0.5.35): the PixelOS custom ROM, its own system (card, artwork, guest data), never Google's Pixel builds. */
-enum class SystemFamily { COLOROS, PIXEL, INFINITYX, HYPEROS, NOTHING, OXYGENOS, ORIGINOS, LINEAGE, ONEUI, PIXELOS }
+enum class SystemFamily { COLOROS, PIXEL, INFINITYX, HYPEROS, NOTHING, OXYGENOS, ORIGINOS, LINEAGE, ONEUI, PIXELOS, MOTOROLA }
 
 /**
  * One OneOS OS image as friends download it (a gzip of the ext4 system
@@ -136,6 +136,9 @@ object Images {
     /** Starts with "oneui": switcher/assets/boot_status.sh names the boot splash from it. */
     const val ID_ONEUI95 = "oneui95-s948b"
     const val ID_ANDROID18_GSI = "android18-gsi"
+    const val ID_PIXEL18_PANTHER = "pixel18-panther"
+    const val ID_HELLOUI17 = "helloui17-wukong"
+
     /** Where root stages the unpacked image. */
     const val STAGE_NAME = "system.raw"
 
@@ -337,10 +340,10 @@ object Images {
         sdk = 37,
         buildId = "CP2A.260605.016",
         gzName = "OneOS_LineageOS24_OnePlus15_Lite.img.gz",
-        gzBytes = 767_008_013L,
-        gzSha256 = "153ea8f46b8d1da05ff53bd5cd9544a1d83cc87a5885695844dbfc7d8f658cf0",
-        rawBytes = 1_622_016_000L,
-        rawSha256 = "74309e4a7fa846bf10b8cdfa2ae5190afbc6b8b6fe18161fc9681b90f2b1abf8",
+        gzBytes = 687_129_999L,
+        gzSha256 = "db2a3057d0d485e46ab79f23a661cd5342ba659d7546113c34c2a9f50478f9ad",
+        rawBytes = 1_454_899_200L,
+        rawSha256 = "6ca247e03ae68012b1c66b83a5a57aaacb3b946e3229b30cdc792c96f25fa2a4",
         testedOn = "Galaxy Z Fold8 Ultra", // 0.5.15: the owner's own runs
         cpuRequired = emptyList(),
         cpuUsedByApps = emptyList(),
@@ -423,7 +426,38 @@ object Images {
         family = SystemFamily.PIXEL,
     )
 
-    val ALL: List<ImageRef> = listOf(FIND_X9U_IN_1105, INFINITYX, NOTHING_METROID, NOTHING_ASTEROIDS, LINEAGE24, ONEUI95, ANDROID18_GSI)
+
+    /**
+     * Motorola Hello UI 17 (owner's A36 test, 12-19: "I wanna try HelloUI 17", "Its Motorolas new UI"): the motorola
+     * signature 27 (wukong) build A172CW.36-35-1 (RETAIL, 2026-11-07), Android 17 with Google's apps and the new Hello UI
+     * (12-20: the edge 70 fusion build booted but "doesnt have the new HelloUi UI that Moto Signature 27 has"). Its system,
+     * system_ext and product made one image with MysticGSI (--no-debloat). Motorola's own family for its data
+     * (com.motorola. packages), with Moto's boot visual as the card.
+     */
+    val HELLOUI17 = ImageRef(
+        id = ID_HELLOUI17,
+        label = "Hello UI 17, motorola signature 27 build",
+        shortName = "Hello UI",
+        name = "Hello UI 17",
+        variant = null,
+        blurb = "Motorola's Hello UI (Android 17) with Moto's own apps and gestures.",
+        downloadUrl = SHARED_FOLDER_URL,
+        sdk = 37,
+        buildId = "A172CW.36-35-1",
+        gzName = "OneOS_HelloUI17_Signature27.img.gz",
+        gzBytes = 10_111_011_035L,
+        gzSha256 = "69090d54bba7a020ba37599e1a56b3b120ff31b049bf4c19ba8b4ac89c86e8ba",
+        rawBytes = 17_787_023_360L,
+        rawSha256 = "678135b00a9e708f9e688b1358214d486cad0466dfa094c236669a496e785416",
+        testedOn = null,
+        cpuRequired = emptyList(),
+        cpuUsedByApps = emptyList(),
+        googleServices = true,
+        presentsGms = true,
+        family = SystemFamily.MOTOROLA,
+    )
+
+    val ALL: List<ImageRef> = listOf(FIND_X9U_IN_1105, INFINITYX, NOTHING_METROID, NOTHING_ASTEROIDS, LINEAGE24, ONEUI95, ANDROID18_GSI, HELLOUI17)
 
     fun byId(id: String, images: List<ImageRef> = ALL): ImageRef? = images.firstOrNull { it.id == id }
 

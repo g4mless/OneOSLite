@@ -35,7 +35,7 @@ class ImagesTest {
         // (Nothing's are product/priv-app GmsCore, Phonesky, GooglePartnerSetup, GoogleRestore, ConfigUpdater
         // and system_ext/priv-app GoogleServicesFramework: six folders guest_prepare.sh's patterns cover).
         assertEquals(
-            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI),
+            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI, Images.HELLOUI17),
             Images.ALL.filter { it.googleServices },
         )
         assertEquals(listOf(Images.ONEUI95), Images.ALL.filter { it.presentsGms && it.family == SystemFamily.ONEUI })
@@ -74,7 +74,7 @@ class ImagesTest {
         assertFalse(oneui.gmsHideable)
         assertEquals(SystemFamily.ONEUI, oneui.family)
         assertEquals(
-            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI),
+            listOf(xin, Images.INFINITYX, Images.NOTHING_METROID, Images.NOTHING_ASTEROIDS, Images.LINEAGE24, Images.ONEUI95, Images.ANDROID18_GSI, Images.HELLOUI17),
             Images.ALL,
         )
         // Nothing OS 5.0 (docs/nothing.md): built here from the Metroid (A024) firmware with MysticGSI,
@@ -123,7 +123,7 @@ class ImagesTest {
         assertEquals("not-an-image", Images.shortName("not-an-image"))
         // Guest data stays with its own system (0.3.7): ColorOS, Infinity-X, Nothing OS, LineageOS, One UI, and Android 18 (Pixel family for its data).
         assertEquals(
-            listOf(SystemFamily.COLOROS, SystemFamily.INFINITYX, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXEL),
+            listOf(SystemFamily.COLOROS, SystemFamily.INFINITYX, SystemFamily.NOTHING, SystemFamily.NOTHING, SystemFamily.LINEAGE, SystemFamily.ONEUI, SystemFamily.PIXEL, SystemFamily.MOTOROLA),
             Images.ALL.map { it.family },
         )
         for (i in Images.ALL) assertEquals(i.id, i.id.startsWith("coloros17-"), i.family == SystemFamily.COLOROS)
@@ -223,28 +223,28 @@ class ImagesTest {
         // 0.4.33: Nothing OS on the Z Fold (F8U); 0.4.35 on every SVE + SME phone.
         val nothing = Images.NOTHING_METROID
         val takes = mapOf(
-            Profiles.F8U to listOf(ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_ULTRA_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
+            Profiles.F8U to listOf(ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_ULTRA_8850 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
             // 0.4.22: the Pixel 9 Pro XL image on the phones without SVE.
-            Profiles.S_ULTRA_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.FOLD7 to listOf(ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_PLUS_8750 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.FOLD8 to listOf(ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_ULTRA_8650 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.82
-            Profiles.S_8550 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.82; 0.4.91 OxygenOS 16; 0.5.19 Nothing OS
-            Profiles.S_9945 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.83
-            Profiles.S_PLUS_9945 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.4.83
-            Profiles.S_FE_9945 to listOf(xin, ifx, lineage, Images.ONEUI95),
-            Profiles.S_PLUS_8850 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_PLUS_9965 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.S_9965 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.FLIP7 to listOf(xin, ifx, lineage, Images.ONEUI95),
-            Profiles.A57 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.ONEUI95),
-            Profiles.FLIP5 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95), // 0.5.54 Nothing, OxygenOS, PixelOS; 0.5.46 OriginOS; 0.5.57 Evolution X
-            Profiles.FLIP8 to listOf(xin, ifx, lineage, nothing, Images.ONEUI95),
-            Profiles.A36 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.ANDROID18_GSI, Images.ONEUI95), // 0.4.57: no Pixel 9 Pro XL on ARMv8.2; 0.5.15: Nothing OS (A series); 0.5.35: PixelOS
+            Profiles.S_ULTRA_8750 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_8750 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.FOLD7 to listOf(ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_PLUS_8750 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.FOLD8 to listOf(ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_8850 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_ULTRA_8650 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95), // 0.4.82
+            Profiles.S_8550 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95), // 0.4.82; 0.4.91 OxygenOS 16; 0.5.19 Nothing OS
+            Profiles.S_9945 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95), // 0.4.83
+            Profiles.S_PLUS_9945 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95), // 0.4.83
+            Profiles.S_FE_9945 to listOf(xin, ifx, lineage, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_PLUS_8850 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_PLUS_9965 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.S_9965 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.FLIP7 to listOf(xin, ifx, lineage, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.A57 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.FLIP5 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95), // 0.5.54 Nothing, OxygenOS, PixelOS; 0.5.46 OriginOS; 0.5.57 Evolution X
+            Profiles.FLIP8 to listOf(xin, ifx, lineage, nothing, Images.HELLOUI17, Images.ONEUI95),
+            Profiles.A36 to listOf(xin, ifx, lineage, Images.NOTHING_ASTEROIDS, Images.ANDROID18_GSI, Images.HELLOUI17, Images.ONEUI95), // 0.4.57: no Pixel 9 Pro XL on ARMv8.2; 0.5.15: Nothing OS (A series); 0.5.35: PixelOS
         )
         for ((p, good) in takes) {
             assertEquals(p.id, good, p.images())
@@ -413,13 +413,13 @@ class ImagesTest {
         val lineage = Images.LINEAGE24
         assertEquals("lineage24-infiniti", lineage.id)
         assertEquals("OneOS_LineageOS24_OnePlus15_Lite.img.gz", lineage.gzName)
-        assertEquals(767_008_013L, lineage.gzBytes)
-        assertEquals("153ea8f46b8d1da05ff53bd5cd9544a1d83cc87a5885695844dbfc7d8f658cf0", lineage.gzSha256)
-        assertEquals(1_622_016_000L, lineage.rawBytes)
-        assertEquals("74309e4a7fa846bf10b8cdfa2ae5190afbc6b8b6fe18161fc9681b90f2b1abf8", lineage.rawSha256)
+        assertEquals(687_129_999L, lineage.gzBytes)
+        assertEquals("db2a3057d0d485e46ab79f23a661cd5342ba659d7546113c34c2a9f50478f9ad", lineage.gzSha256)
+        assertEquals(1_454_899_200L, lineage.rawBytes)
+        assertEquals("6ca247e03ae68012b1c66b83a5a57aaacb3b946e3229b30cdc792c96f25fa2a4", lineage.rawSha256)
         assertEquals(Images.LITE_URL + "OneOS_LineageOS24_OnePlus15_Lite.img.gz?download=true", lineage.directUrl)
-        assertEquals(lineage, Images.byGzSize(767_008_013L))
-        assertEquals(lineage, Images.byRawSize(1_622_016_000L))
+        assertEquals(lineage, Images.byGzSize(687_129_999L))
+        assertEquals(lineage, Images.byRawSize(1_454_899_200L))
         // OneOSLite: the untrimmed 2.33 GB build is not accepted.
         assertNull(Images.byGzSize(1_076_352_597L))
         assertNull(Images.byRawSize(2_327_068_672L))

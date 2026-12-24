@@ -175,6 +175,7 @@ object PackageSets {
     const val ID_PIXELOS = "pixelos"
     const val ID_EVOX = "evox"
     const val ID_ANDROID18 = "android18"
+    const val ID_HELLOUI17 = "helloui17"
     const val ID_LINEAGE_A16 = "lineage-a16"
     const val ID_INFINITYX_A16 = "infinityx-a16"
 
@@ -293,7 +294,7 @@ object PackageSets {
         // Samsung's touch request) and samcam_a.tar (the Galaxy A36's camera for this image, A and M phones).
         // 0.5.32 r8: OplusGestureUI_patched.apk, raise to wake from a Galaxy's pick-up sensor (coloros_lift_wake.py).
         // 0.5.33 r9: samcam.tar with fix_sensor_crop_tables.py (S24 FE front camera: no sensor crop table entry).
-        sourceDir = "out/overlays_x9u_in_1105_r31", // 0.5.77 r31: OneOSSehTouch composer brightness, PR #535's fingerprint wave without the final mDuration write (S23+ SystemUI crash loop, #445, #467). // r30: ColorOS forced composer brightness skipped on MediaTek (persist.oneos.bl_hwc_auto; A24 One UI 9 panel at minimum). // 0.5.64 r24: the fingerprint wave's wake glyph set on the optical UI thread (dea443e7; S24 Ultra 45d7688f5172266b-73ff8264: SystemUI restarted at a double power press). 0.5.62 r23: O-Haptics wired and Auto-select 60-120 Hz in oplus-services (PR #456), the PR's OneOSFpTouch/OneOSSehTouch. 0.5.60: back to r21 (r22 face pause failed verification on ColorOS: S25 Ultra b3e0be8f). 0.5.58 r21: no system_server crash when the face HAL gives no session. 0.5.57 r20: fingerprint spot armed early, no second finger down, all-day wallpaper AOD; r19: the guest deletes its own face, Samsung's vendor face enrolment hints dropped (guest_face_own); r18: guest-only face (guest_face_own), face countdown in ColorOS steps; r17: enrolment countdown in ColorOS steps (coloros_fp_enroll_steps), total 20; r16: fingerprint enrolment total 100 in oplus-services (coloros_fp_enroll_total); r15: OPPO's RED logger cannot kill system_server (coloros_redlog_safe); r14: the guest's own fingerprint in services_patched.jar (A36 test); 0.5.51 r13: vdcoolok's fingerprint wave in ColorPanoramicSystemUI (ultrasonic only); 0.5.21 r5: video rotation in samcam_a; 0.5.20 r4: OneOSFpTouch
+        sourceDir = "out/overlays_x9u_in_1105_r35", // 0.5.79 r32: OneOSSehTouch leaves the composer alone on MediaTek (bl_hwc_auto) and gives the level back on ColorOS's 0..1 scale (A34 R3688, A16 4G: brightness stuck at the lowest after a fingerprint unlock). 0.5.77 r31: OneOSSehTouch composer brightness, PR #535's fingerprint wave without the final mDuration write (S23+ SystemUI crash loop, #445, #467). // r30: ColorOS forced composer brightness skipped on MediaTek (persist.oneos.bl_hwc_auto; A24 One UI 9 panel at minimum). // 0.5.64 r24: the fingerprint wave's wake glyph set on the optical UI thread (dea443e7; S24 Ultra 45d7688f5172266b-73ff8264: SystemUI restarted at a double power press). 0.5.62 r23: O-Haptics wired and Auto-select 60-120 Hz in oplus-services (PR #456), the PR's OneOSFpTouch/OneOSSehTouch. 0.5.60: back to r21 (r22 face pause failed verification on ColorOS: S25 Ultra b3e0be8f). 0.5.58 r21: no system_server crash when the face HAL gives no session. 0.5.57 r20: fingerprint spot armed early, no second finger down, all-day wallpaper AOD; r19: the guest deletes its own face, Samsung's vendor face enrolment hints dropped (guest_face_own); r18: guest-only face (guest_face_own), face countdown in ColorOS steps; r17: enrolment countdown in ColorOS steps (coloros_fp_enroll_steps), total 20; r16: fingerprint enrolment total 100 in oplus-services (coloros_fp_enroll_total); r15: OPPO's RED logger cannot kill system_server (coloros_redlog_safe); r14: the guest's own fingerprint in services_patched.jar (A36 test); 0.5.51 r13: vdcoolok's fingerprint wave in ColorPanoramicSystemUI (ultrasonic only); 0.5.21 r5: video rotation in samcam_a; 0.5.20 r4: OneOSFpTouch
         // 0.5.05 (r2): oplus-framework_patched.jar right after the common files, as root's set_files lists it.
         files = COMMON + OPLUS_FRAMEWORK_IMS + X9U_IN_SULTRA.files.drop(COMMON.size) +
             PackageFile("samcam_a.tar", FileRole.GUEST_FIX) +
@@ -335,7 +336,7 @@ object PackageSets {
     val INFINITYX = PackageSet(
         id = ID_INFINITYX,
         imageId = Images.ID_INFINITYX,
-        sourceDir = "out/overlays_infinityx_r26", // 0.5.64 r26: framework_patched.jar keeps only camera IDs 0 and 1 (camera_aux_id_filter.py: the flashlight tile greyed out on Samsung's camera 23, 75d807056ff06967-1ff44809)
+        sourceDir = "out/overlays_infinityx_r27", // 0.5.64 r26: framework_patched.jar keeps only camera IDs 0 and 1 (camera_aux_id_filter.py: the flashlight tile greyed out on Samsung's camera 23, 75d807056ff06967-1ff44809)
         files = listOf(
             PackageFile("services_patched.jar", FileRole.GUARD_JAR),
             PackageFile("oplus-services_patched.jar", FileRole.GUARD_JAR),
@@ -388,7 +389,7 @@ object PackageSets {
     val NOTHING_F8U = PackageSet(
         id = ID_NOTHING_F8U,
         imageId = Images.ID_NOTHING_METROID,
-        sourceDir = "out/overlays_nothing_r43", // 0.5.17 r36: fingerprint from One UI, removal guard
+        sourceDir = "out/overlays_nothing_r44", // 0.5.17 r36: fingerprint from One UI, removal guard
         files = listOf(
             PackageFile("services_patched.jar", FileRole.GUARD_JAR),
             // 0.4.57 (r23): also Samsung IMS's framework members (guest_secims_members.py).
@@ -474,7 +475,7 @@ object PackageSets {
     val NOTHING_A = PackageSet(
         id = ID_NOTHING_A,
         imageId = Images.ID_NOTHING_ASTEROIDS,
-        sourceDir = "out/overlays_nothing_a_r8", // 0.5.21 r6: video rotation in samcam_a; 0.5.18 r5: OneOSSehTouch (TEST, not uploaded yet); 0.5.17 r2: fingerprint from One UI, removal guard
+        sourceDir = "out/overlays_nothing_a_r9", // 0.5.21 r6: video rotation in samcam_a; 0.5.18 r5: OneOSSehTouch (TEST, not uploaded yet); 0.5.17 r2: fingerprint from One UI, removal guard
         files = listOf(
             PackageFile("services_patched.jar", FileRole.GUARD_JAR),
             PackageFile("framework_patched.jar", FileRole.GUARD_JAR),
@@ -528,7 +529,7 @@ object PackageSets {
     val LINEAGE = PackageSet(
         id = ID_LINEAGE,
         imageId = Images.ID_LINEAGE,
-        sourceDir = "out/overlays_lineage_r23", // 0.5.64 r22: both framework jars keep only camera IDs 0 and 1 (camera_aux_id_filter.py LineageOS shape: the flashlight tile greyed out on Samsung's camera 23, 75d807056ff06967-1ff44809). 0.5.58 r20: no boot loop when the face HAL gives no session (S23). 0.5.21 r8: video rotation in samcam_a and samcam_bar
+        sourceDir = "out/overlays_lineage_r25", // 0.5.64 r22: both framework jars keep only camera IDs 0 and 1 (camera_aux_id_filter.py LineageOS shape: the flashlight tile greyed out on Samsung's camera 23, 75d807056ff06967-1ff44809). 0.5.58 r20: no boot loop when the face HAL gives no session (S23). 0.5.21 r8: video rotation in samcam_a and samcam_bar
         files = listOf(
             PackageFile("services_patched.jar", FileRole.GUARD_JAR),
             PackageFile("framework_patched.jar", FileRole.GUARD_JAR),
@@ -715,7 +716,7 @@ object PackageSets {
 
     val X9U_IN_1105_A16 = X9U_IN_1105_SULTRA.copy(
         id = ID_X9U_IN_1105_A16,
-        sourceDir = "out/overlays_x9u_in_1105_a16_r23", // 0.5.77 r23 (r22 is lagtest2's): OneOSSehTouch's fingerprint brightness also through the composer (F55 panel ignored the sysfs boost, R3347). // r21: ColorOS forced composer brightness back, skipped only on MediaTek (persist.oneos.bl_hwc_auto; S23 FE/F55 open/close stutter from r17). r20: OneOSSehTouch sends the finger over HIDL as request 22 (S23 FE R3293, F55 R3309). r19: OneOSSehTouch circle at oneos_udfps (S23 FE R3285). r9: O-Haptics and Auto-select 60-120 Hz in oplus-services (PR #456)
+        sourceDir = "out/overlays_x9u_in_1105_a16_r27", // 0.5.79 r24: as x9u-in-1105 r32 (OneOSSehTouch composer brightness: not on MediaTek, level back on the 0..1 scale; A34 R3688, A16 4G). 0.5.77 r23 (r22 is lagtest2's): OneOSSehTouch's fingerprint brightness also through the composer (F55 panel ignored the sysfs boost, R3347). // r21: ColorOS forced composer brightness back, skipped only on MediaTek (persist.oneos.bl_hwc_auto; S23 FE/F55 open/close stutter from r17). r20: OneOSSehTouch sends the finger over HIDL as request 22 (S23 FE R3293, F55 R3309). r19: OneOSSehTouch circle at oneos_udfps (S23 FE R3285). r9: O-Haptics and Auto-select 60-120 Hz in oplus-services (PR #456)
         files = (X9U_IN_1105_SULTRA.files - CAM95.toSet()) +
             A16_EXTRA_PAYLOADS.map { PackageFile("${it}_payload.img", FileRole.APEX_PAYLOAD) } +
             PackageFile(A17_CONNECTIVITY_NATIVE, FileRole.GUEST_FIX) + PackageFile("framework_patched_oneui8.jar", FileRole.GUARD_JAR) +
@@ -811,7 +812,7 @@ object PackageSets {
 
     val LINEAGE_A16 = aospA16(LINEAGE, ID_LINEAGE_A16, "out/overlays_lineage_a16_r6", 717_710_958L + 1_256L + 3_534_848L + 376L) // r2: OneOSSehTouch refresh; r3: telephonycore telecom resources fix (+3_534_848 B)
     /** Infinity-X 4.1 as [LINEAGE_A16] (infinityx r26 and its image); no OneOSSehTouch in its set, so no touch refresh patch. Untested. */
-    val INFINITYX_A16 = aospA16(INFINITYX, ID_INFINITYX_A16, "out/overlays_infinityx_a16_r2", 854_142_983L + 3_559_424L) // r2: telephonycore telecom resources fix
+    val INFINITYX_A16 = aospA16(INFINITYX, ID_INFINITYX_A16, "out/overlays_infinityx_a16_r3", 854_142_983L + 3_559_424L) // r2: telephonycore telecom resources fix
 
     /**
      * Nothing OS 5 (the Phone (3a) build, [NOTHING_A]) on the S22s held on One UI 8 (0.5.59, pull request #416 by
@@ -828,7 +829,7 @@ object PackageSets {
 
     val NOTHING_A_A16 = NOTHING_A.copy(
         id = ID_NOTHING_A_A16,
-        sourceDir = "out/overlays_nothing_a_a16_r7",
+        sourceDir = "out/overlays_nothing_a_a16_r8",
         files = NOTHING_A.files + (A16_EXTRA_PAYLOADS + NOTHING_A16_OWN_PAYLOADS).map { PackageFile("${it}_payload.img", FileRole.APEX_PAYLOAD) } +
             PackageFile(A17_CONNECTIVITY_NATIVE, FileRole.GUEST_FIX) + PackageFile("qti-telephony-utils_patched.jar", FileRole.FRAMEWORK_JAR) +
             // r3: One UI 8 and 8.5 camera codes (a16_camera.py), as evox-a16 (S22U R1931: camera off without them).
@@ -855,7 +856,7 @@ object PackageSets {
         // r2: the image's os.statsd and uprobestats (guest_prepare.sh mounts them for a preview image). r3: CameraStatus
         // without its sixth field (clientUserId) in framework_patched.jar and libcamera_client_patched.so (One UI 9.0 writes five).
         // r4: guest_face_own and the fingerprint chain named in guards.txt (fingerprint and face under uid 90).
-        sourceDir = "out/overlays_android18_r6",
+        sourceDir = "out/overlays_android18_r8",
         files = EVOX.files.filter {
             it.name != "ims-ext-common_patched.jar" && it.name != "gmssystem_payload.img" && it !in CAM95
         } + PackageFile("libcameracompatbilityinfo_patched.so", FileRole.GUARD_LIBRARY) +
@@ -864,7 +865,38 @@ object PackageSets {
         approxBytes = 590_495_296L,
     )
 
-    val ALL: List<PackageSet> = listOf(X9U_IN_1105_SULTRA, INFINITYX, NOTHING_F8U, NOTHING_A, LINEAGE, ONEUI95, ONEUI95_F8, ONEUI95_A16, X9U_IN_1105_A16, NOTHING_A_A16, ANDROID18, LINEAGE_A16, INFINITYX_A16)
+    /**
+     * Motorola Hello UI 17 for the Galaxy A36 (owner's test, 12-19): [Images.HELLOUI17]. make-overlays.sh on that image (r1):
+     * Motorola's LocalDisplayAdapter register layout, SurfaceFlinger's QTI composer client skipped (0x469ff0), its vold
+     * build pinned (gvld at 0xef26, try_start 0x6436c, service.incremental 0x643d0); PixelOS r13's AOD and brightness-range
+     * overlays (framework-only, no Pixel SystemUI). Tethering and cellbroadcast stay One UI's, as for PixelOS.
+     */
+    val HELLOUI17 = PIXELOS.copy(
+        id = ID_HELLOUI17,
+        imageId = Images.ID_HELLOUI17,
+        sourceDir = "out/overlays_helloui17_r5",
+        // Google's own cellbroadcast module (com.google.android.cellbroadcast_compressed.apex, Google-signed like One UI's
+        // networkstack) staged: guest_prepare.sh refuses to start an image with Google's module and no payload (first A36 run).
+        // Motorola's own modules (com.motorola.enterprise, com.motorola.motosecure: framework-moto-*.jar on its boot class
+        // path; without them the zygote died preloading SystemServiceRegistry, A36 12-20).
+        // r5 (12-21, Hello UI on every One UI 9 phone): One UI 9.5 phones' camera files too (PIXELOS.files carries them).
+        files = PIXELOS.files + PackageFile("surfaceflinger_patched", FileRole.SURFACEFLINGER) +
+            PackageFile(CELLBROADCAST, FileRole.APEX_PAYLOAD) +
+            PackageFile("motorola.enterprise_payload.img", FileRole.APEX_PAYLOAD) +
+            PackageFile("motorola.motosecure_payload.img", FileRole.APEX_PAYLOAD) +
+            // Face enrolment with Samsung's face HAL: SettingsMoto's preview no longer takes the HAL's camera
+            // (moto_face_hal_camera.py, bound by guest_prepare.sh; owner's A36 12-20).
+            PackageFile("SettingsMoto_patched.apk", FileRole.GUEST_FIX) +
+            PackageFile("SettingsMoto_patched.apk.src_sha256", FileRole.GUEST_FIX) +
+            // Lock screen fingerprint on every wake + Galaxy haptics (moto_systemui.py, bound by guest_prepare.sh;
+            // owner's A36 12-20).
+            PackageFile("SystemUIMoto_patched.apk", FileRole.GUEST_FIX) +
+            PackageFile("SystemUIMoto_patched.apk.src_sha256", FileRole.GUEST_FIX),
+        omitted = listOf(TETHERING),
+        approxBytes = 842_801_052L,
+    )
+
+    val ALL: List<PackageSet> = listOf(X9U_IN_1105_SULTRA, INFINITYX, NOTHING_F8U, NOTHING_A, LINEAGE, ONEUI95, ONEUI95_F8, ONEUI95_A16, X9U_IN_1105_A16, NOTHING_A_A16, ANDROID18, LINEAGE_A16, INFINITYX_A16, HELLOUI17)
 
     fun byId(id: String, sets: List<PackageSet> = ALL): PackageSet? = sets.firstOrNull { it.id == id }
 }

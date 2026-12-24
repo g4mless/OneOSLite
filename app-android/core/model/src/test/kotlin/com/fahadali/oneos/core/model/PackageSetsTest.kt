@@ -30,7 +30,7 @@ class PackageSetsTest {
         // Nothing OS 5 on One UI 8 (0.5.59, pull request #416): the nothing-a files plus the image's Android 17 modules,
         // connectivity_native and qti-telephony-utils with ims-ext-common's classes; no One UI 8 camera jars.
         val nt16 = PackageSets.NOTHING_A_A16
-        assertEquals("out/overlays_nothing_a_a16_r7", nt16.sourceDir)
+        assertEquals("out/overlays_nothing_a_a16_r8", nt16.sourceDir)
         assertEquals(Images.ID_NOTHING_ASTEROIDS, nt16.imageId)
         assertTrue(PackageSets.ID_NOTHING_A_A16 in PackageSets.TESTER_ONLY)
         assertTrue(PackageSets.NOTHING_A.files.all { it in nt16.files })
@@ -45,7 +45,7 @@ class PackageSetsTest {
         assertEquals(PackageSets.NOTHING_A.omitted, nt16.omitted)
         // ColorOS 17 on One UI 8 (0.5.51, testers): the X9U IN files without the One UI 9.5 camera, plus One UI 8's.
         val cos16 = PackageSets.X9U_IN_1105_A16
-        assertEquals("out/overlays_x9u_in_1105_a16_r23", cos16.sourceDir)
+        assertEquals("out/overlays_x9u_in_1105_a16_r27", cos16.sourceDir)
         assertEquals(Images.ID_FIND_X9U_IN_1105, cos16.imageId)
         assertNull(cos16.file("framework_patched_oneui95.jar"))
         assertEquals(FileRole.GUARD_JAR, cos16.file("framework_patched_oneui8.jar")?.role)
@@ -56,7 +56,7 @@ class PackageSetsTest {
         // Not its cellbroadcast module (0.4.28): One UI's stays, as tethering does.
         val ifx = PackageSets.INFINITYX
         assertEquals(Images.ID_INFINITYX, ifx.imageId)
-        assertEquals("out/overlays_infinityx_r26", ifx.sourceDir)
+        assertEquals("out/overlays_infinityx_r27", ifx.sourceDir)
         // 0.4.55 (r4): telephony-common_patched.jar (the SMS centre) and samcam.tar (the S26 Ultra's camera).
         assertEquals(39, ifx.files.size) // r22: + SystemUI_glyph.apk; r19: + the One UI 9.5 camera variants
         // 0.4.33: the status bar's corner padding, as on the Pixel images.
@@ -76,7 +76,7 @@ class PackageSetsTest {
         val lineage = PackageSets.LINEAGE
         assertEquals("lineage", lineage.id)
         assertEquals(Images.ID_LINEAGE, lineage.imageId)
-        assertEquals("out/overlays_lineage_r23", lineage.sourceDir)
+        assertEquals("out/overlays_lineage_r25", lineage.sourceDir)
         assertEquals(42, lineage.files.size) // r11: + the One UI 9.5 camera variants; 0.5.14 r6: + samcam_a.tar, samcam_bar.tar; 0.5.07 r3: + libbootanimation_preapex_patched.so; 0.5.06 r2: + OneOSPixelDoze.apk (AOD)
         assertEquals(20, lineage.files.count { it.role == FileRole.APEX_PAYLOAD })
         assertEquals(listOf(PackageSets.TETHERING, PackageSets.CELLBROADCAST), lineage.omitted)
@@ -108,7 +108,7 @@ class PackageSetsTest {
         // TelephonyResCommon_Sys.apk in this guest's overlay order (run 10).
         val nothing = PackageSets.NOTHING_F8U
         assertEquals(Images.ID_NOTHING_METROID, nothing.imageId)
-        assertEquals("out/overlays_nothing_r43", nothing.sourceDir)
+        assertEquals("out/overlays_nothing_r44", nothing.sourceDir)
         assertEquals(50, nothing.files.size) // r41: + the One UI 9.5 camera variants; 0.4.55: samcam_bar.tar, the S26 Ultra's camera for the phones
         // r12: Nothing's SystemUI with its quick settings at the screen's own density on the inner panel;
         // r13: its launcher with the drawer's category boxes per row from the width; r17: the ringtone kits
@@ -204,6 +204,26 @@ class PackageSetsTest {
         }
         // The retired IN set's list is gone with its image (0.5.10; the CN set's in 0.3.7).
         assertEquals(PackageSets.ALL.map { "${it.id}.sha256" }.toSet(), dir!!.list()!!.filter { it.endsWith(".sha256") }.toSet())
+    }
+
+    /**
+     * The set's own guards.txt (the file the phone stages, listed in <set>.sha256) is the checked-in <set>.guards.txt.
+     * 0.5.79 test 4: services_patched.jar was rebuilt and only the checked-in copy got its new hash; the set dir kept
+     * the old guards.txt, and every phone on those sets was refused before the switch ("services_patched.jar is
+     * missing or not the guarded build in guards.txt", S25+ R3714, S24 Ultra).
+     */
+    @Test
+    fun eachSetStagesItsCheckedInGuards() {
+        val dir = System.getProperty("oneos.packagesDir")?.let(::File)
+        assumeTrue("app-android/packages not there yet", dir != null && dir.isDirectory)
+        for (s in PackageSets.ALL) {
+            val list = File(dir, "${s.id}.sha256")
+            val g = File(dir, "${s.id}.guards.txt")
+            if (!list.isFile || !g.isFile) continue
+            val staged = ShaList.parse(list.readText()).entries["guards.txt"] ?: continue
+            val own = java.security.MessageDigest.getInstance("SHA-256").digest(g.readBytes()).joinToString("") { "%02x".format(it) }
+            assertEquals("${s.id}: guards.txt in ${list.name} is not ${g.name}", own, staged)
+        }
     }
 
     @Test
